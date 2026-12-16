@@ -1062,8 +1062,12 @@ let tch=new Set();
 /* omitted fields: the sentence holding an omitted field leaves the note; a line that becomes empty leaves too */
 let omit=new Set(),OMX=new Set(),CARDF=new Map();
 const SENT=/(?<!\b(?:pga|fx|ca|evt|inkl|dvs|bl\.a|kl|nr|i\.a))\.\s+/;
-function dropSeg(ln){const ph=[],p=ln.replace(RX,m=>{ph.push(m);return '\u0002'+(ph.length-1)+'\u0003'}),back=x=>x.replace(/\u0002(\d+)\u0003/g,(_,i)=>ph[i]),
-    names=x=>[...back(x).matchAll(RX)].map(m=>pf(m[1]).name),seg=p.split(SENT),last=seg.length-1,keep=[],gone=[];let pre='';
+function dropSeg(ln){let ph=[],p=ln.replace(RX,m=>{ph.push(m);return '\u0002'+(ph.length-1)+'\u0003'}),back=x=>x.replace(/\u0002(\d+)\u0003/g,(_,i)=>ph[i]),
+    names=x=>[...back(x).matchAll(RX)].map(m=>pf(m[1]).name),nm=i=>pf(ph[i].slice(2,-2)).name,gone=[];let pre='';
+  /* one eye: "OD {{a}} µm, OS {{b}} µm" keeps the other eye's part, with its unit or the shared unit after OS */
+  p=p.replace(/OD (\u0002(\d+)\u0003)([^,\u0002]*), OS (\u0002(\d+)\u0003)(\3)?/g,(m,a,i,u,b,j,u2)=>{const oi=omit.has(nm(i)),oj=omit.has(nm(j));if(oi===oj)return m;
+    if(oi){gone.push(nm(i));return 'OS '+b+(u2??'')}gone.push(nm(j));return 'OD '+a+u});
+  const seg=p.split(SENT),last=seg.length-1,keep=[];
   seg.forEach((x,i)=>{const ns=names(x);if(!ns.some(n=>omit.has(n))){keep.push(i);return}
     const m=i===0&&x.match(/^(.*?:\s+)(?=\u0002)/);if(m&&!names(m[1]).some(n=>omit.has(n))){pre=m[1];gone.push(...names(x.slice(pre.length)))}else gone.push(...ns)});
   if(!keep.length)return {ln:null,gone:names(p)};
