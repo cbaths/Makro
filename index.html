@@ -177,6 +177,11 @@ dialog::backdrop{background:#0b2e3bb0}
 .tgs{display:flex;gap:6px;flex-wrap:wrap}
 .pill{border:1px dashed light-dark(#b7c6cc,#3a535e);background:none;border-radius:99px;padding:4px 12px;font-size:13px;min-height:34px}
 .pill.on{border:1px solid var(--acc);background:var(--accs)}
+.pill.omc{border-style:solid;color:var(--mut)}.pill.omc.on{color:inherit}
+.st.omx{background:light-dark(#eceff1,#2b3439);color:var(--mut)}
+.fr .fl .om{display:inline-block;margin-top:4px;border:0;background:none;color:var(--mut);font-size:12px;padding:2px 0;min-height:24px;text-decoration:underline dotted;cursor:pointer}
+.fr .fl .om:hover{color:var(--acc)}.fr.rxf .fl .om{margin:0 0 0 auto}
+.fr.omd{opacity:.65}.fr.omd .fl label{text-decoration:line-through}
 .cb{padding:2px 14px 8px;border-top:1px solid var(--line)}
 #copy.done{background:var(--top)}
 @media(max-width:680px){.fr{grid-template-columns:minmax(0,1fr) 32px}.fr .fl{grid-column:1}.fr .fc{grid-column:1/-1;grid-row:2}.fr .fe{grid-column:2;grid-row:1}}
@@ -1048,6 +1053,18 @@ const usedBy=name=>T.filter(t=>[...parse(t.body).values()].some(f=>f.list===name
 const lineVisible=(t,n)=>layout(full(t)).some(it=>it.n===n&&it.vis);
 let defFor=null;
 let tch=new Set();
+/* omitted fields: the sentence holding an omitted field leaves the note; a line that becomes empty leaves too */
+let omit=new Set(),OMX=new Set(),CARDF=new Map();
+const SENT=/(?<!\b(?:pga|fx|ca|evt|inkl|dvs|bl\.a|kl|nr|i\.a))\.\s+/;
+function dropSeg(ln){const ph=[],p=ln.replace(RX,m=>{ph.push(m);return '\u0002'+(ph.length-1)+'\u0003'}),back=x=>x.replace(/\u0002(\d+)\u0003/g,(_,i)=>ph[i]),
+    names=x=>[...back(x).matchAll(RX)].map(m=>pf(m[1]).name),seg=p.split(SENT),last=seg.length-1,keep=[],gone=[];let pre='';
+  seg.forEach((x,i)=>{const ns=names(x);if(!ns.some(n=>omit.has(n))){keep.push(i);return}
+    const m=i===0&&x.match(/^(.*?:\s+)(?=\u0002)/);if(m&&!names(m[1]).some(n=>omit.has(n))){pre=m[1];gone.push(...names(x.slice(pre.length)))}else gone.push(...ns)});
+  if(!keep.length)return {ln:null,gone:names(p)};
+  let out=keep.map(i=>seg[i].trim()+(i<last?'.':'')).join(' ');
+  if(pre){if(/^[^\u0002:.]{1,30}:\s/.test(out))gone.push(...names(pre));else out=pre+out}
+  else{const lead=seg[keep[0]].match(/^\s*/)[0];out=lead+out}
+  return {ln:back(out),gone}}
 function follow(t){for(const [n,f] of parse(full(t))){if(!f.follow||tch.has(n))continue;const ok=f.list?(L[f.list]?.o||[]):f.o,a=(vals[f.follow]?.s['']||[]).filter(x=>ok.includes(x));
   if(a.length)V(n).s['']=f.multi?a:[a[0]];else if(vals[n])vals[n].s['']=[]}}
 function applyDefaults(t){if(defFor===t.id)return;defFor=t.id;
@@ -1082,11 +1099,12 @@ const PROPER=/^(Fuchs|Descemet|Mohs|Malyugin|Cionni|Yamane|Vogt|Fleischer|Khodad
 const lc=x=>/^[A-ZÆØÅ][a-zæøå]/.test(x)&&!PROPER.test(x)?x[0].toLowerCase()+x.slice(1):x;
 const uc=x=>x?x[0].toUpperCase()+x.slice(1):x;
 function build(t,html){
-  const out=[];follow(t);
+  const out=[];follow(t);OMX=new Set();
   DEFM=new Map([...parse(full(t))].map(([n,f])=>[n,f.def]));DATEM=new Map([...parse(full(t))].filter(([,f])=>f.date).map(([n,f])=>[n,f.date]));REFM=new Map([...parse(full(t))].filter(([,f])=>f.ref).map(([n,f])=>[n,f.ref]));
   for(let ln of full(t).split('\n')){
     if(ln[0]==='\u0001'||DIRL.test(ln))continue;
     const h=head(ln);if(h){if(!lineOn(h))continue;ln=ln.slice(h.len)}
+    if(omit.size&&[...ln.matchAll(RX)].some(x=>omit.has(pf(x[1]).name))){const r=dropSeg(ln);r.gone.forEach(n=>OMX.add(n));if(r.ln===null)continue;ln=r.ln}
     const rxs=[...ln.matchAll(RX)].map(x=>pf(x[1])).filter(f=>f.rx);
     if(rxs.length&&rxs.every(f=>!vals[f.name]?.rx?.length))continue;
     let s='',last=0;
@@ -1170,7 +1188,10 @@ function rxHtml(t,n,i,f){
   return h+'</div>';
 }
 let rxOpen=null,rxX=new Set();
-function fieldHtml(t,n){
+function fieldHtml(t,n){const i=FI.get(n);
+  if(OMX.has(n))return `<div class="f fr omd"><div class="fl"><label>${esc(n)}</label><small>udeladt</small></div><div class="fc"><div class="dt"><span class="ago">${omit.has(n)?'Udeladt fra notatet':'Udeladt – står i samme sætning som et udeladt felt'}</span><button class="chip sm" data-om="${i}">Tag med</button></div></div></div>`;
+  return fieldHtml0(t,n).replace('</div><div class="fc">',`<button class="om" data-om="${i}" title="Udelad feltet fra notatet, fx hvis det ikke er undersøgt">udelad</button></div><div class="fc">`)}
+function fieldHtml0(t,n){
   const i=FI.get(n),f=FL[i][1];
   if(f.ref){const r=vals[n]?.r||{},inp=(k,ph,u,w)=>`<label class="rf"><input id="f${i}${k==='s'?'':k}" data-rf="${i}|${k}" inputmode="decimal" autocomplete="off" value="${esc(r[k]??'')}" placeholder="${ph}" style="width:${w}px"><span>${u}</span></label>`;
     const ker=f.ref==='keratometri',g=a=>`<span class="rg">${a}</span>`;
@@ -1197,11 +1218,11 @@ function deviates(n){if(vals[n]?.d||vals[n]?.r)return true;if(vals[n]?.rx)return
 function renderForm(){
   const t=cur();
   if(!t){$('form').innerHTML='<div class="empty">Vælg eller opret en skabelon</div>';$('paper').textContent='';return}
-  applyDefaults(t);follow(t);const fb=full(t);FL=[...parse(fb)];FI=new Map(FL.map(([n],i)=>[n,i]));R=[];DEFM=new Map(FL.map(([n,f])=>[n,f.def]));FINDF=new Set();
+  applyDefaults(t);follow(t);const fb=full(t);FL=[...parse(fb)];FI=new Map(FL.map(([n],i)=>[n,i]));R=[];DEFM=new Map(FL.map(([n,f])=>[n,f.def]));FINDF=new Set();CARDF=new Map();build(t,false);
   let h=`<div class="ph"><div class="meta">${esc(label(t.cat+'|'+t.folder))}</div><h2>${esc(t.title)}</h2>
   <div class="acts"><button class="ib fav" id="fav" aria-pressed="${t.fav}">${t.fav?'★ Favorit':'☆ Favorit'}</button><button class="ib" id="var">Lav variant</button><button class="ib" id="edit">Rediger tekst</button><button class="ib eo${editOpts?' on':''}" id="eo">${editOpts?'✓ Færdig':'✎ Ret valg'}</button></div></div>`;
   h+=editOpts?'<div class="editbar"><b>Ret valg:</b> ✎ omdøber og × sletter et valg. Vælg et valg for at give det undervalg. Felter med fælles valgliste ændres i alle skabeloner, der bruger listen.</div>'
-    :'<p class="tip"><span class="dot"></span>Standardfund står allerede i notatet. Klik kun det, der afviger. Højreklik på et valg for flere muligheder.</p>';
+    :'<p class="tip"><span class="dot"></span>Standardfund står allerede i notatet. Klik kun det, der afviger. Brug <i>udelad</i> ved et felt, der ikke er undersøgt. Højreklik på et valg for flere muligheder.</p>';
   const root={html:'',box:null},st=[root],top=()=>st[st.length-1],close=c=>{if(c.box){c.html+='</div>';c.box=null}};
   for(const it of layout(fb)){
     if(it.g){st.push({g:it.g,html:'',box:null,tg:[],fs:[]});continue}
@@ -1228,15 +1249,15 @@ const cardOpen=c=>isFind(c)?exp.has(c.g):!col.has(c.g);
 let FINDF=new Set();
 function cardHtml(c){
   if(!c.fs.length)return '';
-  const fnd=isFind(c);if(fnd)c.fs.forEach(n=>FINDF.add(n));const dev=c.fs.filter(deviates),open=cardOpen(c);
+  const fnd=isFind(c);if(fnd)c.fs.forEach(n=>FINDF.add(n));CARDF.set(c.g,c.fs);const dev=c.fs.filter(n=>!OMX.has(n)&&deviates(n)),open=cardOpen(c),allOm=c.fs.every(n=>OMX.has(n));
   const tg=[...c.tg].sort((a,b)=>/OD\/OS/.test(secL(a))-/OD\/OS/.test(secL(b)));
-  const badge=fnd?`<span class="st ${dev.length?'dev':'ok'}">${dev.length?'Afviger: '+esc(dev.map(secL).join(', ')):'Normalfund'}</span>`:(!open&&dev.length?`<span class="st sel">${dev.length} valgt</span>`:'');
-  return `<section class="card${open?' open':''}${fnd?'':' plan'}"><div class="chd"><button class="cht" data-g="${esc(c.g)}" data-fnd="${fnd?1:''}" aria-expanded="${open}"><span class="ar">${open?'▾':'▸'}</span><b>${esc(c.g)}</b>${badge}</button>${tg.length?`<div class="tgs">${tg.map(s=>`<button class="pill${opts[s]?' on':''}" data-o="${esc(s)}" data-gp="${esc(c.g)}" aria-pressed="${!!opts[s]}">${opts[s]?'✓':'+'} ${esc(secL(s))}</button>`).join('')}</div>`:''}</div>${open?`<div class="cb">${c.html}</div>`:''}</section>`;
+  const badge=allOm?'<span class="st omx">Udeladt fra notatet</span>':fnd?`<span class="st ${dev.length?'dev':'ok'}">${dev.length?'Afviger: '+esc(dev.map(secL).join(', ')):'Normalfund'}</span>`:(!open&&dev.length?`<span class="st sel">${dev.length} valgt</span>`:'');
+  return `<section class="card${open?' open':''}${fnd?'':' plan'}"><div class="chd"><button class="cht" data-g="${esc(c.g)}" data-fnd="${fnd?1:''}" aria-expanded="${open}"><span class="ar">${open?'▾':'▸'}</span><b>${esc(c.g)}</b>${badge}</button>${tg.length?`<div class="tgs">${tg.map(s=>`<button class="pill${opts[s]?' on':''}" data-o="${esc(s)}" data-gp="${esc(c.g)}" aria-pressed="${!!opts[s]}">${opts[s]?'✓':'+'} ${esc(secL(s))}</button>`).join('')}</div>`:''}<button class="pill omc${allOm?' on':''}" data-oc="${esc(c.g)}" title="${allOm?'Tag undersøgelsen med i notatet igen':'Udelad hele '+esc(c.g)+' fra notatet'}">${allOm?'Tag med':'Udelad'}</button></div>${open?`<div class="cb">${c.html}</div>`:''}</section>`;
 }
 function grow(e){e.style.height='auto';e.style.height=e.scrollHeight+2+'px'}
 function renderPrev(){const t=cur();$('paper').innerHTML=t?build(t,true):''}
 function renderAll(){renderCats();renderList();renderForm()}
-function pick(id){if(id!==sel){sel=id;vals={};opts={};defFor=null;tch.clear();rxX.clear();rxOpen=null;adding=renaming=editField=null;txOpen=new Set()}renderList();renderForm()}
+function pick(id){if(id!==sel){sel=id;vals={};opts={};omit.clear();defFor=null;tch.clear();rxX.clear();rxOpen=null;adding=renaming=editField=null;txOpen=new Set()}renderList();renderForm()}
 
 async function copy(){
   const t=cur();if(!t)return;
@@ -1274,6 +1295,10 @@ $('form').onclick=async e=>{
     else if(!multi||none(x))na=[x];else if(fnd)na=def.includes(x)?[x]:[...a.filter(y=>!def.includes(y)),x];else na=[...a.filter(y=>!none(y)),x];
     for(const y of a)if(!na.includes(y))clearDesc(v,p?p+SEP+y:y);
     v.s[p]=na;renderForm();return}
+  if(b=g.closest('[data-om]')){const n=FL[b.dataset.om][0];
+    if(OMX.has(n)){if(omit.has(n))omit.delete(n);else for(const ln of full(t).split('\n'))if([...ln.matchAll(RX)].some(x=>pf(x[1]).name===n))for(const x of ln.matchAll(RX))omit.delete(pf(x[1]).name)}
+    else omit.add(n);renderForm();return}
+  if(b=g.closest('[data-oc]')){const fs=CARDF.get(b.dataset.oc)||[],all=fs.every(n=>OMX.has(n));fs.forEach(n=>all?omit.delete(n):omit.add(n));renderForm();toast(all?'Taget med i notatet igen':`${b.dataset.oc} udeladt fra notatet`);return}
   if(g.matches?.('input[type=date]')){try{g.showPicker()}catch(e){}return}
   if(b=g.closest('[data-dq]')){const [i,d]=b.dataset.dq.split('|'),n=FL[i][0];if(d)V(n).d=d;else if(vals[n])delete vals[n].d;renderForm();return}
   if(b=g.closest('[data-rxa]')){const n=FL[b.dataset.rxa][0];rxOpen=rxOpen===n?null:n;renderForm();return}
@@ -1343,7 +1368,7 @@ $('form').addEventListener('keydown',e=>{const id=e.target.id;if(id!=='addin'&&i
   else if(e.key==='Escape'){e.preventDefault();adding=renaming=null;renderForm()}});
 $('form').addEventListener('focusout',e=>{const g=e.target;if(g.id==='addin'||g.id==='renin')setTimeout(()=>{if(g.isConnected)g.id==='addin'?commitAdd(g):commitRename(g)},150)});
 $('copy').onclick=copy;
-$('reset').onclick=()=>{vals={};opts={};defFor=null;tch.clear();txOpen=new Set();renderForm();toast('Felterne er nulstillet til standard')};
+$('reset').onclick=()=>{vals={};opts={};omit.clear();defFor=null;tch.clear();txOpen=new Set();renderForm();toast('Felterne er nulstillet til standard')};
 
 /* ---------- shared lists manager ---------- */
 let LS=null,LR=[];
@@ -1637,11 +1662,11 @@ if(!fresh&&+ls(VKEY,0)<18){for(const t of T)if(KERIDS.includes(t.id))t.body=addK
 try{localStorage.setItem(VKEY,VER)}catch(e){}
 
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({sel,vals,opts,cat,q,dv:1,exp:[...exp],col:[...col]}));
+hot?.snapshot?.(()=>({sel,vals,opts,cat,q,dv:1,exp:[...exp],col:[...col],om:[...omit]}));
 const start=d=>{
   if(d&&d.sel&&T.some(t=>t.id===d.sel)){sel=d.sel;opts=d.opts||{};cat=d.cat||'Alle';q=d.q||'';$('q').value=q;
     for(const [k,v] of Object.entries(d.vals||{}))if(v&&isObj(v.s)){vals[k]={s:obj(v.s,Array.isArray,a=>a.map(String)),t:String(v.t??'')};if(isObj(v.r))vals[k].r=obj(v.r,z=>typeof z==='string',String);if(typeof v.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(v.d))vals[k].d=v.d;if(Array.isArray(v.rx))vals[k].rx=v.rx.filter(isObj).map(r=>({d:String(r.d??''),e:String(r.e??''),f:String(r.f??''),v:String(r.v??''),x:String(r.x??'')}))}}
-  if(d&&d.sel===sel&&d.dv===1)defFor=sel;if(Array.isArray(d?.exp))exp=new Set(d.exp.map(String));if(Array.isArray(d?.col))col=new Set(d.col.map(String));renderCats();renderList();if(!sel)sel=order[0]??null;renderForm();
+  if(d&&d.sel===sel&&d.dv===1)defFor=sel;if(Array.isArray(d?.exp))exp=new Set(d.exp.map(String));if(Array.isArray(d?.col))col=new Set(d.col.map(String));if(d&&d.sel===sel&&Array.isArray(d.om))omit=new Set(d.om.map(String));renderCats();renderList();if(!sel)sel=order[0]??null;renderForm();
 };
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
