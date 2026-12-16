@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makro-notater</title>
+<meta name="claude:search" content="Et værktøj til kliniske makrotekster og notatskabeloner til øjenafdelingen, fra forundersøgelser og injektioner til administrative notater. Indeholder skabeloner til bl.a. cornea, keratoplastik og linsekirurgi. Skabeloner ligger i kategorier og mapper, som kan omdøbes og flyttes ved træk eller højreklik. Valg kan have undervalg og fælles valglister, og linjer tilpasser sig valg af øje (OD, OS, OU). Man søger en skabelon frem, udfylder felter og vælger varianter med klik, ser den færdige tekst live og kopierer den med ét tryk til journalsystemet. Ligner en tekstekspander eller snippet-manager med en mørk petrolfarvet topbjælke, kategoriliste, formular og forhåndsvisning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6f7,#0c1418);--card:light-dark(#fff,#132028);--ink:light-dark(#10222b,#e6eef1);--mut:light-dark(#5b6d75,#93a7af);
+--line:light-dark(#dfe5e8,#22343d);--top:#0f3b4c;--top2:#0b2e3b;--acc:#ff6b4a;--accs:light-dark(#fff0ec,#3a2019);--sel:light-dark(#e3f0f4,#183541);--hl:light-dark(#fff3c4,#4a3d12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;display:flex;flex-direction:column}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{background:var(--top);color:#fff;padding:14px max(16px,2vw);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{font-size:22px;margin:0;font-weight:700;letter-spacing:-.01em;line-height:1.05}
+header h1 span{color:var(--acc)}
+.sb{flex:1 1 320px;position:relative}
+#q{width:100%;height:44px;border-radius:10px;border:0;background:var(--top2);color:#fff;padding:0 70px 0 14px;font-size:16px}
+#q::placeholder{color:#8fb0bc}
+.sb kbd{position:absolute;right:10px;top:11px;font:13px Figtree;background:#1d5468;border-radius:6px;padding:1px 7px;color:#cfe2e8}
+.hb{background:#1d5468;color:#fff;border:0;border-radius:10px;height:44px;padding:0 14px;font-weight:600}
+.hb.p{background:var(--acc)}
+main{flex:1;display:grid;grid-template-columns:270px minmax(0,1fr) minmax(0,1.1fr);min-height:0}
+aside{border-right:1px solid var(--line);overflow:auto;background:var(--card)}
+.cats{display:flex;flex-wrap:wrap;gap:6px;padding:12px}
+.cat{border:1px solid var(--line);background:none;border-radius:99px;padding:6px 12px;font-size:14px;min-height:36px}
+.cat.on{background:var(--top);border-color:var(--top);color:#fff}
+.list{padding:0 8px 16px}
+.it{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:10px;min-height:48px}
+.it:hover{background:var(--sel)}
+.it.on{background:var(--sel);box-shadow:inset 3px 0 var(--acc)}
+.it b{display:block;font-weight:600;font-size:15px}
+.it small{color:var(--mut);font-size:13px}
+.it .st{margin-left:auto;color:var(--acc);font-size:18px}
+.pane{overflow:auto;padding:20px max(16px,2vw)}
+.form{border-right:1px solid var(--line)}
+.ph{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}
+.ph h2{font-size:26px;line-height:1.1;margin:0;width:100%}
+.ph .meta{width:100%;color:var(--mut);font-size:14px}
+.ib{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:40px;padding:0 12px;font-size:14px}
+.ib.fav{color:var(--acc)}
+.f{margin:0 0 14px}
+.f label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}
+.f input,.f textarea{width:100%;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;font-size:16px}
+.f textarea{min-height:44px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;min-height:40px;font-size:15px}
+.chip.on{background:var(--top);border-color:var(--top);color:#fff}
+.opt .chip.on{background:var(--accs);border-color:var(--acc);color:inherit}
+.sec{font-size:13px;color:var(--mut);margin:20px 0 8px;font-weight:600}
+.prev{background:var(--bg)}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;white-space:pre-wrap;font-size:15px;line-height:1.6;box-shadow:0 8px 24px -16px #0f3b4c55}
+.paper mark{background:var(--hl);color:inherit;border-radius:4px;padding:0 3px}
+.paper .v{color:var(--top);font-weight:600}
+:root[data-theme=dark] .paper .v{color:#7fd0e6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .paper .v{color:#7fd0e6}}
+.cp{position:sticky;top:0;display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;background:var(--bg);padding-bottom:6px;z-index:1}
+.big{flex:1;background:var(--acc);color:#fff;border:0;border-radius:12px;min-height:52px;font-size:17px;font-weight:700}
+.note{color:var(--mut);font-size:13px;margin-top:12px}
+.empty{color:var(--mut);padding:30px 10px;text-align:center}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--top);color:#fff;padding:12px 20px;border-radius:12px;opacity:0;transition:.2s;pointer-events:none;font-weight:600}
+#toast.on{opacity:1;transform:translateX(-50%)}
+dialog{border:0;border-radius:16px;padding:0;width:min(760px,94vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0b2e3bb0}
+.dh{background:var(--top);color:#fff;padding:14px 20px;font-weight:700;font-size:18px}
+.db{padding:18px 20px}
+.row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}
+.f select{width:100%;height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 10px;font-size:16px}
+#eBody,#io{min-height:260px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.help{font-size:13px;color:var(--mut);background:var(--bg);border-radius:10px;padding:10px 12px;line-height:1.6}
+.help code{color:var(--ink);background:var(--card);padding:1px 5px;border-radius:5px}
+.df{display:flex;gap:8px;justify-content:flex-end;padding:0 20px 18px;flex-wrap:wrap}
+.df .l{margin-right:auto}
+.del{color:#c0392b}
+@media(max-width:1000px){main{grid-template-columns:240px minmax(0,1fr)}.prev{grid-column:2}.form{border-right:0}main{overflow:auto;display:grid}.pane,aside{overflow:visible}}
+@media(max-width:680px){main{grid-template-columns:minmax(0,1fr)}.prev{grid-column:1}aside{border-right:0;border-bottom:1px solid var(--line)}.list{max-height:240px;overflow:auto}.row{grid-template-columns:minmax(0,1fr)}header h1{font-size:20px}}
+.ch{font-size:13px;font-weight:700;color:var(--mut);padding:14px 10px 4px}
+.fo{display:flex;align-items:center;padding-left:calc(var(--d)*18px)}
+.fb{flex:1;display:flex;gap:6px;align-items:center;border:0;background:none;text-align:left;min-height:40px;padding:0 8px;border-radius:10px;font-weight:600;font-size:15px}
+.fb:hover,.fadd:hover{background:var(--sel)}.fb small{color:var(--mut);font-weight:400}
+.ar{width:14px;color:var(--mut);flex:none}
+.fadd{border:0;background:none;width:40px;height:40px;border-radius:10px;color:var(--mut);font-size:20px;flex:none}
+.fadd:hover{color:var(--acc)}
+.list .it{padding-left:calc(10px + var(--d)*18px)}
+.ph .acts{display:flex;gap:8px;flex-wrap:wrap;width:100%}
+.ph .meta{order:-1}
+.ib.on{background:var(--top);border-color:var(--top);color:#fff}
+.editbar{background:var(--accs);border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:6px}
+.fl{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:5px}.f .fl label{margin:0}
+.hint{font-size:13px;color:var(--mut)}
+.f .mt{display:flex;gap:6px;align-items:center;font-weight:400;font-size:14px;margin-left:auto}
+.mt input{width:18px;height:18px}
+.cw{position:relative;display:inline-flex}
+.chip.add{border-style:dashed;color:var(--mut);background:none}
+.addin{width:220px;max-width:100%;border:2px solid var(--acc);border-radius:10px;padding:7px 12px;font-size:16px;background:var(--card)}
+.f .chips+input,.f .chips+textarea{margin-top:6px}
+.row{display:flex;align-items:center;padding-left:calc(var(--d)*18px);border-radius:10px}
+.row.on{background:var(--sel);box-shadow:inset 3px 0 var(--acc)}
+.list .row .it{flex:1;padding-left:10px;background:none;box-shadow:none}
+.more{border:0;background:none;width:36px;height:40px;border-radius:10px;color:var(--mut);font-size:18px;flex:none;opacity:0}
+.row:hover .more,.fo:hover .more,.ch:hover .more,.more:focus-visible{opacity:1}
+.more:hover{background:var(--sel);color:var(--ink)}
+@media(hover:none){.more{opacity:1}}
+.ch{display:flex;align-items:center;justify-content:space-between;border-radius:10px}
+.drop{outline:2px dashed var(--acc);outline-offset:-2px;background:var(--accs)!important}
+[draggable=true]{cursor:grab}
+#menu{position:fixed;z-index:50;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px -8px #0b2e3b66;padding:6px;min-width:220px;display:none}
+#menu.on{display:block}
+#menu button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:10px 12px;font-size:15px;min-height:40px}
+#menu button:hover,#menu button:focus-visible{background:var(--sel);outline:0}
+#menu .d{color:#c0392b}
+#menu hr{border:0;border-top:1px solid var(--line);margin:4px}
+.secb{display:flex;align-items:center;gap:8px;width:100%;border:1px dashed var(--line);background:none;border-radius:10px;padding:10px 12px;margin:2px 0 12px;font-weight:600;text-align:left;min-height:44px}
+.secb.on{border:1px solid var(--acc);background:var(--accs);margin-bottom:8px}
+.secbox{border-left:3px solid var(--acc);padding-left:14px;margin:0 0 16px}
+.sub{border-left:2px solid var(--line);margin:8px 0 0 6px;padding-left:12px}
+.sl{font-size:13px;color:var(--mut);margin-bottom:5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip.has::after{content:' ›';opacity:.7}
+.lbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.lbar select{flex:1 1 200px;height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 10px;font-size:16px}
+.ib:disabled,.eb:disabled{opacity:.35;cursor:default}
+#lTree{max-height:55vh;overflow:auto}
+.li{display:flex;gap:4px;align-items:center;padding-left:calc(var(--d)*22px);margin-bottom:4px}
+.li input:not([type]),.li .ladd{flex:1;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px;font-size:16px;min-width:0}
+.li .ladd{border-style:dashed}
+.li-m{padding-left:calc(var(--d)*22px);margin:0 0 4px;color:var(--mut)}
+.lsub{border-left:2px solid var(--line);margin-left:calc(var(--d,0)*22px + 8px)}
+.eb{border:1px solid var(--line);background:var(--card);border-radius:8px;min-width:36px;height:36px;font-size:15px;padding:0 6px;flex:none}
+.eb.wide{color:#c0392b;border-color:#c0392b}
+.cw .eb{position:static;margin-left:3px;height:40px;min-width:32px;border-radius:10px}
+.cw .eb.x{color:#c0392b}
+.lk{border:0;background:var(--sel);color:inherit;border-radius:99px;padding:2px 10px;font-size:13px;min-height:26px}
+.fx{display:flex;gap:10px;align-items:center;margin-left:auto;flex-wrap:wrap}
+.chips.dense .chip{padding:5px 9px;min-height:34px;font-size:14px}
+.ib.eo{border-color:var(--acc);color:var(--acc);font-weight:600}.ib.eo.on{background:var(--acc);color:#fff}
+.fe{margin-left:auto;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:3px 12px;font-size:13px;min-height:30px;color:var(--mut)}
+.fe:hover{color:var(--acc);border-color:var(--acc)}.fe.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.fhint{font-size:13px;color:var(--mut);background:var(--accs);border-radius:8px;padding:6px 10px;margin:0 0 6px}
+.tip{font-size:13px;color:var(--mut);margin:0 0 14px}
+.chip.on.def::before{background:#fff}
+/* form layout v2 */
+.ph{gap:6px 8px;margin-bottom:10px}.ph .meta{order:0;font-size:13px}.ph h2{font-size:24px}
+.ph .acts .ib{min-height:36px;font-size:13.5px;padding:0 11px}
+.tip{display:flex;gap:8px;align-items:center;background:var(--sel);border-radius:10px;padding:8px 12px;color:var(--ink);font-size:13.5px}
+.tip .dot,.chip.def::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);flex:none}
+.chip.def::before{margin-right:7px;vertical-align:middle}
+.fr{display:grid;grid-template-columns:8.6rem minmax(0,1fr) 32px;gap:4px 10px;align-items:start;padding:9px 0;margin:0;border-bottom:1px solid var(--line)}
+.fr:last-child{border-bottom:0}
+.fr .fl{display:block;padding-top:7px;margin:0}.fr .fl label{display:block;font-weight:600;font-size:14px;line-height:1.25;margin:0}
+.fr .fl small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.fc{min-width:0}.fc>.chips{gap:5px}
+.chip{min-height:36px;padding:6px 11px;font-size:14.5px;line-height:1.25;text-align:left;max-width:100%}
+.chip.add.sm{min-height:32px;padding:4px 10px;font-size:13px;margin-top:2px}
+.fc input:not([type=checkbox]),.fc textarea{width:100%;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 11px;font-size:16px;margin-top:6px}
+.tx{display:flex;gap:6px;align-items:flex-start}.tx textarea{flex:1;margin-top:0!important;min-height:40px;resize:vertical}
+.fr .fe{width:32px;height:32px;margin:2px 0 0;padding:0;border-radius:50%;font-size:14px;opacity:0;transition:opacity .15s}
+.fr:hover .fe,.fr:focus-within .fe,.fr .fe.on{opacity:1}
+@media(hover:none){.fr .fe{opacity:.7}}
+.fx{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 6px}
+.fr.ed{background:linear-gradient(var(--accs),var(--accs)) no-repeat;background-size:100% 100%;border-radius:10px;padding-inline:8px}
+.secb{display:inline-flex;width:auto;margin:8px 6px 4px 0;min-height:38px;padding:6px 14px;border-radius:99px;font-size:14px}
+.secb.on{margin-bottom:4px}
+.secbox{border-left:3px solid var(--acc);padding-left:12px;margin:4px 0 10px}
+.card{border:1px solid var(--line);border-radius:14px;background:var(--card);margin:12px 0;box-shadow:0 6px 18px -14px #0f3b4c66}
+.card.open{border-color:light-dark(#c9d8de,#2a4450)}
+.chd{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:4px 10px 4px 4px}
+.cht{flex:1 1 240px;display:flex;align-items:center;gap:10px;border:0;background:none;text-align:left;min-height:48px;padding:0 8px;font-size:16px;border-radius:10px}
+.cht:hover{background:var(--sel)}
+.st{font-size:13px;border-radius:99px;padding:3px 10px;font-weight:600}
+.st.ok{background:var(--sel);color:light-dark(#0f3b4c,#9fd3e3)}.st.dev{background:var(--accs);color:light-dark(#c2410c,#ffb39f)}
+.tgs{display:flex;gap:6px;flex-wrap:wrap}
+.pill{border:1px dashed light-dark(#b7c6cc,#3a535e);background:none;border-radius:99px;padding:4px 12px;font-size:13px;min-height:34px}
+.pill.on{border:1px solid var(--acc);background:var(--accs)}
+.cb{padding:2px 14px 8px;border-top:1px solid var(--line)}
+#copy.done{background:var(--top)}
+@media(max-width:680px){.fr{grid-template-columns:minmax(0,1fr) 32px}.fr .fl{grid-column:1}.fr .fc{grid-column:1/-1;grid-row:2}.fr .fe{grid-column:2;grid-row:1}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+.fr.rxf{grid-template-columns:minmax(0,1fr)}.fr.rxf .fl{display:flex;align-items:baseline;gap:8px}.fr.rxf .fc{grid-column:1}
+.rx .chips{gap:5px}.rx .chip{min-height:32px;padding:5px 10px;font-size:14px}
+.dt{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dt input[type=date]{border:1px solid var(--line);background:var(--card);color:inherit;border-radius:10px;padding:7px 10px;font-size:15px;min-height:38px;font-family:inherit}
+.dt .ago{font-size:13px;color:var(--mut);margin-left:4px}
+.card.plan{border-color:light-dark(#cfdde2,#2c4550)}
+.st.sel{background:var(--sel);color:light-dark(#0f3b4c,#9fd3e3)}
+.rx{display:flex;flex-direction:column;gap:10px}
+.rxr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:light-dark(#fbfdfd,#16252c)}
+.rxh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}.rxh b{flex:1;min-width:180px;font-size:15px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:none;padding:6px 12px;min-height:34px;font-size:14px;font-weight:600;color:var(--mut)}
+.seg button+button{border-left:1px solid var(--line)}.seg button.on{background:var(--top);color:#fff}
+.rxx{border:0;background:none;width:32px;height:32px;border-radius:8px;font-size:18px;color:var(--mut)}.rxx:hover{background:var(--accs);color:var(--acc)}
+.rxk{display:grid;grid-template-columns:74px minmax(0,1fr);gap:8px;align-items:start;margin-top:6px}
+.rxl{font-size:12.5px;color:var(--mut);padding-top:9px}
+.rxin{width:100%;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 11px;font-size:15px;margin-top:8px}
+.rxadd{align-self:flex-start;border:1px dashed var(--acc);color:var(--acc);background:none;border-radius:10px;padding:8px 14px;min-height:40px;font-weight:600}
+.rxadd:hover{background:var(--accs)}
+.rxp{border:1px solid var(--acc);border-radius:12px;padding:10px 12px;background:var(--accs)}
+.rxph{display:flex;align-items:center;gap:10px;margin-bottom:8px}.rxph b{flex:1}
+.rxp .chip{background:var(--card)}
+@media(max-width:680px){.rxk{grid-template-columns:1fr}.rxl{padding-top:0}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Makro<span>·</span>notater</h1>
+  <div class="sb"><input id="q" type="search" placeholder="Søg skabelon, sygdom, kategori…" autocomplete="off" aria-label="Søg skabelon"><kbd>Ctrl K</kbd></div>
+  <button class="hb p" id="new">Ny skabelon</button>
+  <button class="hb" id="listsBtn">Valglister</button>
+  <button class="hb" id="ioBtn">Import / eksport</button>
+</header>
+<main>
+  <aside><div class="cats" id="cats"></div><div class="list" id="list"></div></aside>
+  <section class="pane form" id="form"></section>
+  <section class="pane prev"><div class="cp"><button class="big" id="copy">Kopier notat</button><button class="ib" id="reset" title="Tilbage til standardfund">Nulstil</button></div><div class="paper" id="paper"></div><p class="note">Skabelonerne er eksempler – ret dem til dine egne. Skabeloner gemmes kun i denne browser; tag en eksport som backup. Indtast ikke CPR-nr. eller andre patientdata, der skal gemmes. Genveje: Ctrl+K søg · ↑↓ vælg · Ctrl+Enter kopier.</p></section>
+</main>
+<div id="toast"></div>
+<div id="menu" role="menu"></div>
+<dialog id="ld"><div class="dh">Valglister</div><div class="db">
+  <div class="lbar"><select id="lSel" aria-label="Vælg valgliste"></select><button class="ib" id="lNew">Ny liste</button><button class="ib" id="lRen">Omdøb</button><button class="ib del" id="lDel">Slet liste</button></div>
+  <p class="help" id="lUse"></p><div id="lTree"></div></div>
+  <div class="df"><button class="hb p" id="lClose">Luk</button></div></dialog>
+<dialog id="ask"><div class="dh" id="askT"></div><div class="db"><div class="f"><label for="askI" id="askL"></label><input id="askI"><select id="askS" aria-labelledby="askL"></select></div></div><div class="df"><button class="ib" id="askC">Annuller</button><button class="hb p" id="askO">OK</button></div></dialog>
+
+<dialog id="ed">
+  <div class="dh" id="edT">Rediger skabelon</div>
+  <div class="db">
+    <div class="row"><div class="f"><label for="eTitle">Titel</label><input id="eTitle"></div><div class="f"><label for="eCat">Kategori</label><select id="eCat"></select></div></div>
+    <div class="f"><label for="eFold">Undergruppe (mappe) – brug / for flere niveauer, fx Katarakt/Kompliceret</label><input id="eFold" list="fl" placeholder="Ingen – ligger direkte i kategorien"><datalist id="fl"></datalist></div>
+    <div class="f"><label for="eTags">Søgeord (sygdom, organ, procedure)</label><input id="eTags" placeholder="fx AMD, glaukom, katarakt"></div>
+    <div class="f"><label for="eBody">Tekst</label><textarea id="eBody"></textarea></div>
+    <div class="help"><code>{{Fund}}</code> fritekstfelt · <code>{{Øje: OD | OS | OU}}</code> valgknapper · <code>{{Gener+: blænding | sløret syn}}</code> flere valg · <code>{{IOL: @IOL-linser}}</code> bruger en fælles valgliste · <code>{{i dag}}</code> dagens dato · <code>klar*</code> stjerne = forudvalgt standardvalg, fx <code>{{Cornea: @Cornea | klar*}}</code>. <code>{{Operationsdato: %dato}}</code> giver en kalender, og <code>%siden</code> skriver også hvor længe siden, fx “12.12.2026 (for 4 dage siden)”. En linje med <code>{{=Plan: Kontrol}}</code> giver skabelonen sit eget standardvalg – også i en byggeklods.<br>En linje med kun <code>{{>Spaltelampe}}</code> indsætter byggeklodsen “Spaltelampe” fra kategorien Byggeklodser.<br>
+En linje der starter med <code>?[Rygning]</code> er et afsnit, du slår til og fra. <code>?[!Rygning]</code> vises kun når afsnittet er slået fra. <code>?[Øje=OU]</code> vises kun når OU er valgt, og <code>?[Øje!=OU]</code> når OU ikke er valgt. De kan kombineres: <code>?[Biometri]?[Øje!=OS]</code>. Samme feltnavn flere steder udfyldes ét sted.<br>Valglister: <span id="eLists"></span></div>
+  </div>
+  <div class="df"><button class="ib del l" id="eDel">Slet</button><button class="ib" id="eDup">Lav variant</button><button class="ib" id="eCan">Annuller</button><button class="hb p" id="eSave">Gem</button></div>
+</dialog>
+
+<dialog id="iod">
+  <div class="dh">Import / eksport</div>
+  <div class="db"><div class="f"><label for="io">Alle skabeloner som tekst – kopier for at tage backup, eller indsæt og tryk Importer</label><textarea id="io"></textarea></div></div>
+  <div class="df"><button class="ib l" id="ioCopy">Kopier</button><button class="ib" id="ioCan">Luk</button><button class="hb p" id="ioImp">Importer (erstatter)</button></div>
+</dialog>
+
+<script>
+{
+const CATS=['Forundersøgelse','Kontrol','Injektion','Præoperativ','Operation','Postoperativ','Akut','Biopsisvar','Telefon','Administrativt','Byggeklodser','Andet'];
+const SEED=[
+{id:'o1',folder:'Katarakt',cat:'Forundersøgelse',title:'Katarakt – forundersøgelse',tags:'grå stær, cataract, phaco, biometri',fav:true,uses:0,body:`Forundersøgelse {{i dag}} – katarakt
+{{=Plan: Opskrives til operation}}
+{{=Operation: fakoemulsifikation med IOL-implantation}}
+Indledning: Henvist fra {{Henviser: praktiserende øjenlæge | egen læge | anden afdeling}} pga. gradvist faldende syn {{Øje: OD | OS | OU}}.
+{{Overskrift: Anamnese* | Aktuelt}}: {{Gener+: sløret syn | blænding | nedsat kontrastsyn | problemer med bilkørsel}}.
+?[Tidligere øjensygdom] Tidligere øjensygdom: {{Tidligere øjensygdom}}
+?[Alfablokker] Behandles med alfablokker (fx tamsulosin) – risiko for floppy iris.
+Medicin: {{Medicin: se FMK | ingen fast medicin}}. Allergi: {{Allergi: ingen kendte | se CAVE}}
+
+Objektivt:
+Visus: OD {{Visus OD}}, OS {{Visus OS}} {{Korrektion: med egen korrektion | med pinhole | uden korrektion}}
+Tryk: OD {{Tryk OD}}, OS {{Tryk OS}} mmHg
+{{>Spaltelampe}}
+Katarakt: {{Katarakttype+: nukleær | kortikal | bagre subkapsulær | blandet}}. Pupil dilaterer {{Dilatation: godt | moderat | dårligt}}.
+{{>Oftalmoskopi}}
+?[OCT makula] OCT makula: {{OCT makula+: normal foveakontur | epiretinal membran | drusen}}
+?[Biometri] Biometri: aksellængde OD {{Aksel. OD}} mm, OS {{Aksel. OS}} mm. Mål-refraktion {{Mål-refraktion: emmetropi | let myopi | ca. -2,5 D}}.
+?[Biometri]?[Øje!=OS] Planlagt IOL OD: {{IOL OD: @IOL-linser}} {{Styrke OD: @IOL-styrke}} D
+?[Biometri]?[Øje!=OD] Planlagt IOL OS: {{IOL OS: @IOL-linser}} {{Styrke OS: @IOL-styrke}} D
+
+Konklusion: Symptomgivende katarakt {{Øje}}.
+{{>Plan}}
+?[Øje=OU] Rækkefølge: {{Første øje: OD først | OS først | bilateralt samme dag (fx i generel anæstesi)}}
+?[Information om kataraktoperation] Informeret om indgreb og risici, herunder infektion, bagre kapselruptur, netløsning og fortsat behov for briller.`},
+{id:'o2',folder:'Glaukom',cat:'Kontrol',title:'Glaukom – kontrol',tags:'grøn stær, POAG, NTG, OHT, tryk, synsfelt',fav:true,uses:0,body:`Glaukomkontrol {{i dag}}
+Indledning: {{Indledning: Planlagt kontrol | Ekstra kontrol}} af {{Glaukomtype: primært åbenvinklet glaukom | normaltryksglaukom | okulær hypertension | pseudoeksfoliationsglaukom | snævervinklet glaukom}} {{Øje: OD | OS | OU}}. Aktuel behandling: {{Behandling+: latanoprost | timolol | dorzolamid | brimonidin | brinzolamid | ingen}}.
+{{Overskrift: Siden sidst* | Aktuelt}}: {{Forløb+: velbefindende | uændrede gener | nye symptomer}}. Compliance: {{Compliance: god | usikker}}.
+?[Bivirkninger] Bivirkninger: {{Bivirkninger+: rødme | øjenvippevækst | svie}}.
+
+Objektivt:
+Visus: OD {{Visus OD}}, OS {{Visus OS}} {{Korrektion: med egen korrektion | med pinhole | uden korrektion}}
+Tryk: OD {{Tryk OD}}, OS {{Tryk OS}} mmHg (måltryk {{Måltryk}} mmHg)
+{{>Spaltelampe}}
+{{>Oftalmoskopi}}
+?[Synsfelt] Synsfelt: {{Synsfelt: stationært | progression}}. MD OD {{MD OD}}, OS {{MD OS}}
+?[OCT af nervefiberlaget] OCT af nervefiberlaget: {{RNFL: stationær | progredierende udtynding}}
+
+Konklusion: {{Konklusion+: Velreguleret glaukom | Ikke velreguleret glaukom | Progression trods behandling | Bivirkninger til behandlingen}}.
+{{>Plan}}`},
+{id:'o3',folder:'Retina',cat:'Kontrol',title:'Diabetisk retinopati – kontrol',tags:'DR, DME, screening, diabetes, fundusfoto',fav:false,uses:0,body:`Diabetisk øjenkontrol {{i dag}}
+Indledning: {{Indledning: Planlagt kontrol | Screening | Ekstra kontrol}} for diabetisk retinopati. Diabetes {{Diabetes: type 1 | type 2}}, HbA1c {{HbA1c}} mmol/mol.
+{{Overskrift: Siden sidst* | Aktuelt}}: {{Forløb+: velbefindende | uændret syn | synsfald | nye flydere}}.
+
+Objektivt:
+Visus: OD {{Visus OD}}, OS {{Visus OS}}
+?[Spaltelampe] {{>Spaltelampe}}
+{{>Oftalmoskopi}}
+Retinopati: OD {{Retinopati OD: ingen diabetisk retinopati | let NPDR | moderat NPDR | svær NPDR | PDR}}, OS {{Retinopati OS: ingen diabetisk retinopati | let NPDR | moderat NPDR | svær NPDR | PDR}}.
+Makulopati: {{Makulopati: ingen | ikke-centerinvolverende | centerinvolverende diabetisk makulaødem}}.
+?[OCT makula] OCT: central tykkelse OD {{CST OD}} µm, OS {{CST OS}} µm
+
+Konklusion: {{Konklusion+: Ingen diabetisk retinopati | Stationær diabetisk retinopati | Progression af diabetisk retinopati | Behandlingskrævende diabetisk retinopati | Behandlingskrævende diabetisk makulaødem}}.
+{{>Plan}}`},
+{id:'o4',folder:'Anti-VEGF',cat:'Injektion',title:'Intravitreal injektion – anti-VEGF',tags:'våd AMD, nAMD, DME, RVO, aflibercept, faricimab, treat-and-extend',fav:true,uses:0,body:`Intravitreal injektion {{i dag}}
+{{=Plan: Næste injektion}}
+Indledning: Injektion nr. {{Injektion nr.}} med {{Præparat: @Anti-VEGF}} {{Øje: OD | OS | OU}} pga. {{Indikation: våd AMD | diabetisk makulaødem | grenveneokklusion | centralveneokklusion}}.
+{{Overskrift: Siden sidst* | Aktuelt}}: {{Forløb+: velbefindende | uændret syn | bedre syn | dårligere syn | gener efter sidste injektion}}.
+
+Objektivt:
+?[Øje!=OU] Visus: {{Visus}}
+?[Øje!=OU] OCT: {{OCT+: @OCT-fund}}, central tykkelse {{CST}} µm.
+?[Øje=OU] OD: Visus {{Visus OD}}. OCT: {{OCT OD+: @OCT-fund}}, central tykkelse {{CST OD}} µm.
+?[Øje=OU] OS: Visus {{Visus OS}}. OCT: {{OCT OS+: @OCT-fund}}, central tykkelse {{CST OS}} µm.
+Procedure: Injektion givet under sterile forhold efter lokalanæstesi og povidon-iod. Ukompliceret. Perfusion af papillen kontrolleret.
+?[Øje=OU] Bilateral injektion: hvert øje behandlet som separat procedure med ny afdækning og nye instrumenter.
+
+Konklusion: {{Konklusion: Inaktiv sygdom – interval forlænges | Uændret aktivitet – interval uændret | Aktiv sygdom – interval forkortes}}.
+{{>Plan}}`},
+{id:'o5',cat:'Præoperativ',title:'Præoperativ samtale',tags:'samtykke, information, før operation',fav:false,uses:0,body:`Præoperativ samtale {{i dag}}
+{{=Plan: Operation som planlagt}}
+Indledning: Præoperativ samtale før {{Indgreb+: kataraktoperation | vitrektomi | trabekulektomi | øjenlågskirurgi | skeleoperation}} {{Øje: OD | OS | OU}} i {{Anæstesi: lokalanæstesi | generel anæstesi}}.
+{{Overskrift: Aktuelt* | Siden sidst}}: {{Forløb+: uændrede forhold siden forundersøgelsen | nye symptomer}}.
+Antikoagulation: {{AK-behandling: ingen | fortsættes | pauseres efter plan}}
+?[Alfablokker] Alfablokkerbehandling noteret – risiko for floppy iris.
+?[Monokulær] Patienten er funktionelt monokulær – særskilt informeret.
+?[Objektivt]
+?[Objektivt] Objektivt:
+?[Objektivt] Visus: OD {{Visus OD}}, OS {{Visus OS}}. Tryk: OD {{Tryk OD}}, OS {{Tryk OS}} mmHg
+
+Konklusion: Egnet til operation. Information givet om formål, forløb og risici, herunder {{Risici+: infektion (endoftalmitis)* | blødning* | netløsning* | synsforringelse* | bagre kapselruptur | fortsat behov for briller | trykstigning}}.
+?[Øje=OU] Bilateral operation samme dag – informeret om fordele og om risikoen for, at en komplikation rammer begge øjne.
+Patienten har haft mulighed for at stille spørgsmål og giver informeret samtykke.
+Præoperativ dråbeplan: {{Præoperativ dråbeplan: #Præparater}}
+{{>Plan}}`},
+{id:'o6',folder:'Katarakt',sub:{'Pupilhjælp›Malyugin-ring':['6,25 mm','7,0 mm'],'Pupilhjælp›irishooks':['4 stk.','5 stk.']},cat:'Operation',title:'Kataraktoperation – standard',tags:'fakoemulsifikation, phaco, IOL, op-beskrivelse',fav:true,uses:0,body:`Operation {{i dag}}: Fakoemulsifikation med IOL-implantation {{Øje: OD | OS | OU}}
+{{=Plan: Dråber efter afdelingens standard | Kontrol hos praktiserende øjenlæge}}
+Indikation: Symptomgivende katarakt.
+Anæstesi: {{Anæstesi: topikal | sub-Tenon | retrobulbær | generel}}
+
+Operationsbeskrivelse:
+Incision: {{Incision: 2,2 mm temporal clear cornea | 2,4 mm superior clear cornea}} og sideport.
+?[Pupilhjælp] Pupil: {{Pupilhjælp+: Malyugin-ring | irishooks | intrakameral mydriatikum}}
+?[Trypanblåt] Forreste kapsel farvet med trypanblåt.
+Kapsulorhexis: {{Rhexis: kontinuerlig, ca. 5,5 mm | lille, udvidet}}
+Fakoemulsifikation: {{Faco+: divide and conquer | stop and chop | ukompliceret}}
+?[Øje!=OU] IOL: {{IOL-model: @IOL-linser}} {{Styrke: @IOL-styrke}} D i {{IOL-placering: kapselsækken | sulcus}}
+?[Øje=OU] IOL OD: {{IOL-model OD: @IOL-linser}} {{Styrke OD: @IOL-styrke}} D i {{IOL-placering}}
+?[Øje=OU] IOL OS: {{IOL-model OS: @IOL-linser}} {{Styrke OS: @IOL-styrke}} D i {{IOL-placering}}
+Intrakameral {{Antibiotikum: cefuroxim | moxifloxacin}}. Sår {{Sår+: hydreret og tætte | sutureret}}.
+?[Øje=OU] Bilateral operation: {{Første øje: OD opereret først | OS opereret først}}. Andet øje behandlet som separat indgreb med ny afdækning, nye instrumenter og nye lotnumre.
+
+Komplikationer: {{Komplikationer+: ingen* | bagre kapselruptur | forreste vitrektomi udført | iristraume | zonulasvaghed | descemetløsning}}
+{{>Plan}}`},
+{id:'o7',cat:'Postoperativ',title:'Postoperativ kontrol',tags:'dag 1, efter operation, katarakt, vitrektomi',fav:false,uses:0,body:`Postoperativ kontrol {{i dag}}
+{{=Lens: pseudofak}}
+Indledning: Kontrol {{Tid: dag 1 | 1 uge | 4 uger}} efter {{Indgreb+: kataraktoperation | vitrektomi | trabekulektomi}} {{Øje: OD | OS | OU}}.
+{{Overskrift: Siden sidst* | Aktuelt}}: {{Forløb+: ingen gener | let gruskornsfornemmelse | smerter | synsfald}}.
+
+Objektivt:
+?[Øje!=OU] Visus: {{Visus}} {{Korrektion: uden korrektion | med pinhole | med egen korrektion}}. Tryk: {{Tryk}} mmHg
+?[Øje=OU] Visus: OD {{Visus OD}}, OS {{Visus OS}} {{Korrektion}}. Tryk: OD {{Tryk OD}}, OS {{Tryk OS}} mmHg
+{{>Spaltelampe}}
+?[IOL] IOL {{IOL-position: centreret | decentreret}}.
+?[Oftalmoskopi] {{>Oftalmoskopi}}
+
+Konklusion: {{Konklusion+: Ukompliceret postoperativt forløb | Postoperativ inflammation | Forhøjet tryk | Cystoidt makulaødem | Corneaødem | Bagre kapselfibrose}}.
+{{>Plan}}`},
+{id:'o8',folder:'Retina',cat:'Akut',title:'Akut – lysglimt / mistanke om netløsning',tags:'ablatio, PVD, glaslegemeløsning, rift, flydere',fav:false,uses:0,body:`Akut {{i dag}} – lysglimt og flydere
+Indledning: Akut henvendelse pga. {{Symptomer+: lysglimt | nye flydere | skygge i synsfeltet}} {{Øje: OD | OS | OU}}.
+{{Overskrift: Aktuelt* | Anamnese}}: Symptomer siden {{Debut}}.
+?[Skygge] Skygge fra {{Skyggeretning+: oven | neden | temporalt | nasalt}}.
+Refraktion: {{Refraktion: myop | emmetrop | hypermetrop}}. Pseudofak: {{Pseudofak: nej | ja}}
+
+Objektivt:
+Visus: OD {{Visus OD}}, OS {{Visus OS}}
+Tryk: OD {{Tryk OD}}, OS {{Tryk OS}} mmHg
+{{>Spaltelampe}}
+?[Pigment i glaslegemet] Pigment i forreste glaslegeme (tobaksstøv).
+{{>Oftalmoskopi}}
+Fundus i mydriasis: {{Fund+: bagre glaslegemeløsning uden rift | rift uden netløsning | netløsning, makula on | netløsning, makula off}}
+?[Rift] Rift: {{Riftlokalisation}}
+
+Konklusion: {{Konklusion+: Bagre glaslegemeløsning uden rift | Netrift | Netløsning}} {{Øje}}.
+?[Behandling] Behandling: {{Behandling i dag+: laserbehandling af rift | kryoterapi af rift}}.
+{{>Plan}}
+Informeret om symptomer på netløsning og om at henvende sig akut ved forværring.`},
+{id:'o9',cat:'Biopsisvar',title:'Biopsisvar – øjenlåg / konjunktiva',tags:'histologi, BCC, basalcellekarcinom, tumor, patologi',fav:false,uses:0,body:`Biopsisvar {{i dag}}
+Indledning: Biopsisvar meddelt {{Kontaktform: ambulant | telefonisk}}. Biopsi fra {{Lokalisation+: øvre øjenlåg | nedre øjenlåg | mediale øjenkrog | laterale øjenkrog | konjunktiva}} {{Øje: OD | OS | OU}} taget {{Biopsidato: %dato}}.
+
+Svar: {{Resultat: basalcellekarcinom | planocellulært karcinom | sebaceøst karcinom | benign forandring}}.
+?[Rande] Rande: {{Rande: frie | ikke frie}}.
+
+Konklusion: {{Konklusion: Benign forandring – ingen yderligere behandling | Malign forandring, radikalt fjernet | Malign forandring, ikke radikalt fjernet}}.
+{{>Plan}}
+?[Kontaktperson] Kontaktperson oplyst.`},
+{id:'o10',cat:'Telefon',title:'Telefonkonsultation',tags:'telefon, opkald, rådgivning, røde flag',fav:false,uses:0,body:`Telefonkonsultation {{i dag}}
+Indledning: Kontakt fra {{Hvem: patient | pårørende | egen læge | praktiserende øjenlæge | hjemmesygepleje}} vedr. {{Årsag}}.
+{{Overskrift: Aktuelt* | Siden sidst}}: {{Aktuelt}}
+?[Efter operation] Efter {{Indgreb}} {{Operationsdato: %siden}}. Røde flag: {{Røde flag: ingen smerter, tiltagende rødme eller synsfald | smerter eller synsfald – ses akut}}.
+
+Rådgivning: {{Rådgivning}}
+Konklusion: {{Konklusion}}
+{{>Plan}}`},
+{id:'o11',cat:'Administrativt',title:'Administrativt notat',tags:'journalgennemgang, brev, aflysning, recept, svar, attest',fav:true,uses:0,body:`Administrativt notat {{i dag}}
+Indledning: {{Type+: journalgennemgang | svar gennemgået | brev til egen læge | aflysning eller ombooking | recept fornyet | attest}}.
+Indhold: {{Indhold}}
+?[Patient orienteret] Patienten orienteret via {{Orientering+: brev | e-Boks | telefon}}.
+Plan: {{Handling+: ingen yderligere | tid bestilt | sendt til sekretær | afventer svar}}.
+?[Ny tid] Ny tid: {{Ny tid}}`},
+{id:'o12',cat:'Administrativt',title:'Visitation af henvisning',tags:'henvisning, visitering, prioritering, afvist',fav:false,uses:0,body:`Visitation {{i dag}}
+Indledning: Henvisning fra {{Henviser: praktiserende øjenlæge | egen læge | anden afdeling}} vedr. {{Henvisningsårsag}}.
+?[Begrundelse] Begrundelse: {{Begrundelse}}
+Konklusion: {{Visitation: optages til forundersøgelse | akut tid | afvises – retur til henviser | henvises til praktiserende øjenlæge}}.
+Plan: Prioritet {{Prioritet: akut | inden for 1 uge | inden for 4 uger | almindelig ventetid}}.
+?[Forundersøgelse] Ved forundersøgelse ønskes: {{Undersøgelser+: OCT | synsfelt | biometri | fundusfoto}}.`},
+{id:'o13',cat:'Operation',folder:'Vitreoretinal',title:'Vitrektomi – epiretinal membran / makulahul',tags:'PPV, pars plana, membran-peeling, ILM, tamponade',fav:false,uses:0,body:`Operation {{i dag}}: 23G pars plana vitrektomi {{Øje: OD | OS}}
+{{=Plan: Dråber efter afdelingens standard | Kontrol}}
+Indikation: {{Indikation+: epiretinal membran | makulahul | glaslegemeblødning | netløsning}}.
+Anæstesi: {{Anæstesi: retrobulbær | sub-Tenon | generel}}
+
+Operationsbeskrivelse:
+?[Kombineret faco] Kombineret med fakoemulsifikation og IOL {{IOL}} i kapselsækken.
+Core-vitrektomi. Bagre glaslegemeløsning {{PVD: induceret | allerede til stede}}.
+?[Peeling] Peeling af {{Peeling+: epiretinal membran | ILM}} efter farvning med {{Farve+: brilliant blue | trypanblåt}}.
+Periferi gennemset med indentation: {{Periferi+: ingen rifter | rift behandlet med laser | rift behandlet med kryo}}
+Tamponade: {{Tamponade: luft | SF6 | C3F8 | silikoneolie | ingen}}
+
+Komplikationer: {{Komplikationer+: ingen* | iatrogen rift | blødning | linsekontakt}}
+?[Lejring] Postoperativt: Lejring {{Lejring: ansigt nedad | ingen særlig lejring}} i {{Dage}} dage.
+{{>Plan}}`},
+{id:'o14',cat:'Operation',folder:'Øjenlåg',title:'Excision af øjenlågstumor',tags:'BCC, basalcellekarcinom, excision, pentagon, histologi',fav:false,uses:0,body:`Operation {{i dag}}: Excision af tumor fra {{Lokalisation+: øvre øjenlåg | nedre øjenlåg | mediale øjenkrog | laterale øjenkrog}} {{Øje: OD | OS | OU}}
+{{=Plan: Kontrol}}
+Indikation: Klinisk mistanke om {{Mistanke: basalcellekarcinom | benign forandring}}.
+Anæstesi: Lokalanæstesi.
+
+Operationsbeskrivelse:
+Excision med {{Margin: 2 mm | 3–4 mm | full-thickness pentagon}} margin.
+Lukning: {{Lukning+: direkte sutur | kantotomi og kantolyse | rotationslap | hudtransplantat}}
+Sutur: {{Sutur: 6-0 resorberbar | 6-0 ikke-resorberbar}}
+Præparat sendt til histologi {{Markering: med orienteringssutur | uden markering}}.
+
+Komplikationer: {{Komplikationer+: ingen* | blødning | skade på tårevejene}}
+{{>Plan}}
+Histologisvar meddeles.`},
+{id:'o15',cat:'Operation',folder:'Laser',title:'YAG-kapsulotomi',tags:'Nd:YAG, efterstær, PCO, kapselfibrose, laser',fav:false,uses:0,body:`Operation {{i dag}}: Nd:YAG-kapsulotomi {{Øje: OD | OS | OU}}
+{{=Plan: Afsluttes}}
+Indikation: Bagre kapselfibrose med synsnedsættelse.
+?[Øje!=OU] Visus før: {{Visus før}}
+?[Øje=OU] Visus før: OD {{Visus før OD}}, OS {{Visus før OS}}
+Forbehandling: {{Forbehandling+: apraclonidin | tropicamid}}
+
+Operationsbeskrivelse:
+Energi {{Energi}} mJ, {{Antal skud}} skud. Kapsulotomi {{Resultat: central og tilstrækkelig | udvidet}}.
+?[Øje!=OU] Tryk efter 1 time: {{Tryk efter}} mmHg
+?[Øje=OU] Tryk efter 1 time: OD {{Tryk efter OD}}, OS {{Tryk efter OS}} mmHg
+
+Komplikationer: {{Komplikationer+: ingen* | IOL-pitting | trykstigning}}
+{{>Plan}}`},
+
+{id:'o16',cat:'Forundersøgelse',folder:'Cornea',title:'Cornea – forundersøgelse',tags:'hornhinde, Fuchs, keratokonus, bulløs keratopati, makulering, ar, dystrofi, DMEK',fav:true,uses:0,body:`Forundersøgelse {{i dag}} – cornea
+Indledning: Henvist fra {{Henviser: praktiserende øjenlæge | egen læge | anden afdeling}} pga. {{Henvisningsårsag+: nedsat syn | blænding | morgensløring | smerter | uregelmæssig astigmatisme | kontaktlinseintolerans}} {{Øje: OD | OS | OU}}.
+{{Overskrift: Anamnese* | Aktuelt}}: {{Gener+: gradvist faldende syn | morgensløring | blænding | smerter | lysskyhed}}.
+?[Tidligere øjensygdom] Tidligere: {{Tidligere+: kataraktoperation | keratoplastik | herpes keratitis | glaukom | refraktiv kirurgi}}
+?[Kontaktlinser] Kontaktlinsebruger: {{Kontaktlinser: bløde linser | hårde linser | sklerallinser}}
+Medicin: {{Medicin: se FMK | ingen fast medicin}}. Allergi: {{Allergi: ingen kendte | se CAVE}}
+
+Objektivt:
+Visus: OD {{Visus OD}}, OS {{Visus OS}} {{Korrektion: med egen korrektion | med pinhole | uden korrektion}}
+?[Refraktion] Refraktion: OD {{Refraktion OD}}, OS {{Refraktion OS}}
+Tryk: OD {{Tryk OD}}, OS {{Tryk OS}} mmHg
+{{>Spaltelampe}}
+{{>Oftalmoskopi}}
+?[Pachymetri] Pachymetri (central): OD {{Pachymetri OD}} µm, OS {{Pachymetri OS}} µm
+?[Tomografi] Tomografi: Kmax OD {{Kmax OD}} D, OS {{Kmax OS}} D. Tyndeste punkt OD {{Tyndeste OD}} µm, OS {{Tyndeste OS}} µm
+?[Endotel] Endotelcelletælling: OD {{Endotel OD}} celler/mm², OS {{Endotel OS}} celler/mm²
+
+Konklusion: {{Diagnose+: Fuchs endoteldystrofi | keratokonus | pseudofak bulløs keratopati | corneamakulering | stromal dystrofi | graftsvigt}} {{Øje}}.
+{{>Plan}}
+?[Information om keratoplastik] Informeret om indgreb, forventet forløb, risiko for afstødning og behov for langvarig behandling med steroiddråber.`},
+{id:'o17',cat:'Akut',folder:'Cornea',title:'Keratitis – akut',tags:'hornhindebetændelse, infiltrat, ulcus, kontaktlinse, herpes, acanthamoeba, svamp',fav:true,uses:0,body:`Akut {{i dag}} – keratitis
+{{=Plan: Kontrol}}
+Indledning: Akut henvendelse pga. rødt, smertefuldt øje {{Øje: OD | OS}}.
+{{Overskrift: Aktuelt* | Anamnese}}: {{Symptomer+: smerter | rødme | lysskyhed | tåreflåd | sløret syn}} siden {{Debut}}.
+Risikofaktorer: {{Risikofaktorer+: kontaktlinser | sovet med linser | traume | tidligere herpes keratitis | øjenoverfladesygdom | ingen kendte}}
+
+Objektivt:
+Visus: {{Visus}}
+Tryk: {{Tryk: normalt palpatorisk | ikke målt}}
+Cornea: {{Infiltrat: centralt | paracentralt | perifert}} infiltrat på {{Størrelse}} mm med {{Epitel: epiteldefekt af samme størrelse | mindre epiteldefekt | intakt epitel}}.
+Forkammer: {{Forkammer+: roligt | celler | hypopyon}}
+?[Dendrit] Dendritisk læsion med fluoresceinfarvning – forenelig med herpes simplex keratitis.
+
+Konklusion: Mistanke om {{Ætiologi+: bakteriel keratitis | herpes simplex keratitis | svampekeratitis | acanthamoeba-keratitis | marginal keratitis}} {{Øje}}.
+?[Podning] Skrab taget til {{Podning+: dyrkning | PCR | mikroskopi}}. Kontaktlinser og etui sendt med.
+Behandling: {{Behandling+: @Keratitis-behandling}}
+?[Cykloplegikum] Cykloplegikum: {{Cykloplegikum: cyclopentolat | atropin}}
+{{>Plan}}
+Må ikke bruge kontaktlinser. Informeret om at henvende sig akut ved forværring.`},
+{id:'o18',cat:'Akut',folder:'Cornea',title:'Fremmedlegeme / corneaerosion',tags:'erosion, fremmedlegeme, rustring, recidiverende erosion, ridse',fav:false,uses:0,body:`Akut {{i dag}} – fremmedlegeme eller corneaerosion
+Indledning: Akut henvendelse pga. {{Årsag: fremmedlegeme i cornea | corneaerosion | recidiverende corneaerosion}} {{Øje: OD | OS}}.
+{{Overskrift: Aktuelt* | Anamnese}}: {{Anamnese+: arbejde med slibning eller metal | ridset af negl eller papir | smerter ved opvågning | ukendt årsag}} {{Tidspunkt}}.
+?[Beskyttelsesbriller] Beskyttelsesbriller: {{Beskyttelsesbriller: anvendt | ikke anvendt}}
+
+Objektivt:
+Visus: {{Visus}}
+Cornea: {{Fund+: metalfremmedlegeme | rustring | epiteldefekt | ingen perforation (Seidel negativ)}}. Forkammer {{Forkammer: roligt | celler}}.
+?[Evertering] Øvre øjenlåg everteret – {{Tarsalt: intet fremmedlegeme | fremmedlegeme fjernet}}.
+?[Fjernelse] Fremmedlegeme fjernet med {{Instrument+: kanyle | bor}} efter lokalbedøvelse. {{Rustring: rustring fjernet | rest af rustring efterladt}}.
+
+Konklusion: {{Konklusion+: Fremmedlegeme fjernet | Corneaerosion | Recidiverende corneaerosion}} {{Øje}}.
+Behandling: {{Behandling+: antibiotisk øjensalve | smørende dråber | cykloplegikum}}
+{{>Plan}}
+Informeret om at søge læge ved tiltagende smerter eller synsfald.`},
+{id:'o19',cat:'Operation',folder:'Cornea',title:'DMEK',tags:'Descemet, endotelkeratoplastik, hornhindetransplantation, Fuchs, triple',fav:true,uses:0,body:`Operation {{i dag}}: Descemet membran endotel keratoplastik (DMEK) {{Øje: OD | OS}}
+{{=Plan: Kontrol}}
+Indikation: {{Indikation: Fuchs endoteldystrofi | pseudofak bulløs keratopati | graftsvigt}}.
+Anæstesi: {{Anæstesi: retrobulbær | sub-Tenon | generel}}
+
+Operationsbeskrivelse:
+?[Kombineret kataraktoperation] Kombineret med fakoemulsifikation og IOL {{IOL-model: @IOL-linser}} {{Styrke: @IOL-styrke}} D i kapselsækken.
+Donor: graftdiameter {{Graftdiameter: 7,5 mm | 8,0 mm | 8,5 mm}}, endotel {{Donorendotel}} celler/mm².
+Descemetorhexis {{Descemetorhexis: 8,0 mm | 8,5 mm | 9,0 mm}}. {{Iridotomi: Perifer iridotomi kl. 6 | Iridotomi ikke udført}}.
+Graft indført med {{Injektor: glasinjektor | plastikinjektor}} og udfoldet {{Udfoldning: uden problemer | med besvær}}. Korrekt orientering bekræftet.
+Tamponade: {{Tamponade: luft | SF6 20 %}}, {{Fyldning: ca. 80 % | ca. 90 % | fuld fyldning i 1 time}}.
+
+Komplikationer: {{Komplikationer+: ingen* | graft vendt og korrigeret | blødning i forkammeret | iristraume}}
+Postoperativt: Rygleje i {{Rygleje: 24 timer | 48 timer}}.
+{{>Plan}}`},
+{id:'o20',cat:'Operation',folder:'Cornea',title:'Perforerende keratoplastik',tags:'PK, hornhindetransplantation, keratokonus, makulering, ar, trepanation',fav:false,uses:0,body:`Operation {{i dag}}: Perforerende keratoplastik {{Øje: OD | OS}}
+{{=Plan: Kontrol}}
+Indikation: {{Indikation: keratokonus | corneamakulering | graftsvigt | infektiøs keratitis (terapeutisk)}}.
+Anæstesi: {{Anæstesi: generel | retrobulbær}}
+
+Operationsbeskrivelse:
+Trepanation: værtsseng {{Værtsseng: 7,5 mm | 7,75 mm | 8,0 mm}}, donor {{Donor: 7,75 mm | 8,0 mm | 8,25 mm}}.
+Sutur: {{Sutur: 16 enkeltsuturer 10-0 nylon | fortløbende 10-0 nylon | kombineret enkelt og fortløbende}}. Knuder begravet.
+Forkammer: {{Forkammer: dannet, tæt sår | viskoelastika udskiftet}}
+?[Kombineret] Kombineret med {{Kombineret+: ekstrakapsulær kataraktekstraktion | IOL-udskiftning | iridoplastik}}.
+
+Komplikationer: {{Komplikationer+: ingen* | suprachoroidal blødning | iristraume | linseskade}}
+{{>Plan}}`},
+{id:'o21',cat:'Operation',folder:'Cornea',title:'Crosslinking af cornea',tags:'CXL, keratokonus, riboflavin, UV',fav:false,uses:0,body:`Operation {{i dag}}: Crosslinking af cornea {{Øje: OD | OS}}
+{{=Plan: Kontrol}}
+Indikation: Progredierende keratokonus. Kmax {{Kmax}} D, tyndeste punkt {{Tyndeste punkt}} µm.
+Anæstesi: Topikal.
+
+Operationsbeskrivelse:
+Protokol: {{Protokol: epitel fjernet, standard (3 mW/cm² i 30 min) | epitel fjernet, accelereret (9 mW/cm² i 10 min) | epitel bevaret}}
+?[Abrasio] Epitel fjernet i {{Abrasio: 8 mm | 9 mm}} diameter.
+Riboflavin {{Riboflavin: 0,1 % iso-osmolær | 0,1 % hypo-osmolær}} i {{Indsugning: 30 min | 20 min}}.
+?[Pachymetri før bestråling] Pachymetri før bestråling: {{Pachymetri}} µm
+Bandagekontaktlinse påsat.
+
+Komplikationer: {{Komplikationer+: ingen* | for tynd cornea – hypo-osmolær riboflavin anvendt}}
+{{>Plan}}`},
+{id:'o22',cat:'Kontrol',folder:'Cornea',title:'Keratoplastik – kontrol',tags:'graft, afstødning, DMEK, DSAEK, PK, DALK, suturer',fav:true,uses:0,body:`Kontrol efter keratoplastik {{i dag}}
+Indledning: {{Indledning: Planlagt kontrol | Ekstra kontrol}} efter {{Type: DMEK | DSAEK | perforerende keratoplastik | DALK}} {{Øje: OD | OS}}, opereret {{Operationsdato: %siden}}.
+{{Overskrift: Siden sidst* | Aktuelt}}: {{Forløb+: ingen gener | sløret syn | rødme | lysskyhed | smerter}}.
+
+Objektivt:
+Visus: {{Visus}} {{Korrektion: med egen korrektion | med pinhole | uden korrektion}}. Tryk: {{Tryk}} mmHg
+{{>Spaltelampe}}
+Graft: {{Graft+: klar | tilliggende | delvis løsning | stromaødem | keratiske præcipitater | Khodadoust-linje}}.
+?[Suturer] Suturer: {{Suturer+: alle intakte | løse suturer fjernet | suturer fjernet efter topografi}}.
+?[Pachymetri] Pachymetri: {{Pachymetri}} µm
+?[Endotel] Endotelcelletælling: {{Endotel}} celler/mm²
+
+Konklusion: {{Konklusion+: Klar graft uden tegn på afstødning | Mistanke om afstødning | Graftsvigt}}.
+{{>Plan}}
+?[Information om afstødning] Informeret om symptomer på afstødning: rødme, lysskyhed, synsfald og smerter.`},
+{id:'o23',cat:'Kontrol',folder:'Cornea',title:'Keratokonus – kontrol',tags:'keratokonus, tomografi, Kmax, progression, crosslinking',fav:false,uses:0,body:`Keratokonuskontrol {{i dag}}
+Indledning: {{Indledning: Planlagt kontrol | Ekstra kontrol}} af keratokonus {{Øje: OD | OS | OU}}.
+{{Overskrift: Siden sidst* | Aktuelt}}: {{Forløb+: uændret syn | synsfald | øget lysfølsomhed | problemer med kontaktlinser}}.
+
+Objektivt:
+Visus: OD {{Visus OD}}, OS {{Visus OS}} {{Korrektion: med egen korrektion | med kontaktlinser | uden korrektion}}
+Tomografi: Kmax OD {{Kmax OD}} D, OS {{Kmax OS}} D. Tyndeste punkt OD {{Tyndeste OD}} µm, OS {{Tyndeste OS}} µm.
+Udvikling siden sidst: OD {{Udvikling OD: stationær | progression}}, OS {{Udvikling OS: stationær | progression}}.
+{{>Spaltelampe}}
+?[Kontaktlinser] Kontaktlinser: {{Kontaktlinser: velfungerende | ny tilpasning ønskes}}.
+
+Konklusion: {{Konklusion: Stationær keratokonus | Progredierende keratokonus}} {{Øje}}.
+{{>Plan}}
+?[Information] Informeret om ikke at gnide øjnene.`},
+{id:'o24',cat:'Postoperativ',folder:'Cornea',title:'DMEK – postoperativ kontrol',tags:'luftboble, rebubbling, graftløsning, dag 1',fav:false,uses:0,body:`Postoperativ kontrol {{i dag}}
+Indledning: Kontrol {{Tid: dag 1 | uge 1 | måned 1}} efter DMEK {{Øje: OD | OS}}.
+{{Overskrift: Siden sidst* | Aktuelt}}: {{Forløb+: ingen gener | let gruskornsfornemmelse | smerter | sløret syn}}.
+
+Objektivt:
+Visus: {{Visus}}. Tryk: {{Tryk}} mmHg
+Luftboble: {{Luftboble: ca. 80 % | ca. 50 % | ca. 20 % | resorberet}}.
+Graft: {{Graft: fuldt tilliggende | perifer løsning under 1/3 | løsning over 1/3}}.
+{{>Spaltelampe}}
+?[Pupilblok] Ingen tegn på pupilblok. Perifer iridotomi åben.
+
+Konklusion: {{Konklusion: Tilliggende graft | Perifer graftløsning, observeres | Graftløsning med behov for ny luftinjektion}}.
+{{>Plan}}`},
+{id:'o25',cat:'Operation',folder:'Katarakt',sub:{'Pupilhjælp›Malyugin-ring':['6,25 mm','7,0 mm'],'Pupilhjælp›irishooks':['4 stk.','5 stk.']},title:'Kataraktoperation – kompliceret',tags:'pseudoeksfoliation, zonulasvaghed, kapselruptur, vitrektomi, kapselspændingsring, sulcus',fav:false,uses:0,body:`Operation {{i dag}}: Fakoemulsifikation med IOL-implantation {{Øje: OD | OS}}
+{{=Plan: Dråber efter afdelingens standard | Kontrol}}
+Indikation: Symptomgivende katarakt. Risikofaktorer: {{Risikofaktorer+: pseudoeksfoliation | lille pupil | zonulasvaghed | moden katarakt | tidligere vitrektomi | floppy iris}}.
+Anæstesi: {{Anæstesi: topikal | sub-Tenon | retrobulbær | generel}}
+
+Operationsbeskrivelse:
+?[Pupilhjælp] Pupil: {{Pupilhjælp+: Malyugin-ring | irishooks | intrakameral mydriatikum}}
+?[Trypanblåt] Forreste kapsel farvet med trypanblåt.
+Kapsulorhexis: {{Rhexis+: kontinuerlig | lille, udvidet | med radiær udløber}}
+?[Kapselspændingsring] Kapselspændingsring {{Kapselspændingsring: indsat | Cionni-ring syet til sclera}}.
+Fakoemulsifikation: {{Faco+: divide and conquer | stop and chop | lav-flow teknik}}
+?[Bagre kapselruptur] Bagre kapselruptur under {{Rupturfase: fakoemulsifikation | irrigation og aspiration | IOL-implantation}}. {{Vitrektomi: Forreste vitrektomi via pars plana | Forreste vitrektomi via limbus | Ingen vitrektomi nødvendig}}. Linserester: {{Linserester: ingen | i glaslegemet – henvises til vitrektomi}}.
+?[Triamcinolon] Glaslegeme farvet med triamcinolon.
+IOL: {{IOL-model: @IOL-linser}} {{Styrke: @IOL-styrke}} D i {{IOL-placering: kapselsækken | sulcus | sulcus med optic capture | scleral fiksation}}
+Intrakameral {{Antibiotikum: cefuroxim | moxifloxacin}}. Sår {{Sår+: hydreret og tætte | sutureret med 10-0 nylon}}.
+
+Komplikationer: {{Komplikationer+: ingen* | bagre kapselruptur | forreste vitrektomi udført | iristraume | zonulasvaghed | descemetløsning | linserester i glaslegemet}}
+{{>Plan}}`},
+{id:'o26',cat:'Operation',folder:'Katarakt',title:'Kataraktoperation – torisk IOL',tags:'astigmatisme, torisk, akse, cylinder, markering',fav:false,uses:0,body:`Operation {{i dag}}: Fakoemulsifikation med implantation af torisk IOL {{Øje: OD | OS | OU}}
+{{=Plan: Dråber efter afdelingens standard | Kontrol}}
+Indikation: Symptomgivende katarakt og regulær astigmatisme.
+Anæstesi: {{Anæstesi: topikal | sub-Tenon | generel}}
+
+Operationsbeskrivelse:
+Referenceakse markeret {{Markering: siddende præoperativt | med digitalt navigationssystem}}.
+Incision: {{Incision: 2,2 mm temporal clear cornea | 2,4 mm superior clear cornea}} og sideport.
+Kapsulorhexis kontinuerlig, ca. 5,5 mm. Fakoemulsifikation {{Faco+: ukompliceret | divide and conquer | stop and chop}}.
+?[Øje!=OU] IOL: {{IOL-model: @IOL-linser}} {{Styrke: @IOL-styrke}} D, cylinder {{Cylinder}} D, placeret i akse {{Akse}}°.
+?[Øje=OU] IOL OD: {{IOL-model OD: @IOL-linser}} {{Styrke OD: @IOL-styrke}} D, cylinder {{Cylinder OD}} D, akse {{Akse OD}}°.
+?[Øje=OU] IOL OS: {{IOL-model OS: @IOL-linser}} {{Styrke OS: @IOL-styrke}} D, cylinder {{Cylinder OS}} D, akse {{Akse OS}}°.
+Linsens akse kontrolleret efter fjernelse af viskoelastika.
+Intrakameral {{Antibiotikum: cefuroxim | moxifloxacin}}. Sår hydreret og tætte.
+?[Øje=OU] Bilateral operation: andet øje behandlet som separat indgreb med ny afdækning, nye instrumenter og nye lotnumre.
+
+Komplikationer: {{Komplikationer+: ingen* | bagre kapselruptur | IOL roteret til korrekt akse}}
+{{>Plan}}`},
+{id:'o27',cat:'Operation',folder:'Linse',title:'Sekundær IOL / IOL-udskiftning',tags:'afaki, luxeret IOL, Yamane, iris-klolinse, sclera, sulcus, reposition',fav:false,uses:0,body:`Operation {{i dag}}: {{Indgreb: sekundær IOL-implantation | IOL-udskiftning | reposition af luxeret IOL}} {{Øje: OD | OS}}
+{{=Plan: Dråber efter afdelingens standard | Kontrol}}
+Indikation: {{Indikation+: afaki | luxeret IOL | subluxeret IOL-kapselkompleks | forkert IOL-styrke | uklar IOL}}.
+Anæstesi: {{Anæstesi: retrobulbær | sub-Tenon | generel}}
+
+Operationsbeskrivelse:
+?[Vitrektomi] {{Vitrektomi: 23G pars plana vitrektomi | forreste vitrektomi}} udført.
+?[Eksplantation] Tidligere IOL eksplanteret via {{Eksplantation: 2,4 mm incision efter opklipning | scleral tunnel}}.
+Fiksation: {{Fiksation: sulcus | intrascleral haptikfiksation (Yamane-teknik) | scleral suturering | iris-klolinse retropupillært | iris-klolinse prepupillært}}
+IOL: {{IOL-model: @IOL-linser}} {{Styrke: @IOL-styrke}} D
+Sår {{Sår: hydreret og tætte | sutureret med 10-0 nylon}}. Intrakameral {{Antibiotikum: cefuroxim | moxifloxacin}}.
+
+Komplikationer: {{Komplikationer+: ingen* | blødning | iatrogen rift | iristraume}}
+{{>Plan}}`},
+{id:'o28',cat:'Akut',folder:'Linse',title:'Mistanke om endoftalmitis',tags:'endoftalmitis, hypopyon, infektion efter operation, injektion, glaslegemetap',fav:false,uses:0,body:`Akut {{i dag}} – mistanke om endoftalmitis
+{{=Plan: Kontrol}}
+Indledning: Akut henvendelse efter {{Indgreb: kataraktoperation | intravitreal injektion | vitrektomi | keratoplastik}} {{Øje: OD | OS}} {{Indgrebsdato: %siden}}.
+{{Overskrift: Aktuelt* | Anamnese}}: {{Symptomer+: smerter | rødme | synsfald | hævede øjenlåg}}.
+
+Objektivt:
+Visus: {{Visus: lysopfattelse | håndbevægelser | fingertælling}}
+Tryk: {{Tryk}} mmHg
+Forsegment: {{Forsegment+: fibrin | hypopyon | celler 3+ | corneaødem}}
+?[Hypopyon] Hypopyon: {{Hypopyonhøjde}} mm
+Fundus: {{Fundus: intet indblik | nedsat indblik | rød refleks}}
+?[Ultralyd] Ultralyd: {{Ultralyd: glaslegemeopaciteter, nethinden tilliggende | netløsning}}
+
+Konklusion: Mistanke om {{Konklusion: akut postoperativ endoftalmitis | endoftalmitis efter intravitreal injektion}} {{Øje}}.
+Behandling: {{Behandling+: glaslegemetap og intravitreal vancomycin og ceftazidim | akut vitrektomi}}. Prøver sendt til {{Prøver+: dyrkning | PCR}}.
+{{>Plan}}
+Bagvagt orienteret.`},
+{id:'o29',cat:'Præoperativ',folder:'Cornea',title:'Præoperativ samtale – keratoplastik',tags:'hornhindetransplantation, DMEK, samtykke, afstødning, rygleje',fav:false,uses:0,body:`Præoperativ samtale {{i dag}} – keratoplastik
+{{=Plan: Operation som planlagt}}
+Indledning: Præoperativ samtale før {{Indgreb: DMEK | DMEK kombineret med kataraktoperation | DSAEK | perforerende keratoplastik | DALK}} {{Øje: OD | OS}} i {{Anæstesi: lokalanæstesi | generel anæstesi}}.
+{{Overskrift: Aktuelt* | Siden sidst}}: {{Forløb+: uændrede forhold siden forundersøgelsen | tiltagende gener | nye symptomer}}.
+Antikoagulation: {{AK-behandling: ingen | fortsættes | pauseres efter plan}}
+?[Objektivt]
+?[Objektivt] Objektivt:
+?[Objektivt] Visus: OD {{Visus OD}}, OS {{Visus OS}}. Tryk: OD {{Tryk OD}}, OS {{Tryk OS}} mmHg
+?[Kombineret kataraktoperation] Planlagt IOL {{IOL-model: @IOL-linser}} {{Styrke: @IOL-styrke}} D med mål-refraktion {{Mål-refraktion: ca. -0,5 D | ca. -1,0 D}} på grund af forventet hyperop forskydning.
+
+Konklusion: Egnet til operation. Information givet om formål, forløb og risici, herunder graftsvigt, afstødning, infektion, forhøjet tryk og eventuelt behov for ny operation.
+?[Rygleje] Instrueret i rygleje i {{Rygleje: 24 timer | 48 timer}} efter operationen.
+Steroiddråber i mindst {{Steroidvarighed: 12 måneder | længerevarende i lav dosis}}. Symptomer på afstødning gennemgået: rødme, lysskyhed, synsfald og smerter.
+Patienten har haft mulighed for at stille spørgsmål og giver informeret samtykke.
+Præoperativ dråbeplan: {{Præoperativ dråbeplan: #Præparater}}
+{{>Plan}}`},
+
+{id:'o30',cat:'Byggeklodser',title:'Spaltelampe',tags:'objektiv undersøgelse, forsegment, normalfund, byggeklods',fav:false,uses:0,body:`?[!Forskellige fund OD/OS] Spaltelampe: {{Øjenlåg+: @Øjenlåg | Pæne øjenlågskanter*}}. {{TMH: @TMH | Intakt TMH*}}. {{Bulbus+: @Bulbus | Bulbus bleg*}}. Cornea {{Cornea+: @Cornea | klar*}}. {{Forkammer+: @Forkammer | Ingen IOR*}}. Iris {{Iris+: @Iris | nat*}}. Lens {{Lens: @Lens | klar*}}.
+?[Forskellige fund OD/OS] Spaltelampe OD: {{Øjenlåg OD+: @Øjenlåg | Pæne øjenlågskanter*}}. {{TMH OD: @TMH | Intakt TMH*}}. {{Bulbus OD+: @Bulbus | Bulbus bleg*}}. Cornea {{Cornea OD+: @Cornea | klar*}}. {{Forkammer OD+: @Forkammer | Ingen IOR*}}. Iris {{Iris OD+: @Iris | nat*}}. Lens {{Lens OD: @Lens | klar*}}.
+?[Forskellige fund OD/OS] Spaltelampe OS: {{Øjenlåg OS+: @Øjenlåg | Pæne øjenlågskanter*}}. {{TMH OS: @TMH | Intakt TMH*}}. {{Bulbus OS+: @Bulbus | Bulbus bleg*}}. Cornea {{Cornea OS+: @Cornea | klar*}}. {{Forkammer OS+: @Forkammer | Ingen IOR*}}. Iris {{Iris OS+: @Iris | nat*}}. Lens {{Lens OS: @Lens | klar*}}.`},
+{id:'o31',cat:'Byggeklodser',title:'Oftalmoskopi',tags:'objektiv undersøgelse, fundus, bagsegment, normalfund, byggeklods',fav:false,uses:0,body:`?[!Forskellige fund OD/OS] Oftalmoskopi ({{Pupil: @Pupil | dilateret*}}): {{Indblik: @Indblik | Klart indblik*}} til {{Papil+: @Papil | velafgrænset papil*}}. {{Kar+: @Kar | Alderssvarende kar*}}. Makula {{Makula+: @Makula | i.a.*}}.
+?[!Forskellige fund OD/OS]?[Periferi] Perifere retina {{Periferi+: @Periferi | overalt tilliggende uden huller eller rifter*}}.
+?[Forskellige fund OD/OS] Oftalmoskopi OD ({{Pupil}}): {{Indblik OD: @Indblik | Klart indblik*}} til {{Papil OD+: @Papil | velafgrænset papil*}}. {{Kar OD+: @Kar | Alderssvarende kar*}}. Makula {{Makula OD+: @Makula | i.a.*}}.
+?[Forskellige fund OD/OS]?[Periferi] Perifere retina OD {{Periferi OD+: @Periferi | overalt tilliggende uden huller eller rifter*}}.
+?[Forskellige fund OD/OS] Oftalmoskopi OS ({{Pupil}}): {{Indblik OS: @Indblik | Klart indblik*}} til {{Papil OS+: @Papil | velafgrænset papil*}}. {{Kar OS+: @Kar | Alderssvarende kar*}}. Makula {{Makula OS+: @Makula | i.a.*}}.
+?[Forskellige fund OD/OS]?[Periferi] Perifere retina OS {{Periferi OS+: @Periferi | overalt tilliggende uden huller eller rifter*}}.`},
+{id:'o32',cat:'Forundersøgelse',title:'Forundersøgelse – generel',tags:'ny henvisning, første besøg, objektiv undersøgelse',fav:true,uses:0,body:`Forundersøgelse {{i dag}}
+Indledning: Henvist fra {{Henviser: praktiserende øjenlæge | egen læge | anden afdeling}} pga. {{Henvisningsårsag}} {{Øje: OD | OS | OU}}.
+{{Overskrift: Anamnese* | Aktuelt}}: {{Anamnese}}
+?[Tidligere øjensygdom] Tidligere øjensygdom: {{Tidligere øjensygdom}}
+Medicin: {{Medicin: se FMK | ingen fast medicin}}. Allergi: {{Allergi: ingen kendte | se CAVE}}
+
+Objektivt:
+Visus: OD {{Visus OD}}, OS {{Visus OS}} {{Korrektion: med egen korrektion | med pinhole | uden korrektion}}
+Tryk: OD {{Tryk OD}}, OS {{Tryk OS}} mmHg
+{{>Spaltelampe}}
+{{>Oftalmoskopi}}
+?[OCT] OCT: {{OCT}}
+
+Konklusion: {{Konklusion}}
+{{>Plan}}`},
+{id:'o33',cat:'Kontrol',title:'Ambulant kontrol – generel',tags:'opfølgning, kontrolbesøg, objektiv undersøgelse',fav:true,uses:0,body:`Ambulant kontrol {{i dag}}
+Indledning: {{Indledning: Planlagt kontrol | Ekstra kontrol | Kontrol efter behandling}} af {{Årsag}} {{Øje: OD | OS | OU}}.
+{{Overskrift: Siden sidst* | Aktuelt}}: {{Forløb+: velbefindende | uændrede gener | nye symptomer}}.
+
+Objektivt:
+Visus: OD {{Visus OD}}, OS {{Visus OS}} {{Korrektion: med egen korrektion | med pinhole | uden korrektion}}
+Tryk: OD {{Tryk OD}}, OS {{Tryk OS}} mmHg
+{{>Spaltelampe}}
+?[Oftalmoskopi] {{>Oftalmoskopi}}
+
+Konklusion: {{Konklusion}}
+{{>Plan}}`},
+{id:'o34',cat:'Byggeklodser',title:'Plan',tags:'plan, kontrol, observation, operation, afslutning, dråbeplan, øjendråber, behandlingsplan, byggeklods',fav:false,uses:0,body:`{{=Operationsøje: ~Øje}}
+Plan: {{Plan+: @Plan}}.
+?[Plan=Opskrives til operation] Operation: {{Operation+: @Operationer}} {{Operationsøje: OD | OS | OU}}. {{Information+: Informeret om indgreb, forventet forløb og risici* | Skriftlig information udleveret | Giver informeret samtykke | Ønsker operation | Ønsker betænkningstid}}.
+Dråbeplan: {{Dråbeplan: #Præparater}}`},
+{id:'o35',cat:'Kontrol',folder:'Cornea',title:'Keratitis – kontrol',tags:'hornhindebetændelse, infiltrat, ulcus, dyrkningssvar, opfølgning',fav:false,uses:0,body:`Kontrol {{i dag}} – keratitis
+{{=Plan: Kontrol}}
+Indledning: {{Indledning: Planlagt kontrol | Ekstra kontrol}} af {{Ætiologi+: bakteriel keratitis | herpes simplex keratitis | svampekeratitis | acanthamoeba-keratitis | marginal keratitis}} {{Øje: OD | OS}}, behandling startet {{Behandlingsstart: %siden}}.
+{{Overskrift: Siden sidst* | Aktuelt}}: {{Forløb+: mindre smerter | mindre rødme | bedre syn | uændrede gener | tiltagende smerter | dårligere syn}}. Compliance: {{Compliance: god | usikker}}.
+?[Dyrkningssvar] Dyrkningssvar: {{Dyrkningssvar}}
+
+Objektivt:
+Visus: {{Visus}}. Tryk: {{Tryk: normalt palpatorisk | ikke målt}}
+{{>Spaltelampe}}
+Infiltrat: {{Infiltrat: mindre | uændret | større}}, nu {{Størrelse}} mm. Epiteldefekt: {{Epiteldefekt: lukket | mindre | uændret | større}}.
+?[Udtynding] Udtynding: {{Udtynding: let | moderat | udtalt – risiko for perforation}}.
+
+Konklusion: {{Konklusion: Keratitis i bedring | Uændret keratitis | Keratitis i forværring}} {{Øje}}.
+{{>Plan}}
+Må ikke bruge kontaktlinser. Informeret om at henvende sig akut ved forværring.`},
+{id:'o36',cat:'Akut',folder:'Cornea',title:'Herpes simplex keratitis',tags:'HSV, dendrit, dendritisk ulcus, geografisk ulcus, stromal keratitis, endotheliitis, aciclovir, valaciclovir',fav:false,uses:0,body:`Akut {{i dag}} – herpes simplex keratitis
+{{=Plan: Kontrol}}
+Indledning: Akut henvendelse pga. {{Symptomer+: rødme | smerter | lysskyhed | sløret syn | tåreflåd}} {{Øje: OD | OS}}.
+{{Overskrift: Aktuelt* | Anamnese}}: Symptomer siden {{Debut}}. Tidligere herpes keratitis: {{Tidligere episoder: ingen | 1 tidligere episode | flere tidligere episoder}}. Forebyggende behandling: {{Forebyggende: ingen | valaciclovir | aciclovir}}.
+
+Objektivt:
+Visus: {{Visus}}. Tryk: {{Tryk}} mmHg
+{{>Spaltelampe}}
+Herpesforandringer: {{Form+: dendritisk ulcus | geografisk ulcus | stromal keratitis uden ulceration | stromal keratitis med ulceration | endotheliitis}}.
+Sensibilitet i cornea: {{Sensibilitet: normal | nedsat | ophævet}}.
+
+Konklusion: {{Konklusion+: Epitelial herpes simplex keratitis | Stromal herpes simplex keratitis | Herpes simplex endotheliitis}} {{Øje}}.
+?[Peroral behandling] Peroral behandling: {{Peroral: valaciclovir | aciclovir}} {{Peroral dosis}}.
+{{>Plan}}
+Informeret om at henvende sig ved forværring eller nye symptomer.`},
+{id:'o37',cat:'Akut',folder:'Cornea',title:'Herpes zoster ophthalmicus',tags:'helvedesild, HZO, zoster, trigeminus, Hutchinson, uveitis',fav:false,uses:0,body:`Akut {{i dag}} – herpes zoster ophthalmicus
+{{=Plan: Kontrol}}
+Indledning: {{Indledning: Akut henvendelse | Henvist fra egen læge}} pga. herpes zoster ophthalmicus {{Øje: OD | OS}}.
+{{Overskrift: Aktuelt* | Anamnese}}: Udslæt siden {{Debut}}. {{Symptomer+: smerter | rødme | lysskyhed | sløret syn}}. Antiviral behandling: {{Antiviral: ikke startet | valaciclovir startet | aciclovir startet}}.
+?[Hutchinsons tegn] Hutchinsons tegn: udslæt på næsetippen.
+
+Objektivt:
+Visus: {{Visus}}. Tryk: {{Tryk}} mmHg
+{{>Spaltelampe}}
+Øjenengagement: {{Engagement+: ingen | konjunktivitis | pseudodendritter | stromal keratitis | uveitis anterior | episcleritis | scleritis}}.
+?[Oftalmoskopi] {{>Oftalmoskopi}}
+
+Konklusion: Herpes zoster ophthalmicus {{Konklusion: uden øjenengagement | med øjenengagement}} {{Øje}}.
+{{>Plan}}
+Informeret om at henvende sig ved synsfald, tiltagende smerter eller rødme.`},
+{id:'o38',cat:'Forundersøgelse',folder:'Cornea',title:'Tørre øjne – forundersøgelse',tags:'øjenoverflade, keratoconjunctivitis sicca, meibomsk kirteldysfunktion, blefaritis, Sjögren, Schirmer',fav:false,uses:0,body:`Forundersøgelse {{i dag}} – tørre øjne
+{{=Plan: Behandling}}
+Indledning: Henvist fra {{Henviser: praktiserende øjenlæge | egen læge | anden afdeling}} pga. {{Henvisningsårsag+: tørre øjne | gruskornsfornemmelse | svie | tåreflåd | svingende syn}} {{Øje: OD | OS | OU}}.
+{{Overskrift: Anamnese* | Aktuelt}}: Gener i {{Varighed: måneder | år}}, værst {{Forværring+: ved skærmarbejde | i blæst | om morgenen | om aftenen}}. Hidtidig behandling: {{Hidtidig behandling+: fugtende dråber | øjenlågshygiejne | ingen}}.
+?[Systemisk sygdom] Systemisk sygdom: {{Systemisk+: Sjögrens syndrom | reumatoid artrit | rosacea | skjoldbruskkirtelsygdom}}.
+Medicin: {{Medicin: se FMK | ingen fast medicin}}. Allergi: {{Allergi: ingen kendte | se CAVE}}
+
+Objektivt:
+Visus: OD {{Visus OD}}, OS {{Visus OS}} {{Korrektion: med egen korrektion | med pinhole | uden korrektion}}
+Tårefilmens opbrudstid: OD {{Opbrudstid OD}} s, OS {{Opbrudstid OS}} s.
+?[Schirmer] Schirmers test: OD {{Schirmer OD}} mm, OS {{Schirmer OS}} mm efter 5 minutter.
+{{>Spaltelampe}}
+Fluoresceinfarvning: {{Farvning: ingen farvning | let punktat farvning | moderat punktat farvning | udtalt punktat farvning}}.
+Meibomske kirtler: {{Meibom+: normale | fortykket sekret | tilstoppede udførselsgange | atrofi}}.
+
+Konklusion: {{Konklusion+: Evaporativ tørhed | Nedsat tåreproduktion | Meibomsk kirteldysfunktion | Blefaritis}} {{Øje}}.
+{{>Plan}}
+?[Øjenlågshygiejne] Instrueret i øjenlågshygiejne med varme omslag og massage.`},
+{id:'o39',cat:'Kontrol',folder:'Cornea',title:'Fuchs endoteldystrofi – kontrol',tags:'Fuchs, guttae, endotel, ødem, morgensløring, pachymetri, DMEK',fav:false,uses:0,body:`Kontrol {{i dag}} – Fuchs endoteldystrofi
+{{=Plan: Kontrol}}
+Indledning: {{Indledning: Planlagt kontrol | Ekstra kontrol}} af Fuchs endoteldystrofi {{Øje: OD | OS | OU}}.
+{{Overskrift: Siden sidst* | Aktuelt}}: {{Forløb+: uændret syn | morgensløring | tiltagende sløring | blænding | smerter}}.
+
+Objektivt:
+Visus: OD {{Visus OD}}, OS {{Visus OS}} {{Korrektion: med egen korrektion | med pinhole | uden korrektion}}
+Tryk: OD {{Tryk OD}}, OS {{Tryk OS}} mmHg
+{{>Spaltelampe}}
+Guttae: {{Guttae: let | moderat | konfluerende}}. Ødem: {{Ødem+: intet | let stromaødem | stromaødem | epitelødem | bullae}}.
+?[Pachymetri] Pachymetri (central): OD {{Pachymetri OD}} µm, OS {{Pachymetri OS}} µm
+?[Endotel] Endotelcelletælling: OD {{Endotel OD}} celler/mm², OS {{Endotel OS}} celler/mm²
+?[Oftalmoskopi] {{>Oftalmoskopi}}
+
+Konklusion: {{Konklusion: Stationær Fuchs endoteldystrofi | Progredierende Fuchs endoteldystrofi | Behandlingskrævende Fuchs endoteldystrofi}} {{Øje}}.
+{{>Plan}}`},
+{id:'o40',cat:'Forundersøgelse',folder:'Cornea',title:'Pterygium – forundersøgelse',tags:'pterygium, vingehinde, konjunktiva, astigmatisme',fav:false,uses:0,body:`Forundersøgelse {{i dag}} – pterygium
+{{=Plan: Opskrives til operation}}
+{{=Operation: pterygiumexcision med konjunktivaltransplantat}}
+Indledning: Henvist fra {{Henviser: praktiserende øjenlæge | egen læge | anden afdeling}} pga. pterygium {{Øje: OD | OS | OU}}.
+{{Overskrift: Anamnese* | Aktuelt}}: {{Gener+: kosmetiske gener | irritation | rødme | synsforstyrrelse}}.
+?[Recidiv] Recidiv efter operation {{Tidligere operation}}.
+Medicin: {{Medicin: se FMK | ingen fast medicin}}. Allergi: {{Allergi: ingen kendte | se CAVE}}
+
+Objektivt:
+Visus: OD {{Visus OD}}, OS {{Visus OS}} {{Korrektion: med egen korrektion | med pinhole | uden korrektion}}
+?[Topografi] Topografi: induceret astigmatisme {{Astigmatisme}} D.
+{{>Spaltelampe}}
+Pterygium: {{Lokalisation: nasalt | temporalt | nasalt og temporalt}}, {{Udbredelse: ca. 2 mm ind på cornea | midtvejs til pupilkanten | når pupilkanten}}, {{Aktivitet: inaktivt | aktivt med vaskularisering}}.
+
+Konklusion: {{Konklusion: Symptomgivende pterygium | Pterygium uden behandlingsindikation | Recidiverende pterygium}} {{Øje}}.
+{{>Plan}}`},
+{id:'o41',cat:'Operation',folder:'Cornea',title:'Pterygiumexcision',tags:'pterygium, konjunktivaltransplantat, amnionmembran, fibrinlim, mitomycin',fav:false,uses:0,body:`Operation {{i dag}}: Pterygiumexcision med {{Teknik: autologt konjunktivaltransplantat | amnionmembran | bar sclera}} {{Øje: OD | OS}}
+{{=Plan: Dråber efter afdelingens standard | Kontrol}}
+Indikation: {{Indikation+: symptomgivende pterygium | recidiv | induceret astigmatisme | truer synsaksen}}.
+Anæstesi: {{Anæstesi: topikal og subkonjunktival | sub-Tenon | retrobulbær}}
+
+Operationsbeskrivelse:
+Pterygium dissekeret fra cornea og sclera.
+?[Mitomycin C] Mitomycin C {{Mitomycin: 0,02 % i 1 minut | 0,02 % i 2 minutter}} applikeret og skyllet grundigt.
+?[Transplantat] Transplantat fra {{Donorsted: øvre bulbære konjunktiva | nedre bulbære konjunktiva}} fikseret med {{Fiksation: fibrinlim | suturer | fibrinlim og suturer}}.
+Præparat sendt til histologi: {{Histologi: ja | nej}}.
+
+Komplikationer: {{Komplikationer+: ingen* | blødning | transplantat roteret og korrigeret}}
+{{>Plan}}`},
+{id:'o42',cat:'Kontrol',folder:'Cornea',title:'Recidiverende corneaerosion – kontrol',tags:'erosion, epitel, basalmembrandystrofi, map-dot-fingerprint, stromal punktur, fototerapeutisk keratektomi',fav:false,uses:0,body:`Kontrol {{i dag}} – recidiverende corneaerosion
+{{=Plan: Kontrol}}
+Indledning: {{Indledning: Planlagt kontrol | Ekstra kontrol}} af recidiverende corneaerosion {{Øje: OD | OS | OU}}.
+{{Overskrift: Siden sidst* | Aktuelt}}: {{Forløb+: ingen nye anfald | færre anfald | uændret hyppighed af anfald | hyppigere anfald | smerter ved opvågning}}. Hidtidig behandling: {{Hidtidig behandling+: fugtende øjensalve til natten | hyperton saltvandssalve til natten | bandagekontaktlinse | ingen}}.
+
+Objektivt:
+Visus: OD {{Visus OD}}, OS {{Visus OS}} {{Korrektion: med egen korrektion | med pinhole | uden korrektion}}
+{{>Spaltelampe}}
+Epitel: {{Epitel+: intakt | løst epitel | mikrocyster | epiteldefekt}}.
+?[Basalmembrandystrofi] Tegn på epitelial basalmembrandystrofi (map-dot-fingerprint-forandringer).
+
+Konklusion: {{Konklusion: Recidiverende corneaerosion i ro | Fortsat recidiverende corneaerosion | Behandlingskrævende recidiverende corneaerosion}} {{Øje}}.
+{{>Plan}}
+Informeret om at holde øjet fugtigt om natten og om at åbne øjnene forsigtigt ved opvågning.`},
+{id:'o43',cat:'Akut',folder:'Cornea',title:'Acanthamoeba-keratitis',tags:'acanthamoeba, kontaktlinser, postevand, ringinfiltrat, radiær keratoneuritis, konfokal mikroskopi, PHMB',fav:false,uses:0,body:`Akut {{i dag}} – mistanke om acanthamoeba-keratitis
+{{=Plan: Kontrol}}
+Indledning: {{Indledning: Akut henvendelse | Henvist fra praktiserende øjenlæge}} pga. mistanke om acanthamoeba-keratitis {{Øje: OD | OS}}.
+{{Overskrift: Aktuelt* | Anamnese}}: {{Symptomer+: udtalte smerter | rødme | lysskyhed | sløret syn | tåreflåd}} siden {{Debut}}.
+Risikofaktorer: {{Risikofaktorer+: kontaktlinser | linser skyllet i postevand | badning eller svømning med linser | sovet med linser | traume}}.
+?[Tidligere behandling] Tidligere behandlet for {{Tidligere behandling: herpes simplex keratitis | bakteriel keratitis}} uden effekt.
+
+Objektivt:
+Visus: {{Visus}}. Tryk: {{Tryk: normalt palpatorisk | ikke målt}}
+{{>Spaltelampe}}
+Acanthamoeba-forandringer: {{Fund+: epiteliopati | pseudodendritter | perineural infiltration (radiær keratoneuritis) | ringinfiltrat | stromalt infiltrat | scleritis}}.
+?[Konfokal mikroskopi] Konfokal mikroskopi: {{Konfokal: cyster påvist | ingen cyster påvist}}.
+?[Podning] Skrab taget til {{Podning+: PCR | dyrkning | mikroskopi}}. Kontaktlinser, etui og linsevæske sendt med.
+
+Konklusion: {{Konklusion: Mistanke om acanthamoeba-keratitis | Verificeret acanthamoeba-keratitis}} {{Øje}}.
+{{>Plan}}
+Må ikke bruge kontaktlinser. Informeret om langvarigt behandlingsforløb og om at henvende sig ved forværring.`},
+{id:'o44',cat:'Akut',folder:'Cornea',title:'Kemisk øjenskade',tags:'ætsning, base, kalk, syre, skylning, pH, limbal iskæmi, Roper-Hall, Dua',fav:false,uses:0,body:`Akut {{i dag}} – kemisk øjenskade
+{{=Plan: Kontrol}}
+Indledning: Akut henvendelse efter {{Stof: base (fx kalk, cement eller ludopløsning) | syre | opløsningsmiddel | ukendt stof}} i {{Øje: OD | OS | OU}} kl. {{Tidspunkt}}.
+{{Overskrift: Aktuelt* | Anamnese}}: Skylning før ankomst: {{Skylning før ankomst: ingen | med vand i under 15 minutter | med vand i over 15 minutter}}. {{Symptomer+: smerter | sløret syn | lysskyhed}}.
+
+Objektivt:
+pH før skylning: {{pH før}}. Skyllet med {{Skyllevæske: isotonisk saltvand | Ringer-laktat | sterilt vand}} {{Skyllemængde}} liter til pH {{pH efter}}.
+Fornices gennemset med evertering af øvre øjenlåg: {{Fornices: ingen partikler | partikler fjernet}}.
+Visus: {{Visus}}. Tryk: {{Tryk}} mmHg
+{{>Spaltelampe}}
+Epiteldefekt i cornea: {{Epiteldefekt: ingen | partiel | total}}. Konjunktival epiteldefekt: {{Konjunktiva: ingen | partiel | udbredt}}.
+Limbal iskæmi: {{Limbal iskæmi: ingen | under 1/3 af limbus | 1/3–1/2 af limbus | over 1/2 af limbus}}.
+
+Konklusion: Kemisk øjenskade {{Øje}}, {{Grad: let | moderat | svær}} (Roper-Hall grad {{Roper-Hall: I | II | III | IV}}).
+{{>Plan}}
+Informeret om at henvende sig akut ved forværring.`},
+{id:'o45',cat:'Akut',folder:'Cornea',title:'Kontaktlinsekomplikation',tags:'kontaktlinser, linser, sterile infiltrater, papillær konjunktivitis, neovaskularisering, linsepause',fav:false,uses:0,body:`Akut {{i dag}} – kontaktlinsekomplikation
+{{=Plan: Kontrol}}
+Indledning: Akut henvendelse pga. {{Symptomer+: rødme | smerter | lysskyhed | sløret syn | fremmedlegemefornemmelse}} hos kontaktlinsebruger {{Øje: OD | OS | OU}}.
+{{Overskrift: Aktuelt* | Anamnese}}: Symptomer siden {{Debut}}. Linsetype: {{Linsetype: bløde endagslinser | bløde månedslinser | hårde linser | sklerallinser | ortokeratologiske linser}}. Linsehygiejne: {{Hygiejne+: god hygiejne | sovet med linser | skyllet i postevand | badet med linser | overskredet anbefalet brugstid}}.
+
+Objektivt:
+Visus: {{Visus}}. Tryk: {{Tryk: normalt palpatorisk | ikke målt}}
+{{>Spaltelampe}}
+Fund: {{Fund+: ingen infiltrater | perifere sterile infiltrater | infiltrat med epiteldefekt | papillær konjunktivitis | neovaskularisering | punktat keratopati}}.
+?[Podning] Skrab taget til {{Podning+: dyrkning | PCR | mikroskopi}}. Kontaktlinser og etui sendt med.
+
+Konklusion: {{Konklusion: Kontaktlinserelateret keratitis | Sterile kontaktlinseinfiltrater | Kontaktlinseinduceret papillær konjunktivitis | Overforbrug af kontaktlinser}} {{Øje}}.
+{{>Plan}}
+Kontaktlinsepause indtil {{Linsepause: næste kontrol | fuldstændig opheling | videre aftale}}. Informeret om linsehygiejne.`},
+];
+/* the Plan block replaces the plain plan line; templates after an operation get a drop plan */
+const PLANIDS=['o8','o32','o33'],RXIDS=['o6','o7','o19','o20','o22','o24','o25','o26'],RXL='Dråbeplan: {{Dråbeplan: #Præparater}}';
+const planify=b=>b.replace(/^Plan: \{\{Plan\}\}$/m,'{{>Plan}}').replace(/^Plan: \{\{Plan: ny kontrol \| afsluttes til praktiserende øjenlæge \| henvises videre\}\} \{\{Tidspunkt\}\}$/m,'{{>Plan}}');
+function addRx(b){if(b.includes('#Præparater')||b.includes('{{>Plan}}'))return b;const a=b.split('\n'),i=a.findIndex(l=>/^(?:\?\[[^\]]+\]\s*)*(?:Plan|Postoperativt):/.test(l));a.splice(i<0?a.length:i,0,RXL);return a.join('\n')}
+for(const x of SEED){if(PLANIDS.includes(x.id))x.body=planify(x.body);if(RXIDS.includes(x.id))x.body=addRx(x.body)}
+const LSEED={
+'IOL-linser':{o:['monofokal','torisk','EDOF','multifokal'],sub:{'monofokal':['SN60WF','ZCB00','CT Lucia 611P'],'torisk':['SN6ATx','ZCT'],'EDOF':['Vivity','Symfony'],'multifokal':['PanOptix','Synergy']},subm:{}},
+'IOL-styrke':{o:['+16,0','+17,0','+18,0','+18,5','+19,0','+19,5','+20,0','+20,5','+21,0','+21,5','+22,0','+22,5','+23,0','+23,5','+24,0','+25,0','+26,0'],sub:{},subm:{}},
+'Anti-VEGF':{o:['aflibercept 2 mg','aflibercept 8 mg','faricimab','ranibizumab'],sub:{},subm:{}},
+'Keratitis-behandling':{o:['moxifloxacin','forstærkede antibiotikadråber','aciclovir','natamycin','voriconazol','PHMB'],sub:{'moxifloxacin':['hver time døgnet rundt','hver time i vågen tid','4 gange dagligt'],'aciclovir':['øjensalve 5 gange dagligt','tabletter'],'natamycin':['hver time'],'voriconazol':['hver time']},subm:{}},
+'Øjenlåg':{o:['Pæne øjenlågskanter','Blefaritis','Meibomitis','Chalazion','Ektropion','Entropion','Ptose','Dermatochalasis'],sub:{},subm:{}},
+'TMH':{o:['Intakt TMH','Lav TMH','Høj TMH'],sub:{},subm:{}},
+'Bulbus':{o:['Bulbus bleg','Let konjunktival injektion','Ciliær injektion','Blandet injektion','Subkonjunktival blødning'],sub:{},subm:{}},
+'Cornea':{o:['klar','med guttae','med stromaødem','med epitelødem','med epiteldefekt','med punktat keratopati','med infiltrat','med dendritisk læsion','med makulering','med vaskularisering','med central udtynding','med perifer udtynding','med Descemetfolder','med keratiske præcipitater','med båndkeratopati','med Vogt-striae','med Fleischer-ring','med apikal makulering','med hydrops','med pterygium','med fremmedlegeme'],sub:{'med infiltrat':['centralt','paracentralt','perifert']},subm:{}},
+'Forkammer':{o:['Ingen IOR','Celler 1+','Celler 2+','Celler 3+','Flare','Fibrin','Hypopyon','Lavt forkammer'],sub:{},subm:{}},
+'Iris':{o:['nat','med transilluminationsdefekter','med rubeosis','med pseudoeksfoliation','med bagre synekier'],sub:{},subm:{}},
+'Lens':{o:['klar','med let katarakt','med katarakt','pseudofak','pseudofak med bagre kapselfibrose','afak'],sub:{},subm:{}},
+'Pupil':{o:['dilateret','udilateret'],sub:{},subm:{}},
+'Indblik':{o:['Klart indblik','Nedsat indblik pga. katarakt','Nedsat indblik pga. glaslegemeopaciteter','Intet indblik'],sub:{},subm:{}},
+'Papil':{o:['velafgrænset papil','let øget excavation','udtalt excavation','glaukomatøs excavation','randblødning','bleg papil','papilødem'],sub:{},subm:{}},
+'Kar':{o:['Alderssvarende kar','Arteriosklerotiske kar','Blødninger','Bomuldspletter','Neovaskularisationer'],sub:{},subm:{}},
+'Makula':{o:['i.a.','med drusen','med pigmentforandringer','med ødem','med blødning','med epiretinal membran'],sub:{},subm:{}},
+'Periferi':{o:['overalt tilliggende uden huller eller rifter','med rift','med gitterdegeneration','med netløsning'],sub:{},subm:{}},
+'Plan':{o:['Dråber efter afdelingens standard','Kontrol','Kontrol hos praktiserende øjenlæge','Næste injektion','Observation','Behandling','Opskrives til operation','Operation som planlagt','Henvises til','Ses akut i dag','Ambulant tid bestilles','Afsluttes','Genhenvisning ved forværring','Patienten er informeret og indforstået med planen'],sub:{'Næste injektion':['om 4 uger','om 6 uger','om 8 uger','om 10 uger','om 12 uger','om 16 uger'],'Henvises til':['vitreoretinal kirurgi','plastikkirurgisk afdeling','Mohs-kirurgi','pakkeforløb','anden afdeling'],'Kontrol':['i morgen','dag 1','om 2–3 dage','om 1 uge', 'om 2 uger', 'om 4 uger', 'om 3 måneder', 'om 6 måneder', 'om 1 år'],'Kontrol hos praktiserende øjenlæge':['om 1 uge','om 2–4 uger', 'om 2 uger', 'om 4 uger', 'om 3 måneder', 'om 6 måneder', 'om 1 år'],'Observation':['uden behandling','med uændret behandling'],'Behandling':['fortsætter uændret','intensiveres','nedtrappes','opstartes'],'Afsluttes':['til praktiserende øjenlæge','til egen læge']},subm:{}},
+'Operationer':{o:['fakoemulsifikation med IOL-implantation','fakoemulsifikation med torisk IOL-implantation','DMEK','DMEK kombineret med kataraktoperation','DSAEK','perforerende keratoplastik','DALK','crosslinking','sekundær IOL-implantation','IOL-udskiftning','YAG-kapsulotomi','pterygiumexcision med konjunktivaltransplantat','amnionmembrantransplantation','ny luftinjektion (rebubbling)','stromal punktur','fototerapeutisk keratektomi','epiteldebridement','amnionmembran på cornea'],sub:{},subm:{}},
+'Præparater':{o:['Maxidex øjendråber (dexamethason 0,1%)','Pred Forte øjendråber (prednisolonacetat 1%)','FML Liquifilm øjendråber (fluorometholon 0,1%)','Lotemax øjendråber (loteprednol 0,5%)','Tobradex øjendråber (dexamethason og tobramycin)','Kloramfenikol DAK øjendråber (kloramfenikol 0,5%)','Vigamox øjendråber (moxifloxacin 0,5%)','Nevanac øjendråber (nepafenac 0,1%)','Acular øjendråber (ketorolac 0,5%)','Minims Cyclopentolat øjendråber (cyclopentolat 1%)','Minims Atropin øjendråber (atropin 1%)','Natriumklorid 5% øjendråber','Natriumklorid 5% øjensalve','Zovirax øjensalve (aciclovir 3%)','Ikervis øjendråber (ciclosporin 0,1%)','Timosan øjendråber (timolol 0,5%)','Xalatan øjendråber (latanoprost 0,005%)','Yellox øjendråber (bromfenac 0,09%)','Mydriacyl øjendråber (tropicamid 1%)','Minims Phenylephrin øjendråber (phenylephrin 10%)','PHMB 0,02% øjendråber (sygehusapotek)','Klorhexidin 0,02% øjendråber (sygehusapotek)','Fugtende øjendråber uden konserveringsmiddel'],
+  sub:{'Maxidex øjendråber (dexamethason 0,1%)':['1 dråbe 4 gange dagligt'],'Pred Forte øjendråber (prednisolonacetat 1%)':['1 dråbe 4 gange dagligt'],'FML Liquifilm øjendråber (fluorometholon 0,1%)':['1 dråbe 2 gange dagligt'],'Lotemax øjendråber (loteprednol 0,5%)':['1 dråbe 4 gange dagligt'],'Tobradex øjendråber (dexamethason og tobramycin)':['1 dråbe 4 gange dagligt'],'Kloramfenikol DAK øjendråber (kloramfenikol 0,5%)':['1 dråbe 4 gange dagligt'],'Vigamox øjendråber (moxifloxacin 0,5%)':['1 dråbe 3 gange dagligt'],'Nevanac øjendråber (nepafenac 0,1%)':['1 dråbe 3 gange dagligt'],'Acular øjendråber (ketorolac 0,5%)':['1 dråbe 3 gange dagligt'],'Minims Cyclopentolat øjendråber (cyclopentolat 1%)':['1 dråbe 2 gange dagligt'],'Minims Atropin øjendråber (atropin 1%)':['1 dråbe 1 gang dagligt'],'Natriumklorid 5% øjendråber':['1 dråbe 4 gange dagligt'],'Natriumklorid 5% øjensalve':['til natten'],'Zovirax øjensalve (aciclovir 3%)':['5 gange dagligt'],'Ikervis øjendråber (ciclosporin 0,1%)':['1 dråbe til natten'],'Timosan øjendråber (timolol 0,5%)':['1 dråbe 2 gange dagligt'],'Xalatan øjendråber (latanoprost 0,005%)':['1 dråbe til natten'],'Yellox øjendråber (bromfenac 0,09%)':['1 dråbe 2 gange dagligt'],'Mydriacyl øjendråber (tropicamid 1%)':['1 dråbe 3 gange med 10 minutters interval før operationen'],'Minims Phenylephrin øjendråber (phenylephrin 10%)':['1 dråbe 3 gange med 10 minutters interval før operationen'],'Fugtende øjendråber uden konserveringsmiddel':['1 dråbe efter behov']},subm:{}},
+'Dosering':{o:['1 dråbe 1 gang dagligt','1 dråbe 2 gange dagligt','1 dråbe 3 gange dagligt','1 dråbe 4 gange dagligt','1 dråbe 6 gange dagligt','1 dråbe hver 2. time i vågen tid','1 dråbe hver time i vågen tid','1 dråbe til natten','1 dråbe efter behov','1 dråbe 3 gange med 10 minutters interval før operationen','5 gange dagligt','til natten'],sub:{},subm:{}},
+'Varighed':{o:['på operationsdagen','fra 3 dage før operationen','i 1 uge','i 2 uger','i 3 uger','i 4 uger','i 6 uger','i 3 måneder','indtil næste kontrol','som fast behandling','herefter nedtrapning med 1 dråbe hver uge','pauseres','seponeres'],sub:{},subm:{}},
+'OCT-fund':{o:['tør makula','let restvæske','intraretinal væske','subretinal væske','pigmentepitelløsning'],sub:{},subm:{}},
+};
+const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=16,SEP='›';
+const cleanF=s=>String(s).split('/').map(x=>x.trim()).filter(Boolean).join('/');
+const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
+const obj=(o,f,m)=>Object.fromEntries(Object.entries(isObj(o)?o:{}).filter(([,v])=>f(v)).map(([k,v])=>[k,m(v)]));
+const fix=t=>({id:String(t.id),title:String(t.title??'Uden titel'),cat:CATS.includes(t.cat)?t.cat:'Andet',folder:cleanF(t.folder??''),tags:String(t.tags??''),body:String(t.body??''),fav:!!t.fav,uses:+t.uses||0,
+  sub:obj(t.sub,Array.isArray,v=>v.map(String)),subm:obj(t.subm,v=>v===true,v=>v)});
+const fixL=l=>({o:Array.isArray(l?.o)?l.o.map(String):[],sub:obj(l?.sub,Array.isArray,v=>v.map(String)),subm:obj(l?.subm,v=>v===true,v=>v)});
+const ls=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+let fresh=false;
+function load(){
+  const d=ls(KEY,null);if(Array.isArray(d))return d.map(fix);
+  let old=ls('makro.oft.v1',null);
+  if(Array.isArray(old)){const ids=new Set(old.map(t=>t.id));old=old.map(t=>{const s=SEED.find(x=>x.id===t.id);return s?{...t,folder:s.folder}:t});old.push(...structuredClone(SEED.filter(s=>!ids.has(s.id))));return old.map(fix)}
+  fresh=true;old=structuredClone(SEED);try{old.push(...(ls('makro.v1',[])||[]).filter(t=>String(t.id).startsWith('t')))}catch(e){}
+  return old.map(fix);
+}
+let T=load(),L=Object.fromEntries(Object.entries(ls(LKEY,null)??structuredClone(LSEED)).map(([k,v])=>[k,fixL(v)]));
+let FD=new Set(ls(DKEY,[]).map(String)),fold=new Set(ls(FKEY,[]).map(String));
+for(const t of T)if(t.folder)FD.add(t.cat+'|'+t.folder);
+let cat='Alle',sel=null,vals={},opts={},q='',order=[],FL=[],FI=new Map(),R=[],editOpts=false,editField=null,adding=null,renaming=null,M=[],drag=null;
+const save=()=>{for(const t of T)if(t.folder)FD.add(t.cat+'|'+t.folder);try{localStorage.setItem(KEY,JSON.stringify(T));localStorage.setItem(DKEY,JSON.stringify([...FD]))}catch(e){}};
+const saveL=()=>{try{localStorage.setItem(LKEY,JSON.stringify(L))}catch(e){}};
+const saveFD=()=>{try{localStorage.setItem(DKEY,JSON.stringify([...FD]));localStorage.setItem(FKEY,JSON.stringify([...fold]))}catch(e){}};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const coll=(a,b)=>a.localeCompare(b,'da',{numeric:true});
+const split=k=>{const i=k.indexOf('|');return[k.slice(0,i),k.slice(i+1)]};
+const label=k=>{const [c,p]=split(k);return [c,...(p?p.split('/'):[])].join(' › ')};
+const today=()=>{const d=new Date();return `${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`};
+const cur=()=>T.find(t=>t.id===sel);
+const toast=m=>{const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2000)};
+const cleanN=s=>s.replace(/[|{}›\/]/g,' ').replace(/\s+/g,' ').trim();
+const cleanO=s=>s.replace(/[|{}›]/g,' ').replace(/^[@\s]+/,'').replace(/\s+/g,' ').trim();
+const RX=/\{\{([^}]+)\}\}/g;
+function pf(raw){const [n,...r]=raw.split(':');let name=n.trim(),multi=false;if(name.endsWith('+')){multi=true;name=name.slice(0,-1).trim()}
+  const tok=r.length?r.join(':').split('|').map(s=>s.trim()).filter(Boolean):[];let list=null;
+  if(tok[0]?.startsWith('#'))return {name,multi:false,list:null,rx:tok[0].slice(1).trim(),o:[],def:[]};
+  if(tok[0]?.startsWith('%'))return {name,multi:false,list:null,rx:null,date:tok[0].slice(1).trim()==='siden'?'siden':'dato',o:[],def:[]};
+  if(tok[0]?.startsWith('@'))list=tok.shift().slice(1).trim();
+  const st=x=>x.replace(/\*$/,'').trim();
+  return {name,multi,list,rx:null,o:list?[]:tok.map(st),def:list?tok.map(st):tok.filter(x=>x.endsWith('*')).map(st)}}
+const isToday=n=>n.toLowerCase()==='i dag';
+const isInc=raw=>/^\s*[>=]/.test(raw);
+const isDir=raw=>raw.trim().startsWith('=');
+const DIRL=/^\s*(?:\{\{=[^}]*\}\}\s*)+$/;
+function parse(body){
+  const fields=new Map();
+  for(const m of body.matchAll(RX)){if(isInc(m[1]))continue;const f=pf(m[1]);if(isToday(f.name))continue;const e=fields.get(f.name);
+    if(!e)fields.set(f.name,{o:f.o,multi:f.multi,list:f.list,def:f.def,rx:f.rx,date:f.date});else{e.rx||=f.rx;e.date||=f.date;if(!e.o.length&&!e.list){e.o=f.o;e.list=f.list}if(!e.def.length)e.def=f.def;e.multi||=f.multi}}
+  for(const m of body.matchAll(/\{\{=\s*([^:}]+?)\s*:([^}]*)\}\}/g)){const f=fields.get(m[1]);if(!f)continue;const v=m[2].trim();if(v.startsWith('~'))f.follow=v.slice(1).trim();else f.def=v.split('|').map(x=>x.trim()).filter(Boolean)}
+  return fields;
+}
+/* building blocks: a line {{>Navn}} inserts the template "Navn" from the Byggeklodser category */
+const BCAT='Byggeklodser',INC=/^((?:\?\[[^\]]+\]\s*)*)\{\{>\s*([^}]+?)\s*\}\}\s*$/;
+const blk=name=>T.find(x=>x.cat===BCAT&&x.title.toLowerCase()===name.toLowerCase());
+/* a section toggle inside a block belongs to that block: ?[X] becomes ?[Blok§X] (the label shows only X) */
+function scope(x,ti){let pre='';if(x[0]==='\u0001'){if(x[1]!=='P')return x;pre=x.slice(0,2);x=x.slice(2)}
+  const m=x.match(/^(?:\?\[[^\]]+\]\s*)+/);if(!m)return pre+x;
+  return pre+m[0].replace(/\?\[(!?)\s*([^\]]+?)\s*\]/g,(a,n,v)=>/=|§/.test(v)?a:`?[${n}${ti}§${v}]`)+x.slice(m[0].length)}
+const secL=s=>s.split('§').pop();
+function full(t,d=0){return t.body.split('\n').map(ln=>{const m=ln.match(INC);if(!m)return ln;const b=blk(m[2]);
+  if(!b||b===t||d>4)return m[1]+`(byggeklodsen “${m[2]}” findes ikke)`;return [...(m[1]?['\u0001P'+m[1]]:[]),'\u0001G'+b.title,...full(b,d+1).split('\n').map(x=>(x[0]==='\u0001'&&x[1]!=='P'?'':m[1])+scope(x,b.title)),'\u0001E'].join('\n')}).join('\n')}
+function incs(t,d=0,acc=[]){for(const ln of t.body.split('\n')){const m=ln.match(INC);const b=m&&blk(m[2]);if(b&&b!==t&&!acc.includes(b)&&d<5){acc.push(b);incs(b,d+1,acc)}}return acc}
+const own=(t,n)=>[t,...incs(t)].find(x=>parse(x.body).has(n))||t;
+/* line heads: ?[Afsnit] toggles, ?[!Afsnit] when off, ?[Felt=a,b] / ?[Felt!=a] conditions */
+function head(ln){const m=ln.match(/^(?:\?\[[^\]]+\]\s*)+/);if(!m)return null;
+  return {len:m[0].length,parts:[...m[0].matchAll(/\?\[([^\]]+)\]/g)].map(x=>{const c=x[1].match(/^(.+?)\s*(!=|=)\s*(.+)$/);
+    if(c)return{f:c[1].trim(),neg:c[2]==='!=',v:c[3].split(',').map(s=>s.trim())};const s=x[1].trim();return s.startsWith('!')?{s:s.slice(1).trim(),not:true}:{s}})}}
+const cond=c=>{const a=vals[c.f]?.s['']||[],hit=c.v.some(v=>a.includes(v));return c.neg?!hit:hit};
+const lineOn=h=>!h||h.parts.every(p=>p.s?(p.not?!opts[p.s]:!!opts[p.s]):cond(p));
+function layout(body){
+  const items=[],seen=new Map(),secs=new Set();
+  for(let ln of body.split('\n')){
+    if(ln[0]==='\u0001'){const k=ln[1];if(k==='G'){items.push({g:ln.slice(2)});continue}if(k==='E'){items.push({ge:1});continue}ln=ln.slice(2)}
+    const h=head(ln),sec=h?.parts.find(p=>p.s&&!p.not)?.s??null,on=lineOn(h);
+    for(const p of h?.parts||[])if(p.s&&!secs.has(p.s)){secs.add(p.s);items.push({s:p.s})}
+    for(const x of ln.matchAll(RX)){if(isDir(x[1]))continue;const n=pf(x[1]).name;if(isToday(n))continue;
+      let it=seen.get(n);if(!it){it={n,sec,vis:false,plain:false};seen.set(n,it);items.push(it)}
+      it.vis||=on;if(!sec)it.plain=true}}
+  return items;
+}
+/* option sources: the template (or building block) that defines the field, or a shared list (@Navn) */
+const src=(t,n)=>{const o=own(t,n),f=parse(o.body).get(n)||{o:[],multi:false,list:null,def:[]};if(f.list){const l=L[f.list]??=fixL({});return{t:o,list:f.list,l,f}}return{t:o,f}};
+const info=(t,n)=>src(t,n).f;
+function optsAt(t,n,p){const s=src(t,n);return s.list?(p===''?s.l.o:s.l.sub[p]||[]):(p===''?s.f.o:s.t.sub[n+SEP+p]||[])}
+const tag=(name,multi,o,def=[],list=null)=>{const it=list?['@'+list,...def.map(d=>d+'*')]:o.map(x=>def.includes(x)?x+'*':x);return `{{${name}${multi?'+':''}${it.length?': '+it.join(' | '):''}}}`};
+let RN=null;
+function setBodyOpts(t,name,arr){
+  const ms=[...t.body.matchAll(RX)].map(m=>({m,f:pf(m[1])})).filter(x=>x.f.name===name&&!isInc(x.m[1]));
+  const g=ms.find(x=>x.f.o.length)||ms[0];if(!g)return;
+  const def=g.f.def.map(d=>RN?.[d]??d).filter(d=>arr.includes(d));
+  const i=g.m.index;t.body=t.body.slice(0,i)+tag(name,g.f.multi,arr,def)+t.body.slice(i+g.m[0].length);
+}
+function fixDefs(list){for(const x of T)x.body=x.body.replace(RX,(all,raw)=>{if(isInc(raw))return all;const f=pf(raw);if(f.list!==list||!f.def.length)return all;
+  return tag(f.name,f.multi,[],f.def.map(z=>RN?.[z]??z).filter(z=>(L[list]?.o||[]).includes(z)),list)})}
+function writeOpts(t,n,p,arr){const s=src(t,n);
+  if(s.list){if(p===''){s.l.o=arr;fixDefs(s.list)}else s.l.sub[p]=arr;saveL();save()}else{if(p==='')setBodyOpts(s.t,n,arr);else s.t.sub[n+SEP+p]=arr;save()}}
+function multiAt(t,n,p){const s=src(t,n);return p===''?s.f.multi:s.list?!!s.l.subm[p]:!!s.t.subm[n+SEP+p]}
+function setMultiAt(t,n,p,on){const s=src(t,n);
+  if(p==='')s.t.body=s.t.body.replace(RX,(all,raw)=>{if(isInc(raw))return all;const f=pf(raw);return f.name===n?tag(n,on,f.o,f.def,f.list):all}),save();
+  else{const m=s.list?s.l.subm:s.t.subm,k=s.list?p:n+SEP+p;if(on)m[k]=true;else delete m[k];s.list?saveL():save()}}
+function setDefault(t,n,x,on){const s=src(t,n);
+  s.t.body=s.t.body.replace(RX,(all,raw)=>{if(isInc(raw))return all;const f=pf(raw);if(f.name!==n||(!f.o.length&&!f.list))return all;
+    const d=on?(f.multi?[...new Set([...f.def,x])]:[x]):f.def.filter(z=>z!==x);return tag(n,f.multi,f.o,d,f.list)});save()}
+function remapSubs(t,n,kp,nkp){const s=src(t,n);
+  for(const m of s.list?[s.l.sub,s.l.subm]:[s.t.sub,s.t.subm]){const pre=s.list?kp:n+SEP+kp,npre=nkp===null?null:(s.list?nkp:n+SEP+nkp);
+    for(const k of Object.keys(m))if(k===pre||k.startsWith(pre+SEP)){const v=m[k];delete m[k];if(npre!==null){const nk=npre+k.slice(pre.length);m[nk]=Array.isArray(v)&&Array.isArray(m[nk])?[...new Set([...m[nk],...v])]:v}}}
+  s.list?saveL():save()}
+const remapVals=(n,kp,nkp)=>{const v=vals[n];if(!v)return;for(const k of Object.keys(v.s))if(k===kp||k.startsWith(kp+SEP)){const x=v.s[k];delete v.s[k];if(nkp!==null)v.s[nkp+k.slice(kp.length)]=x}};
+const usedBy=name=>T.filter(t=>[...parse(t.body).values()].some(f=>f.list===name||f.rx===name));
+const lineVisible=(t,n)=>layout(full(t)).some(it=>it.n===n&&it.vis);
+let defFor=null;
+let tch=new Set();
+function follow(t){for(const [n,f] of parse(full(t))){if(!f.follow||tch.has(n))continue;const ok=f.list?(L[f.list]?.o||[]):f.o,a=(vals[f.follow]?.s['']||[]).filter(x=>ok.includes(x));
+  if(a.length)V(n).s['']=f.multi?a:[a[0]];else if(vals[n])vals[n].s['']=[]}}
+function applyDefaults(t){if(defFor===t.id)return;defFor=t.id;
+  for(const [n,f] of parse(full(t))){const ok=f.list?(L[f.list]?.o||[]):f.o,d=f.def.filter(x=>ok.includes(x));
+    if(d.length&&!(vals[n]?.s['']||[]).length&&!vals[n]?.t)V(n).s['']=f.multi?d:[d[0]]}}
+
+const V=n=>vals[n]??={s:{},t:''};
+function txt(n,p,o){const kp=p?p+SEP+o:o,ch=vals[n]?.s[kp]||[];if(!ch.length)return o;const a=ch.map(c=>txt(n,kp,c));return o+(a.length>1?` (${a.join(', ')})`:' '+a[0])}
+let DEFM=new Map(),exp=new Set(),txOpen=new Set(),focusT=null;
+const rxLine=r=>[r.d,r.e,r.f,r.v].filter(Boolean).join(' ')+(r.x?.trim()?', '+r.x.trim():'')+'.';
+let DATEM=new Map();
+const isoD=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function ago(iso){const [y,m,d]=iso.split('-').map(Number),t=new Date(),a=Date.UTC(y,m-1,d),b=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()),n=Math.round((b-a)/864e5);
+  if(n===0)return 'i dag';if(n===1)return 'i går';if(n===-1)return 'i morgen';const k=Math.abs(n),f=x=>n>0?`for ${x} siden`:`om ${x}`;
+  if(k<14)return f(k+' dage');if(k<60)return f(Math.round(k/7)+' uger');if(k<730){const mo=Math.round(k/30.44);return f(mo+(mo===1?' måned':' måneder'))}return f(Math.round(k/365.25)+' år')}
+const fmtD=(iso,kind)=>{const [y,m,d]=iso.split('-');return `${d}.${m}.${y}`+(kind==='siden'?` (${ago(iso)})`:'')};
+const val=n=>{const v=vals[n];if(!v)return'';if(v.rx)return v.rx.map(rxLine).join('\n');if(v.d)return fmtD(v.d,DATEM.get(n));let s=v.s['']||[];const d=DEFM.get(n)||[],tx=v.t.trim();
+  if(tx&&d.length&&s.length===d.length&&s.every(x=>d.includes(x)))s=[];return[...s.map(o=>txt(n,'',o)),tx].filter(Boolean).map((x,i)=>i?lc(x):x).join(', ')};
+/* journal text: later items in a list start in lower case (not names such as Fuchs), a new sentence starts in upper case */
+const PROPER=/^(Fuchs|Descemet|Mohs|Malyugin|Cionni|Yamane|Vogt|Fleischer|Khodadoust|Seidel|Nd:YAG)/;
+const lc=x=>/^[A-ZÆØÅ][a-zæøå]/.test(x)&&!PROPER.test(x)?x[0].toLowerCase()+x.slice(1):x;
+const uc=x=>x?x[0].toUpperCase()+x.slice(1):x;
+function build(t,html){
+  const out=[];follow(t);
+  DEFM=new Map([...parse(full(t))].map(([n,f])=>[n,f.def]));DATEM=new Map([...parse(full(t))].filter(([,f])=>f.date).map(([n,f])=>[n,f.date]));
+  for(let ln of full(t).split('\n')){
+    if(ln[0]==='\u0001'||DIRL.test(ln))continue;
+    const h=head(ln);if(h){if(!lineOn(h))continue;ln=ln.slice(h.len)}
+    const rxs=[...ln.matchAll(RX)].map(x=>pf(x[1])).filter(f=>f.rx);
+    if(rxs.length&&rxs.every(f=>!vals[f.name]?.rx?.length))continue;
+    let s='',last=0;
+    for(const x of ln.matchAll(RX)){
+      s+=html?esc(ln.slice(last,x.index)):ln.slice(last,x.index);last=x.index+x[0].length;
+      const pp=pf(x[1]),name=pp.name;let v=isToday(name)?today():val(name);
+      if(/(^|[.!?]\s+)$/.test(ln.slice(0,x.index)))v=uc(v);
+      if(pp.rx){s=s.replace(/\s+$/,'')+(s.trim()?'\n':'');s+=html?v.split('\n').map(r=>`<span class="v">${esc(r)}</span>`).join('\n'):v;continue}
+      s+=html?(v?`<span class="v">${esc(v)}</span>`:`<mark>${esc(name)}</mark>`):(v||'___');
+      if(v.endsWith('.')&&ln[last]==='.')last++;
+    }
+    out.push(s+(html?esc(ln.slice(last)):ln.slice(last)));
+  }
+  return out.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+const clearDesc=(v,kp)=>{for(const k of Object.keys(v.s))if(k===kp||k.startsWith(kp+SEP))delete v.s[k]};
+
+/* ---------- sidebar ---------- */
+function allFolders(c){const s=new Set(),add=p=>{const a=p.split('/');a.forEach((_,i)=>s.add(a.slice(0,i+1).join('/')))};
+  for(const t of T)if(t.cat===c&&t.folder)add(t.folder);for(const k of FD){const [kc,kp]=split(k);if(kc===c&&kp)add(kp)}return[...s].sort(coll)}
+function renderCats(){
+  $('cats').innerHTML=['Alle','Favoritter',...CATS].filter(c=>c==='Alle'||c==='Favoritter'||T.some(t=>t.cat===c)||allFolders(c).length).map(c=>`<button class="cat${c===cat?' on':''}" data-c="${esc(c)}"${CATS.includes(c)?` data-drop="${esc(c)}|"`:''}>${esc(c)}</button>`).join('');
+}
+function visible(){
+  const w=q.toLowerCase().split(/\s+/).filter(Boolean);
+  return T.filter(t=>(cat==='Alle'||(cat==='Favoritter'?t.fav:t.cat===cat))&&w.every(x=>(t.title+' '+t.cat+' '+t.folder+' '+t.tags+' '+t.body).toLowerCase().includes(x)));
+}
+const count=n=>n.t.length+Object.values(n.f).reduce((s,x)=>s+count(x),0);
+function node(n,c,path,d){
+  let h='';
+  for(const k of Object.keys(n.f).sort(coll)){
+    const p=path?path+'/'+k:k,key=c+'|'+p,open=!!q||!fold.has(key);
+    h+=`<div class="fo" style="--d:${d}" draggable="true" data-fk="${esc(key)}" data-drop="${esc(key)}"><button class="fb" data-fold="${esc(key)}" aria-expanded="${open}"><span class="ar">${open?'▾':'▸'}</span>${esc(k)}<small>${count(n.f[k])}</small></button><button class="more" data-fm="${esc(key)}" aria-label="Menu for mappen ${esc(k)}">⋯</button></div>`;
+    if(open)h+=node(n.f[k],c,p,d+1);
+  }
+  for(const t of n.t.sort((a,b)=>coll(a.title,b.title))){order.push(t.id);
+    h+=`<div class="row${t.id===sel?' on':''}" style="--d:${d}" draggable="true" data-tid="${esc(t.id)}"><button class="it" data-id="${esc(t.id)}"><span><b>${esc(t.title)}</b>${t.uses?`<small>brugt ${t.uses}×</small>`:''}</span>${t.fav?'<span class="st" aria-label="Favorit">★</span>':''}</button><button class="more" data-tm="${esc(t.id)}" aria-label="Menu for ${esc(t.title)}">⋯</button></div>`;}
+  return h;
+}
+function renderList(){
+  const v=visible(),filt=!!q||cat==='Favoritter';order=[];let h='';
+  for(const c of CATS){if(CATS.includes(cat)&&c!==cat)continue;
+    const ts=v.filter(t=>t.cat===c),fs=filt?[]:allFolders(c);if(!ts.length&&!fs.length)continue;
+    const root={f:{},t:[]},go=p=>{let n=root;for(const s of p?p.split('/'):[])n=n.f[s]??={f:{},t:[]};return n};
+    fs.forEach(go);for(const t of ts)go(t.folder).t.push(t);
+    h+=`<div class="ch" data-drop="${esc(c)}|"><span>${esc(c)}</span><button class="more" data-cm="${esc(c)}" aria-label="Menu for ${esc(c)}">⋯</button></div>`+node(root,c,'',0);
+  }
+  $('list').innerHTML=h||'<div class="empty">Ingen skabeloner matcher</div>';
+}
+
+/* ---------- form ---------- */
+const isAdd=(n,p)=>adding&&adding.n===n&&adding.p===p;
+const isEdit=n=>editOpts||editField===n;
+const editOptsG=()=>editOpts;
+function rowHtml(t,n,p,extra=''){
+  const editOpts=isEdit(n);
+  const o=optsAt(t,n,p),r=R.push({n,p,o})-1,a=vals[n]?.s[p]||[],dfl=p===''?info(t,n).def:[];
+  let h=`<div class="chips${o.length>12?' dense':''}">`+o.map((x,k)=>{const kp=p?p+SEP+x:x;
+    if(renaming&&renaming.n===n&&renaming.p===p&&renaming.x===x)return `<input class="addin" id="renin" value="${esc(x)}" aria-label="Nyt navn for ${esc(x)}">`;
+    return `<span class="cw"><button class="chip${a.includes(x)?' on':''}${optsAt(t,n,kp).length?' has':''}${dfl.includes(x)?' def':''}"${dfl.includes(x)?' title="Standardvalg"':''} data-r="${r}" data-k="${k}" aria-pressed="${a.includes(x)}">${esc(x)}</button>${editOpts?`<button class="eb" data-rn="${r}" data-k="${k}" aria-label="Omdøb ${esc(x)}" title="Omdøb">✎</button><button class="eb x" data-dr="${r}" data-k="${k}" aria-label="Slet ${esc(x)}" title="Slet">×</button>`:''}</span>`}).join('');
+  h+=isAdd(n,p)?`<input class="addin" id="addin" placeholder="Nyt valg – Enter gemmer" value="${p===''?esc(vals[n]?.t??''):''}">`:`<button class="chip add sm" data-ar="${r}" title="${p?'Nyt undervalg':'Nyt klikbart valg'}">${p?'+ undervalg':'+ valg'}</button>`;
+  h+=extra+'</div>';
+  for(const x of a){if(!o.includes(x))continue;const kp=p?p+SEP+x:x,so=optsAt(t,n,kp),sm=multiAt(t,n,kp);
+    if(!so.length&&!editOpts&&!isAdd(n,kp))continue;
+    h+=`<div class="sub"><div class="sl"><span>${esc(x)} ›</span>${editOpts?`<label class="mt"><input type="checkbox" data-mr="${R.length}"${sm?' checked':''}> Tillad flere valg</label>`:sm?'<span>flere valg</span>':''}</div>${rowHtml(t,n,kp)}</div>`;}
+  return h;
+}
+const EYES=['OD','OS','OU'];
+const lst=k=>L[k]??=fixL({});
+function rxHtml(t,n,i,f){
+  const rows=vals[n]?.rx||[],P=lst(f.rx),D=lst('Dosering').o,VA=lst('Varighed').o;
+  let h='<div class="rx">';
+  rows.forEach((r,j)=>{const own=P.sub[r.d]||[],ds=[...new Set([...own,...D])];
+    const ch=(arr,cur,k,dfl=[])=>(cur&&!rxX.has(n+'#'+j+'#'+k)?[cur]:arr).map(x=>[x,arr.indexOf(x)]).filter(([,q])=>q>=0).map(([x,q])=>`<button class="chip${x===cur?' on':''}${dfl.includes(x)?' def':''}"${dfl.includes(x)?` title="Standarddosering for ${esc(r.d)}"`:''} data-rxc="${i}|${j}|${k}|${q}" aria-pressed="${x===cur}">${esc(x)}</button>`).join('');
+    h+=`<div class="rxr"><div class="rxh"><b>${esc(r.d)}</b><span class="seg" role="group" aria-label="Øje">${EYES.map(e=>`<button class="${r.e===e?'on':''}" data-rxe="${i}|${j}|${e}" aria-pressed="${r.e===e}">${e}</button>`).join('')}</span><button class="rxx" data-rxx="${i}|${j}" title="Fjern præparat" aria-label="Fjern ${esc(r.d)}">×</button></div>
+    <div class="rxk"><span class="rxl">Dosering</span><div class="chips">${ch(ds,r.f,'f',own)}${r.f&&!rxX.has(n+'#'+j+'#f')?`<button class="chip add sm" data-rxs="${i}|${j}|f">Skift</button>`:`<button class="chip add sm" data-rxn="${i}|${j}|f">+ valg</button>`}</div></div>
+    <div class="rxk"><span class="rxl">Varighed</span><div class="chips">${ch(VA,r.v,'v')}${r.v&&!rxX.has(n+'#'+j+'#v')?`<button class="chip add sm" data-rxs="${i}|${j}|v">Skift</button>`:`<button class="chip add sm" data-rxn="${i}|${j}|v">+ valg</button>`}${r.x!==undefined&&(r.x||txOpen.has(n+'#'+j))?'':`<button class="chip add sm" data-rxb="${i}|${j}">+ bemærkning</button>`}</div></div>
+    ${r.x||txOpen.has(n+'#'+j)?`<input class="rxin" id="rx${i}_${j}" data-rxt="${i}|${j}" value="${esc(r.x||'')}" placeholder="Bemærkning, fx herefter nedtrapning">`:''}</div>`});
+  if(rxOpen===n)h+=`<div class="rxp"><div class="rxph"><b>Vælg præparat</b><button class="lk" data-ol="${esc(f.rx)}">≡ Rediger præparatliste</button><button class="rxx" data-rxa="${i}" aria-label="Luk">×</button></div><div class="chips">${P.o.map((x,k)=>`<button class="chip" data-rxd="${i}|${k}">${esc(x)}</button>`).join('')}<button class="chip add sm" data-rxnew="${i}">+ nyt præparat</button></div></div>`;
+  else h+=`<button class="rxadd" data-rxa="${i}">+ Tilføj præparat</button>`;
+  return h+'</div>';
+}
+let rxOpen=null,rxX=new Set();
+function fieldHtml(t,n){
+  const i=FI.get(n),f=FL[i][1];
+  if(f.date){const v=vals[n]?.d||'',td=new Date(),yd=new Date(td-864e5);
+    return `<div class="f fr"><div class="fl"><label for="f${i}">${esc(n)}</label><small>${f.date==='siden'?'dato og tid siden':'dato'}</small></div><div class="fc"><div class="dt"><input type="date" id="f${i}" data-dt="${i}" value="${esc(v)}" max="2100-12-31"><button class="chip sm${v===isoD(td)?' on':''}" data-dq="${i}|${isoD(td)}">I dag</button><button class="chip sm${v===isoD(yd)?' on':''}" data-dq="${i}|${isoD(yd)}">I går</button>${v?`<span class="ago">${esc(f.date==='siden'?ago(v):fmtD(v,'dato'))}</span><button class="rxx" data-dq="${i}|" aria-label="Ryd dato">×</button>`:''}</div></div></div>`}
+  if(f.rx)return `<div class="f fr rxf"><div class="fl"><label>${esc(n)}</label><small>${(vals[n]?.rx||[]).length||'ingen'} præparat${(vals[n]?.rx||[]).length===1?'':'er'}</small></div><div class="fc">${rxHtml(t,n,i,f)}</div></div>`;
+  const o=f.list?(L[f.list]?.o||[]):f.o,ed=isEdit(n),v=vals[n],showT=!!v?.t||txOpen.has(n);
+  let c='';
+  if(ed)c+=`<div class="fx">${f.list?`<button class="lk" data-ol="${esc(f.list)}">≡ Fælles valgliste: ${esc(f.list)}</button>`:`<button class="lk" data-mk="${i}">Gem som fælles valgliste</button>`}<label class="mt"><input type="checkbox" data-mr="${R.length}"${f.multi?' checked':''}> Tillad flere valg</label></div>`;
+  if(o.length||f.list||isAdd(n,'')){
+    c+=rowHtml(t,n,'',showT?'':`<button class="chip add sm" data-tx="${i}" title="Tilføj fritekst">+ tekst</button>`);
+    if(showT)c+=`<input id="f${i}" data-t="${i}" value="${esc(v?.t??'')}" placeholder="Fritekst – erstatter standardvalget, ellers tilføjes den">`;
+  }else{const r=R.push({n,p:'',o:[]})-1;
+    c+=`<div class="tx"><textarea id="f${i}" data-t="${i}" rows="1" placeholder="Skriv…">${esc(v?.t??'')}</textarea><button class="chip add sm" data-ar="${r}" title="Gem teksten som et klikbart valg">+ valg</button></div>`;}
+  if(editField===n)c+='<div class="fhint">✎ omdøber · × sletter · vælg et valg og brug + undervalg for en undermenu · højreklik for flere muligheder</div>';
+  const fe=editOpts?'':`<button class="fe${editField===n?' on':''}" data-fe="${i}" title="${editField===n?'Færdig':'Rediger valg'}" aria-label="${editField===n?'Færdig med at redigere':'Rediger valg for'} ${esc(n)}">${editField===n?'✓':'✎'}</button>`;
+  return `<div class="f fr${ed?' ed':''}"><div class="fl"><label for="f${i}">${esc(n)}</label>${f.follow&&!tch.has(n)?`<small>følger ${esc(f.follow)}</small>`:f.multi?'<small>flere valg</small>':''}</div><div class="fc">${c}</div>${fe}</div>`;
+}
+const same=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+function deviates(n){if(vals[n]?.d)return true;if(vals[n]?.rx)return vals[n].rx.length>0;const v=vals[n],s=v?.s['']||[],d=DEFM.get(n)||[],tx=!!v?.t?.trim();return d.length?(!same(s,d)||tx):(s.length>0||tx)}
+function renderForm(){
+  const t=cur();
+  if(!t){$('form').innerHTML='<div class="empty">Vælg eller opret en skabelon</div>';$('paper').textContent='';return}
+  applyDefaults(t);follow(t);const fb=full(t);FL=[...parse(fb)];FI=new Map(FL.map(([n],i)=>[n,i]));R=[];DEFM=new Map(FL.map(([n,f])=>[n,f.def]));FINDF=new Set();
+  let h=`<div class="ph"><div class="meta">${esc(label(t.cat+'|'+t.folder))}</div><h2>${esc(t.title)}</h2>
+  <div class="acts"><button class="ib fav" id="fav" aria-pressed="${t.fav}">${t.fav?'★ Favorit':'☆ Favorit'}</button><button class="ib" id="var">Lav variant</button><button class="ib" id="edit">Rediger tekst</button><button class="ib eo${editOpts?' on':''}" id="eo">${editOpts?'✓ Færdig':'✎ Ret valg'}</button></div></div>`;
+  h+=editOpts?'<div class="editbar"><b>Ret valg:</b> ✎ omdøber og × sletter et valg. Vælg et valg for at give det undervalg. Felter med fælles valgliste ændres i alle skabeloner, der bruger listen.</div>'
+    :'<p class="tip"><span class="dot"></span>Standardfund står allerede i notatet. Klik kun det, der afviger. Højreklik på et valg for flere muligheder.</p>';
+  const root={html:'',box:null},st=[root],top=()=>st[st.length-1],close=c=>{if(c.box){c.html+='</div>';c.box=null}};
+  for(const it of layout(fb)){
+    if(it.g){st.push({g:it.g,html:'',box:null,tg:[],fs:[]});continue}
+    if(it.ge){if(st.length<2)continue;const c=st.pop();close(c);const p=top();close(p);p.html+=cardHtml(c);continue}
+    const c=top();
+    if(it.s){if(c.g){c.tg.push(it.s);continue}close(c);c.html+=`<button class="secb${opts[it.s]?' on':''}" data-o="${esc(it.s)}" aria-pressed="${!!opts[it.s]}">${opts[it.s]?'✓':'+'} ${esc(secL(it.s))}</button>`;continue}
+    if(!it.vis)continue;
+    if(c.g)c.fs.push(it.n);
+    const inBox=it.sec&&!it.plain&&opts[it.sec];
+    if(inBox){if(c.box!==it.sec){close(c);c.html+='<div class="secbox">';c.box=it.sec}}else close(c);
+    c.html+=fieldHtml(t,it.n);
+  }
+  while(st.length>1){const c=st.pop();close(c);top().html+=cardHtml(c)}
+  close(root);h+=root.html;
+  $('form').innerHTML=h;
+  $('form').querySelectorAll('textarea').forEach(grow);
+  const a=$('addin')||$('renin')||(focusT&&$(focusT));focusT=null;if(a){a.focus();a.select?.()}
+  renderPrev();
+}
+let col=new Set();
+/* a card of findings (mostly preset normal values) starts folded and shows Normalfund/Afviger; other cards start open */
+const isFind=c=>!c.fs.some(n=>FL[FI.get(n)]?.[1].rx)&&c.fs.filter(n=>(DEFM.get(n)||[]).length).length*2>c.fs.length;
+const cardOpen=c=>isFind(c)?exp.has(c.g):!col.has(c.g);
+let FINDF=new Set();
+function cardHtml(c){
+  if(!c.fs.length)return '';
+  const fnd=isFind(c);if(fnd)c.fs.forEach(n=>FINDF.add(n));const dev=c.fs.filter(deviates),open=cardOpen(c);
+  const tg=[...c.tg].sort((a,b)=>/OD\/OS/.test(secL(a))-/OD\/OS/.test(secL(b)));
+  const badge=fnd?`<span class="st ${dev.length?'dev':'ok'}">${dev.length?'Afviger: '+esc(dev.map(secL).join(', ')):'Normalfund'}</span>`:(!open&&dev.length?`<span class="st sel">${dev.length} valgt</span>`:'');
+  return `<section class="card${open?' open':''}${fnd?'':' plan'}"><div class="chd"><button class="cht" data-g="${esc(c.g)}" data-fnd="${fnd?1:''}" aria-expanded="${open}"><span class="ar">${open?'▾':'▸'}</span><b>${esc(c.g)}</b>${badge}</button>${tg.length?`<div class="tgs">${tg.map(s=>`<button class="pill${opts[s]?' on':''}" data-o="${esc(s)}" data-gp="${esc(c.g)}" aria-pressed="${!!opts[s]}">${opts[s]?'✓':'+'} ${esc(secL(s))}</button>`).join('')}</div>`:''}</div>${open?`<div class="cb">${c.html}</div>`:''}</section>`;
+}
+function grow(e){e.style.height='auto';e.style.height=e.scrollHeight+2+'px'}
+function renderPrev(){const t=cur();$('paper').innerHTML=t?build(t,true):''}
+function renderAll(){renderCats();renderList();renderForm()}
+function pick(id){if(id!==sel){sel=id;vals={};opts={};defFor=null;tch.clear();rxX.clear();rxOpen=null;adding=renaming=editField=null;txOpen=new Set()}renderList();renderForm()}
+
+async function copy(){
+  const t=cur();if(!t)return;
+  try{await navigator.clipboard.writeText(build(t,false));t.uses++;save();renderList();toast('Notat kopieret');const c=$('copy');c.textContent='✓ Kopieret';c.classList.add('done');clearTimeout(copy.t);copy.t=setTimeout(()=>{c.textContent='Kopier notat';c.classList.remove('done')},1600)}
+  catch(e){toast('Kopiering blev afvist – markér teksten og kopier manuelt')}
+}
+function commitAdd(inp){
+  if(!adding)return;const t=cur(),{n,p}=adding;adding=null;const x=cleanO(inp.value);
+  if(x){const v=V(n),a=v.s[p]||[],multi=multiAt(t,n,p),o=optsAt(t,n,p);
+    if(!o.includes(x))writeOpts(t,n,p,[...o,x]);if(p===''&&cleanO(v.t)===x)v.t='';
+    if(!a.includes(x)){if(!multi)a.forEach(y=>clearDesc(v,p?p+SEP+y:y));v.s[p]=multi?[...a,x]:[x]}
+    toast(`“${x}” gemt som valg`)}
+  renderForm();
+}
+function commitRename(inp){
+  if(!renaming)return;const t=cur(),{n,p,x}=renaming;renaming=null;const y=cleanO(inp.value);
+  if(y&&y!==x){const o=optsAt(t,n,p);RN={[x]:y};writeOpts(t,n,p,[...new Set(o.map(z=>z===x?y:z))]);RN=null;
+    const kp=p?p+SEP+x:x,nkp=p?p+SEP+y:y;remapSubs(t,n,kp,nkp);remapVals(n,kp,nkp);
+    const v=vals[n];if(v?.s[p])v.s[p]=[...new Set(v.s[p].map(z=>z===x?y:z))];toast(`Omdøbt til “${y}”`)}
+  renderForm();
+}
+$('cats').onclick=e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;renderCats();renderList()}};
+$('q').oninput=e=>{q=e.target.value;renderList();if(order.length&&!order.includes(sel))pick(order[0])};
+$('form').onclick=async e=>{
+  const t=cur(),g=e.target;let b;
+  if(b=g.closest('[data-dr]')){const {n,p,o}=R[b.dataset.dr],x=o[b.dataset.k],kp=p?p+SEP+x:x;
+    writeOpts(t,n,p,o.filter(y=>y!==x));remapSubs(t,n,kp,null);const v=vals[n];if(v){v.s[p]=(v.s[p]||[]).filter(y=>y!==x);clearDesc(v,kp)}
+    renderForm();toast(`“${x}” slettet`);return}
+  if(b=g.closest('[data-rn]')){const {n,p,o}=R[b.dataset.rn];renaming={n,p,x:o[b.dataset.k]};adding=null;renderForm();return}
+  if(b=g.closest('[data-r]')){tch.add(R[b.dataset.r].n);const {n,p,o}=R[b.dataset.r],x=o[b.dataset.k],v=V(n),a=v.s[p]||[],multi=multiAt(t,n,p),def=p===''?(DEFM.get(n)||[]).filter(z=>o.includes(z)):[];
+    /* findings (cards with normal values): a deviation replaces the normal value, and an empty field returns to normal.
+       other fields add up; an option that starts with "ingen" excludes the others */
+    const fnd=p===''&&FINDF.has(n),none=y=>/^ingen\b/i.test(y);let na;
+    if(a.includes(x)){if(fnd&&def.includes(x)&&a.length===1)return;na=a.filter(y=>y!==x);if(!na.length&&def.length&&fnd)na=multi?def.slice():[def[0]]}
+    else if(!multi||none(x))na=[x];else if(fnd)na=def.includes(x)?[x]:[...a.filter(y=>!def.includes(y)),x];else na=[...a.filter(y=>!none(y)),x];
+    for(const y of a)if(!na.includes(y))clearDesc(v,p?p+SEP+y:y);
+    v.s[p]=na;renderForm();return}
+  if(g.matches?.('input[type=date]')){try{g.showPicker()}catch(e){}return}
+  if(b=g.closest('[data-dq]')){const [i,d]=b.dataset.dq.split('|'),n=FL[i][0];if(d)V(n).d=d;else if(vals[n])delete vals[n].d;renderForm();return}
+  if(b=g.closest('[data-rxa]')){const n=FL[b.dataset.rxa][0];rxOpen=rxOpen===n?null:n;renderForm();return}
+  if(b=g.closest('[data-rxd],[data-rxnew]')){const i=b.dataset.rxd?b.dataset.rxd.split('|')[0]:b.dataset.rxnew,[n,f]=FL[i],P=lst(f.rx);let d;
+    if(b.dataset.rxnew!==undefined){d=cleanO(await ask({title:'Nyt præparat',lab:'Navn, styrke og form – fx “Dexamethason 0,1% øjendråber”'})??'');if(!d)return;if(!P.o.includes(d)){P.o.push(d);saveL()}}
+    else d=P.o[b.dataset.rxd.split('|')[1]];
+    const eye=(vals['Øje']?.s['']||[]).find(x=>EYES.includes(x))||'',v=V(n);(v.rx??=[]).push({d,e:eye,f:(P.sub[d]||[])[0]||'',v:'',x:''});rxOpen=null;renderForm();return}
+  if(b=g.closest('[data-rxe]')){const [i,j,e]=b.dataset.rxe.split('|'),r=vals[FL[i][0]].rx[j];r.e=r.e===e?'':e;renderForm();return}
+  if(b=g.closest('[data-rxx]')){const [i,j]=b.dataset.rxx.split('|'),n=FL[i][0];vals[n].rx.splice(j,1);rxX.clear();renderForm();return}
+  if(b=g.closest('[data-rxb]')){const [i,j]=b.dataset.rxb.split('|');txOpen.add(FL[i][0]+'#'+j);focusT=`rx${i}_${j}`;renderForm();return}
+  if(b=g.closest('[data-rxc]')){const [i,j,k,q]=b.dataset.rxc.split('|'),n=FL[i][0],r=vals[n].rx[j],a=rxOpts(FL[i][1],r,k),x=a[q],key=n+'#'+j+'#'+k;if(r[k]===x&&!rxX.has(key))rxX.add(key);else{r[k]=r[k]===x?'':x;rxX.delete(key)}renderForm();return}
+  if(b=g.closest('[data-rxs]')){const [i,j,k]=b.dataset.rxs.split('|');rxX.add(FL[i][0]+'#'+j+'#'+k);renderForm();return}
+  if(b=g.closest('[data-rxn]')){const [i,j,k]=b.dataset.rxn.split('|'),n=FL[i][0],r=vals[n].rx[j],ln=k==='f'?'Dosering':'Varighed';
+    const x=cleanO(await ask({title:k==='f'?'Ny dosering':'Ny varighed',lab:k==='f'?'Fx “1 dråbe 5 gange dagligt” – gemmes i listen Dosering':'Fx “i 6 uger” – gemmes i listen Varighed'})??'');if(!x)return;
+    const l=lst(ln);if(!l.o.includes(x)){l.o.push(x);saveL()}r[k]=x;rxX.delete(n+'#'+j+'#'+k);renderForm();return}
+  if(b=g.closest('[data-tx]')){const n=FL[b.dataset.tx][0];txOpen.add(n);focusT='f'+b.dataset.tx;renderForm();return}
+  if(b=g.closest('[data-g]')){const k=b.dataset.g,S=b.dataset.fnd?exp:col;S.has(k)?S.delete(k):S.add(k);renderForm();return}
+  if(b=g.closest('[data-ar]')){const {n,p}=R[b.dataset.ar];adding={n,p};renaming=null;renderForm();return}
+  if(b=g.closest('[data-o]')){const vis0=new Set(layout(full(t)).filter(x=>x.vis).map(x=>x.n)),on=opts[b.dataset.o]=!opts[b.dataset.o];if(on&&b.dataset.gp){exp.add(b.dataset.gp);col.delete(b.dataset.gp)}
+    if(on)for(const it of layout(full(t))){const n=it.n,m=n?.match(/^(.*) (OD|OS)$/);if(m&&it.vis&&!vis0.has(n)&&vals[m[1]])vals[n]=structuredClone(vals[m[1]])}
+    renderForm();return}
+  if(b=g.closest('[data-ol]')){openLists(b.dataset.ol);return}
+  if(b=g.closest('[data-mk]')){const n=FL[b.dataset.mk][0],nm=cleanN(await ask({title:'Gem som fælles valgliste',lab:`Navn på listen (valgene fra “${n}” kopieres over)`,value:n})??'');
+    if(!nm)return;if(L[nm]&&!confirmBox(nm))return;makeList(t,n,nm);renderForm();toast(`Valglisten “${nm}” er oprettet`);return}
+  if(g.id==='fav'){t.fav=!t.fav;save();renderAll()}
+  if(g.id==='edit')openEd(t);
+  if(g.id==='var')variant(t);
+  if(b=g.closest('[data-fe]')){const n=FL[b.dataset.fe][0];editField=editField===n?null:n;adding=renaming=null;renderForm();return}
+  if(g.id==='eo'){editOpts=!editOpts;editField=null;adding=renaming=null;renderForm()}
+};
+const confirmBox=nm=>{toast(`Der findes allerede en liste med navnet “${nm}”`);return false};
+function makeList(t0,n,nm){
+  const t=own(t0,n),f=info(t0,n),l=fixL({o:f.o});
+  for(const k of Object.keys(t.sub))if(k.startsWith(n+SEP)){l.sub[k.slice(n.length+1)]=t.sub[k];delete t.sub[k]}
+  for(const k of Object.keys(t.subm))if(k.startsWith(n+SEP)){l.subm[k.slice(n.length+1)]=true;delete t.subm[k]}
+  L[nm]=l;t.body=t.body.replace(RX,(all,raw)=>{if(isInc(raw))return all;const x=pf(raw);return x.name===n&&(x.o.length||x.list)?tag(n,x.multi,[],x.def,nm):x.name===n?all:all});saveL();save();
+}
+$('form').addEventListener('contextmenu',e=>{const z=e.target.closest('[data-rxc]');if(z){e.preventDefault();rxMenu(z.dataset.rxc,e.clientX,e.clientY);return}const c=e.target.closest('[data-r]');if(!c)return;e.preventDefault();chipMenu(+c.dataset.r,+c.dataset.k,e.clientX,e.clientY)});
+function rxMenu(key,x,y){const [i,j,k,q]=key.split('|'),f=FL[i][1],r=vals[FL[i][0]].rx[j],v=rxOpts(f,r,k)[q],P=lst(f.rx),own=P.sub[r.d]||[],ln=k==='f'?'Dosering':'Varighed';
+  menu(x,y,[...(k==='f'?[own[0]===v?{l:`Fjern som standarddosering for ${r.d}`,f:()=>{P.sub[r.d]=own.filter(z=>z!==v);saveL();renderForm()}}:{l:`Sæt som standarddosering for ${r.d}`,f:()=>{P.sub[r.d]=[v,...own.filter(z=>z!==v)];saveL();renderForm();toast('Standarddosering gemt')}}]:[]),
+    {l:`Åbn listen “${ln}”`,f:()=>openLists(ln)},null,
+    {l:`Slet “${v}” fra listen`,d:1,confirm:'Klik igen for at slette',f:()=>{const l=lst(ln);l.o=l.o.filter(z=>z!==v);if(k==='f')P.sub[r.d]=own.filter(z=>z!==v);saveL();renderForm();toast(`“${v}” slettet`)}}])}
+function chipMenu(r,k,x,y){const t=cur(),{n,p,o}=R[r],v=o[k],kp=p?p+SEP+v:v,src_=info(t,n).list;
+  const mv=d=>{const a=o.slice();[a[k],a[k+d]]=[a[k+d],a[k]];writeOpts(t,n,p,a);renderForm()};
+  menu(x,y,[
+    {l:`Omdøb “${v}”`,f:()=>{renaming={n,p,x:v};adding=null;renderForm()}},
+    {l:'Tilføj undervalg',f:()=>{const s=V(n),a=s.s[p]||[];if(!a.includes(v)){if(!multiAt(t,n,p)){a.forEach(y=>clearDesc(s,p?p+SEP+y:y));s.s[p]=[v]}else s.s[p]=[...a,v]}adding={n,p:kp};renaming=null;renderForm()}},
+    {l:'Nyt valg i samme række',f:()=>{adding={n,p};renaming=null;renderForm()}},
+    ...(p===''?[info(t,n).def.includes(v)?{l:'Fjern som standardvalg',f:()=>{setDefault(t,n,v,false);renderForm()}}:{l:'Sæt som standardvalg (forudvalgt)',f:()=>{setDefault(t,n,v,true);renderForm();toast(`“${v}” er nu forudvalgt`)}}]:[]),
+    ...(k>0?[{l:'Flyt til venstre',f:()=>mv(-1)}]:[]),...(k<o.length-1?[{l:'Flyt til højre',f:()=>mv(1)}]:[]),
+    ...(src_&&p===''?[{l:`Åbn valglisten “${src_}”`,f:()=>openLists(src_)}]:[]),null,
+    {l:`Slet “${v}”`,d:1,confirm:src_?'Klik igen – slettes i alle skabeloner med listen':'Klik igen for at slette',f:()=>{writeOpts(t,n,p,o.filter(y=>y!==v));remapSubs(t,n,kp,null);const s=vals[n];if(s){s.s[p]=(s.s[p]||[]).filter(y=>y!==v);clearDesc(s,kp)}renderForm();toast(`“${v}” slettet`)}}])}
+$('form').onchange=e=>{const m=e.target.dataset.mr;if(m===undefined)return;const t=cur(),{n,p}=R[m],on=e.target.checked;setMultiAt(t,n,p,on);
+  const v=vals[n];if(!on&&v&&(v.s[p]||[]).length>1){v.s[p].slice(1).forEach(y=>clearDesc(v,p?p+SEP+y:y));v.s[p]=v.s[p].slice(0,1)}renderForm()};
+const rxOpts=(f,r,k)=>k==='f'?[...new Set([...(lst(f.rx).sub[r.d]||[]),...lst('Dosering').o])]:lst('Varighed').o;
+$('form').addEventListener('change',e=>{const i=e.target.dataset.dt;if(i===undefined)return;const n=FL[i][0];if(e.target.value)V(n).d=e.target.value;else if(vals[n])delete vals[n].d;renderForm()});
+$('form').addEventListener('input',e=>{const x=e.target.dataset.rxt;if(x===undefined)return;const [i,j]=x.split('|');vals[FL[i][0]].rx[j].x=e.target.value;renderPrev()});
+$('form').oninput=e=>{const i=e.target.dataset.t;if(i===undefined)return;tch.add(FL[i][0]);V(FL[i][0]).t=e.target.value;if(e.target.tagName==='TEXTAREA')grow(e.target);renderPrev()};
+$('form').addEventListener('keydown',e=>{const id=e.target.id;if(id!=='addin'&&id!=='renin')return;
+  if(e.key==='Enter'){e.preventDefault();id==='addin'?commitAdd(e.target):commitRename(e.target)}
+  else if(e.key==='Escape'){e.preventDefault();adding=renaming=null;renderForm()}});
+$('form').addEventListener('focusout',e=>{const g=e.target;if(g.id==='addin'||g.id==='renin')setTimeout(()=>{if(g.isConnected)g.id==='addin'?commitAdd(g):commitRename(g)},150)});
+$('copy').onclick=copy;
+$('reset').onclick=()=>{vals={};opts={};defFor=null;tch.clear();txOpen=new Set();renderForm();toast('Felterne er nulstillet til standard')};
+
+/* ---------- shared lists manager ---------- */
+let LS=null,LR=[];
+function openLists(name){LS=name&&L[name]?name:LS&&L[LS]?LS:Object.keys(L).sort(coll)[0]??null;renderLists();if(!$('ld').open)$('ld').showModal()}
+function renderLists(){
+  const names=Object.keys(L).sort(coll);
+  $('lSel').innerHTML=names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');if(LS)$('lSel').value=LS;
+  $('lRen').disabled=$('lDel').disabled=!LS;
+  if(!LS){$('lUse').textContent='Ingen valglister endnu. Opret en med Ny liste.';$('lTree').innerHTML='';return}
+  const u=usedBy(LS);
+  $('lUse').innerHTML=`Brug listen i en skabelon med <code>{{Feltnavn: @${esc(LS)}}}</code>. `+(u.length?`Bruges i: ${u.map(t=>esc(t.title)).join(', ')}.`:'Bruges ikke i nogen skabelon endnu.');
+  LR=[];$('lTree').innerHTML=lLevel(L[LS],'',0);
+}
+function lLevel(l,p,d){
+  const items=p===''?l.o:l.sub[p]||[],r=LR.push(p)-1;let h='';
+  items.forEach((x,k)=>{const kp=p?p+SEP+x:x,ch=l.sub[kp];
+    h+=`<div class="li" style="--d:${d}"><input value="${esc(x)}" data-lr="${r}" data-k="${k}" aria-label="Valg"><button class="eb" data-lu="${r}" data-k="${k}" aria-label="Flyt op"${k?'':' disabled'}>↑</button><button class="eb" data-ld="${r}" data-k="${k}" aria-label="Flyt ned"${k<items.length-1?'':' disabled'}>↓</button><button class="eb" data-lc="${r}" data-k="${k}" title="Tilføj undervalg" aria-label="Tilføj undervalg til ${esc(x)}">+›</button><button class="eb x" data-lx="${r}" data-k="${k}" aria-label="Slet ${esc(x)}">×</button></div>`;
+    if(ch)h+=`<div class="lsub">${p===''||true?`<label class="mt li-m" style="--d:${d+1}"><input type="checkbox" data-lm="${esc(kp)}"${l.subm[kp]?' checked':''}> Tillad flere undervalg under “${esc(x)}”</label>`:''}${lLevel(l,kp,d+1)}</div>`;});
+  return h+`<div class="li" style="--d:${d}"><input class="ladd" data-la="${r}" placeholder="${p?'+ Tilføj undervalg':'+ Tilføj valg'} – Enter gemmer"></div>`;
+}
+const lItems=(l,p)=>p===''?l.o:(l.sub[p]??=[]);
+const lSet=(l,p,a)=>{if(p==='')l.o=a;else l.sub[p]=a};
+function lRemap(l,kp,nkp){for(const m of [l.sub,l.subm])for(const k of Object.keys(m))if(k===kp||k.startsWith(kp+SEP)){const v=m[k];delete m[k];if(nkp!==null)m[nkp+k.slice(kp.length)]=v}}
+$('lTree').addEventListener('change',e=>{const g=e.target,l=L[LS];
+  if(g.dataset.lm!==undefined){if(g.checked)l.subm[g.dataset.lm]=true;else delete l.subm[g.dataset.lm];saveL();return}
+  if(g.dataset.lr===undefined)return;const p=LR[g.dataset.lr],a=lItems(l,p),x=a[g.dataset.k],y=cleanO(g.value);
+  if(!y||y===x){g.value=x;return}if(a.includes(y)){toast('Valget findes allerede');g.value=x;return}
+  a[g.dataset.k]=y;lRemap(l,p?p+SEP+x:x,p?p+SEP+y:y);if(p===''){RN={[x]:y};fixDefs(LS);RN=null;save()}saveL();renderLists();refresh();});
+$('lTree').addEventListener('keydown',e=>{const g=e.target;if(e.key!=='Enter')return;e.preventDefault();
+  if(g.dataset.la!==undefined){const l=L[LS],p=LR[g.dataset.la],y=cleanO(g.value);if(!y)return;const a=lItems(l,p);if(!a.includes(y))a.push(y);saveL();renderLists();refresh();
+    [...$('lTree').querySelectorAll('.ladd')].find(x=>LR[x.dataset.la]===p)?.focus()}
+  else g.blur()});
+$('lTree').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const l=L[LS],d=b.dataset,r=d.lu??d.ld??d.lc??d.lx;if(r===undefined)return;
+  const p=LR[r],a=lItems(l,p),k=+d.k,x=a[k],kp=p?p+SEP+x:x;
+  if(d.lu!==undefined&&k>0)[a[k-1],a[k]]=[a[k],a[k-1]];
+  if(d.ld!==undefined&&k<a.length-1)[a[k+1],a[k]]=[a[k],a[k+1]];
+  if(d.lc!==undefined)l.sub[kp]??=[];
+  if(d.lx!==undefined){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Slet?';b.classList.add('wide');return}a.splice(k,1);lRemap(l,kp,null);if(p===''){fixDefs(LS);save()}}
+  saveL();renderLists();refresh();
+  if(d.lc!==undefined)[...$('lTree').querySelectorAll('.ladd')].find(x=>LR[x.dataset.la]===kp)?.focus();});
+$('lSel').onchange=e=>{LS=e.target.value;renderLists()};
+$('lNew').onclick=async()=>{const n=cleanN(await ask({title:'Ny valgliste',lab:'Navn, fx IOL-linser eller Dråber'})??'');if(!n)return;if(L[n])return toast('Navnet er allerede i brug');L[n]=fixL({});LS=n;saveL();openLists(n)};
+$('lRen').onclick=async()=>{const old=LS,n=cleanN(await ask({title:'Omdøb valgliste',lab:'Nyt navn',value:old})??'');if(!n||n===old)return openLists(old);if(L[n])return toast('Navnet er allerede i brug'),openLists(old);
+  L[n]=L[old];delete L[old];for(const t of T)t.body=t.body.replace(RX,(all,raw)=>{if(isInc(raw))return all;const f=pf(raw);return f.list===old?tag(f.name,f.multi,[],f.def,n):all});LS=n;saveL();save();openLists(n);refresh()};
+$('lDel').onclick=()=>{const b=$('lDel');if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent=usedBy(LS).length?'Klik igen – valgene kopieres ind i skabelonerne':'Klik igen for at slette';return}
+  b.dataset.ok='';b.textContent='Slet liste';const old=LS,l=L[old];
+  for(const t of usedBy(old)){const ns=new Set();t.body=t.body.replace(RX,(all,raw)=>{if(isInc(raw))return all;const f=pf(raw);if(f.list!==old)return all;ns.add(f.name);return tag(f.name,f.multi,l.o,f.def)});
+    for(const n of ns){for(const [k,v] of Object.entries(l.sub))t.sub[n+SEP+k]=v.slice();for(const k of Object.keys(l.subm))t.subm[n+SEP+k]=true}}
+  delete L[old];LS=null;saveL();save();openLists();refresh();toast(`Valglisten “${old}” er slettet`)};
+$('lClose').onclick=()=>$('ld').close();
+$('ld').addEventListener('close',()=>{const b=$('lDel');b.dataset.ok='';b.textContent='Slet liste'});
+$('listsBtn').onclick=()=>openLists();
+const refresh=()=>{if(sel)renderForm()};
+
+/* ---------- dialogs ---------- */
+function ask({title,lab,value='',options}){return new Promise(res=>{
+  const d=$('ask'),I=$('askI'),S=$('askS');let ok=false;$('askT').textContent=title;$('askL').textContent=lab;I.hidden=!!options;S.hidden=!options;
+  if(options){S.innerHTML=options.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('');S.value=value}else I.value=value;
+  const done=r=>{if(ok)return;ok=true;if(d.open)d.close();res(r)};
+  $('askO').onclick=()=>done(options?S.value:I.value.trim());$('askC').onclick=()=>done(null);d.onclose=()=>done(null);
+  d.onkeydown=e=>{if(e.key==='Enter'&&!options){e.preventDefault();done(I.value.trim())}};
+  d.showModal();(options?S:I).focus();if(!options)I.select()})}
+const dests=skip=>CATS.flatMap(c=>[[c+'|',c],...allFolders(c).map(p=>[c+'|'+p,label(c+'|'+p)])]).filter(([k])=>!skip||!skip(k));
+
+/* ---------- moving ---------- */
+function relocate(c,p,nc,np){
+  const inS=x=>x===p||x.startsWith(p+'/'),mv=x=>cleanF(np+'/'+x.slice(p.length));
+  for(const t of T)if(t.cat===c&&inS(t.folder)){t.cat=nc;t.folder=mv(t.folder)}
+  const rk=s=>new Set([...s].map(k=>{const [kc,kp]=split(k);return kc===c&&inS(kp)?nc+'|'+mv(kp):k}).filter(k=>split(k)[1]));
+  FD=rk(FD);fold=rk(fold);save();saveFD();
+}
+function moveT(t,dest){const [c,p]=split(dest);t.cat=c;t.folder=p;fold.delete(dest);save();saveFD();renderAll();toast(`Flyttet til ${label(dest)}`)}
+function moveF(src,dest){
+  const [sc,sp]=split(src),[dc,dp]=split(dest),name=sp.split('/').pop(),np=cleanF(dp+'/'+name);
+  if(sc===dc&&(dp===sp||dp.startsWith(sp+'/')))return toast('En mappe kan ikke flyttes ind i sig selv');
+  if(sc===dc&&np===sp)return;
+  relocate(sc,sp,dc,np);fold.delete(dest);saveFD();renderAll();toast(`Mappen er flyttet til ${label(dest)}`);
+}
+async function renameF(key){
+  const [c,p]=split(key),a=p.split('/'),old=a.pop();
+  const n=cleanN(await ask({title:'Omdøb mappe',lab:'Nyt navn',value:old})??'');if(!n||n===old)return;
+  relocate(c,p,c,cleanF(a.join('/')+'/'+n));renderAll();toast('Mappen er omdøbt');
+}
+async function newF(c,p){const n=cleanN(await ask({title:'Ny mappe',lab:p?`Undermappe i ${label(c+'|'+p)}`:`Mappe i ${c}`})??'');if(!n)return;
+  FD.add(c+'|'+cleanF(p+'/'+n));fold.delete(c+'|'+p);saveFD();renderAll()}
+function delF(key){const [c,p]=split(key);relocate(c,p,c,p.split('/').slice(0,-1).join('/'));renderAll();toast('Mappen er slettet – indholdet er flyttet et niveau op')}
+
+/* ---------- context menu ---------- */
+function menu(x,y,items){
+  const m=$('menu');M=items;
+  m.innerHTML=items.map((it,i)=>it?`<button role="menuitem" data-mi="${i}"${it.d?' class="d"':''}>${esc(it.l)}</button>`:'<hr>').join('');
+  m.classList.add('on');const w=m.offsetWidth,h=m.offsetHeight;
+  m.style.left=Math.max(8,Math.min(x,innerWidth-w-8))+'px';m.style.top=Math.max(8,Math.min(y,innerHeight-h-8))+'px';m.querySelector('button')?.focus();
+}
+const closeMenu=()=>$('menu').classList.remove('on');
+$('menu').onclick=e=>{const b=e.target.closest('[data-mi]');if(!b)return;const it=M[b.dataset.mi];
+  if(it.confirm&&!b.dataset.ok){b.dataset.ok=1;b.textContent=it.confirm;return}closeMenu();it.f()};
+addEventListener('pointerdown',e=>{if(!e.target.closest('#menu'))closeMenu()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+$('list').addEventListener('scroll',closeMenu);
+function delT(t){T=T.filter(x=>x!==t);if(sel===t.id){sel=null;vals={};opts={}}save();renderList();sel??=order[0]??null;renderAll();toast('Skabelon slettet')}
+function tMenu(t,x,y){menu(x,y,[
+  {l:'Åbn',f:()=>pick(t.id)},{l:'Lav variant',f:()=>variant(t)},
+  {l:'Omdøb',f:async()=>{const n=(await ask({title:'Omdøb skabelon',lab:'Titel',value:t.title}))?.trim();if(n){t.title=n;save();renderAll()}}},
+  {l:'Flyt til…',f:async()=>{const d=await ask({title:`Flyt “${t.title}”`,lab:'Til',value:t.cat+'|'+t.folder,options:dests()});if(d)moveT(t,d)}},
+  {l:t.fav?'Fjern fra favoritter':'Tilføj til favoritter',f:()=>{t.fav=!t.fav;save();renderAll()}},null,
+  {l:'Slet skabelon',d:1,confirm:'Klik igen for at slette',f:()=>delT(t)}])}
+function fMenu(key,x,y){const [c,p]=split(key);menu(x,y,[
+  {l:'Ny skabelon her',f:()=>openEd(null,{cat:c,folder:p})},{l:'Ny undermappe',f:()=>newF(c,p)},
+  {l:'Omdøb mappe',f:()=>renameF(key)},
+  {l:'Flyt mappe til…',f:async()=>{const d=await ask({title:'Flyt mappe',lab:`Flyt “${p.split('/').pop()}” til`,value:c+'|'+p.split('/').slice(0,-1).join('/'),
+    options:dests(k=>{const [kc,kp]=split(k);return kc===c&&(kp===p||kp.startsWith(p+'/'))})});if(d)moveF(key,d)}},null,
+  {l:'Slet mappe',d:1,confirm:'Klik igen – indholdet flyttes op',f:()=>delF(key)}])}
+function cMenu(c,x,y){menu(x,y,[{l:'Ny skabelon her',f:()=>openEd(null,{cat:c,folder:''})},{l:'Ny mappe',f:()=>newF(c,'')}])}
+const at=(b,f)=>{const r=b.getBoundingClientRect();f(r.left,r.bottom+4)};
+$('list').onclick=e=>{
+  const g=e.target;let b;
+  if(b=g.closest('[data-tm]'))return at(b,(x,y)=>tMenu(T.find(t=>t.id===b.dataset.tm),x,y));
+  if(b=g.closest('[data-fm]'))return at(b,(x,y)=>fMenu(b.dataset.fm,x,y));
+  if(b=g.closest('[data-cm]'))return at(b,(x,y)=>cMenu(b.dataset.cm,x,y));
+  if(b=g.closest('[data-fold]')){const k=b.dataset.fold;fold.has(k)?fold.delete(k):fold.add(k);saveFD();renderList();return}
+  if(b=g.closest('[data-id]'))pick(b.dataset.id);
+};
+$('list').addEventListener('contextmenu',e=>{let b;const g=e.target;
+  if(b=g.closest('[data-tid]')){e.preventDefault();tMenu(T.find(t=>t.id===b.dataset.tid),e.clientX,e.clientY)}
+  else if(b=g.closest('[data-fk]')){e.preventDefault();fMenu(b.dataset.fk,e.clientX,e.clientY)}
+  else if(b=g.closest('.ch')){e.preventDefault();cMenu(b.dataset.drop.slice(0,-1),e.clientX,e.clientY)}});
+
+/* ---------- drag & drop ---------- */
+const unmark=()=>document.querySelectorAll('.drop').forEach(x=>x.classList.remove('drop'));
+$('list').addEventListener('dragstart',e=>{const r=e.target.closest?.('[data-tid],[data-fk]');if(!r)return;
+  drag=r.dataset.tid?{t:r.dataset.tid}:{f:r.dataset.fk};e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',r.textContent.trim())});
+addEventListener('dragover',e=>{const z=e.target.closest?.('[data-drop]');if(!drag||!z)return;e.preventDefault();if(!z.classList.contains('drop')){unmark();z.classList.add('drop')}});
+addEventListener('drop',e=>{const z=e.target.closest?.('[data-drop]');if(drag&&z){e.preventDefault();const d=z.dataset.drop;
+  if(drag.t){const t=T.find(x=>x.id===drag.t);if(t&&t.cat+'|'+t.folder!==d)moveT(t,d)}else if(drag.f!==d)moveF(drag.f,d)}
+  unmark();drag=null});
+addEventListener('dragend',()=>{unmark();drag=null});
+
+/* ---------- editor ---------- */
+let editing=null;
+$('eCat').innerHTML=CATS.map(c=>`<option>${esc(c)}</option>`).join('');
+const fillFl=()=>{$('fl').innerHTML=allFolders($('eCat').value).map(f=>`<option value="${esc(f)}"></option>`).join('')};
+$('eCat').onchange=fillFl;
+function openEd(t,d={}){
+  editing=t;$('edT').textContent=t?'Rediger skabelon':'Ny skabelon';
+  $('eTitle').value=t?.title??'';$('eCat').value=t?.cat??d.cat??(CATS.includes(cat)?cat:'Kontrol');$('eFold').value=t?.folder??d.folder??'';$('eTags').value=t?.tags??'';
+  $('eBody').value=t?.body??'Notat {{i dag}} – {{Øje: OD | OS | OU}}\nVisus: OD {{Visus OD}}, OS {{Visus OS}}\n\n{{Fund}}\n\nPlan: {{Plan: kontrol | afsluttes}}';
+  $('eLists').textContent=Object.keys(L).sort(coll).map(n=>'@'+n).join('  ')||'ingen endnu';
+  fillFl();$('eDel').hidden=$('eDup').hidden=!t;$('eDel').textContent='Slet';$('ed').showModal();$('eTitle').focus();
+}
+function variant(src){const t={...structuredClone(src),id:'t'+Date.now(),title:src.title+' – variant',uses:0,fav:false};T.push(t);sel=t.id;vals={};opts={};defFor=null;save();renderAll();openEd(t)}
+$('new').onclick=()=>openEd(null);
+$('eCan').onclick=()=>$('ed').close();
+$('eSave').onclick=()=>{
+  const d={title:$('eTitle').value.trim()||'Uden titel',cat:$('eCat').value,folder:cleanF($('eFold').value),tags:$('eTags').value.trim(),body:$('eBody').value};
+  if(editing)Object.assign(editing,d);else{const t=fix({id:'t'+Date.now(),...d});T.push(t);sel=t.id;vals={};opts={}}
+  for(const f of parse(d.body).values())if(f.list&&!L[f.list])L[f.list]=fixL({});saveL();
+  save();$('ed').close();renderAll();toast('Skabelon gemt');
+};
+$('eDup').onclick=()=>{const s=editing;$('ed').close();variant(s)};
+$('eDel').onclick=()=>{
+  if($('eDel').textContent==='Slet'){$('eDel').textContent='Klik igen for at slette';return}
+  const t=editing;$('ed').close();delT(t);
+};
+$('ioBtn').onclick=()=>{$('io').value=JSON.stringify({templates:T,folders:[...FD],lists:L},null,1);$('iod').showModal()};
+$('ioCan').onclick=()=>$('iod').close();
+$('ioCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('io').value);toast('Kopieret')}catch(e){$('io').select();toast('Markeret – tryk Ctrl+C')}};
+$('ioImp').onclick=()=>{
+  try{const d=JSON.parse($('io').value),ts=Array.isArray(d)?d:d?.templates;if(!Array.isArray(ts)||!ts.every(t=>t&&typeof t.body==='string'))throw 0;
+    T=ts.map((t,i)=>fix({id:t.id??'i'+i,...t}));FD=new Set(Array.isArray(d?.folders)?d.folders.map(String):[]);
+    if(isObj(d?.lists))L=Object.fromEntries(Object.entries(d.lists).map(([k,v])=>[cleanN(k),fixL(v)]));
+    sel=null;vals={};opts={};save();saveL();saveFD();$('iod').close();renderList();sel=order[0]??null;renderAll();toast(`${T.length} skabeloner importeret`)}
+  catch(e){toast('Teksten kunne ikke læses som skabeloner')}
+};
+
+addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('q').focus();$('q').select()}
+  else if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!document.querySelector('dialog[open]')){e.preventDefault();copy()}
+  else if(document.activeElement===$('q')&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){
+    e.preventDefault();if(!order.length)return;
+    if(e.key==='Enter'){$('form').querySelector('[data-t],[data-r]')?.focus();return}
+    let i=order.indexOf(sel)+(e.key==='ArrowDown'?1:-1);i=(i+order.length)%order.length;pick(order[i]);
+  }
+});
+
+/* ---------- one-time upgrade of saved data to v4 (OU, shared lists) ---------- */
+if(!fresh&&+ls(VKEY,0)<4){
+  const IL=L['IOL-linser'];
+  for(const t of T){
+    t.body=t.body.replace(RX,(all,raw)=>{const f=pf(raw);return f.o.includes('begge øjne')?tag(f.name,f.multi,f.o.map(x=>x==='begge øjne'?'OU':x),f.def,f.list):all});
+    for(const k of Object.keys(t.sub))if(k.startsWith('IOL-model'+SEP)){const r=k.slice(10);IL.sub[r]=[...new Set([...(IL.sub[r]||[]),...t.sub[k]])];if(!r.includes(SEP)&&!IL.o.includes(r))IL.o.push(r);delete t.sub[k]}
+    const s=SEED.find(x=>x.id===t.id);if(!s||t.body===s.body)continue;
+    const old=parse(t.body);t.body=s.body;
+    for(const [n,f] of old){const nf=parse(t.body).get(n);if(nf&&!nf.list&&f.o.length){const ex=f.o.filter(x=>!nf.o.includes(x));if(ex.length)setBodyOpts(t,n,[...nf.o,...ex])}}
+    t.sub={...structuredClone(s.sub||{}),...t.sub};
+  }
+  save();saveL();
+}
+if(!fresh&&+ls(VKEY,0)<5){
+  const lat=x=>String(x).replace(/(?<![\p{L}\p{N}])HØ(?![\p{L}\p{N}])/gu,'OD').replace(/(?<![\p{L}\p{N}])VØ(?![\p{L}\p{N}])/gu,'OS');
+  const rk=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[lat(k),Array.isArray(v)?v.map(lat):v]));
+  for(const t of T){t.title=lat(t.title);t.tags=lat(t.tags);t.body=lat(t.body);t.sub=rk(t.sub);t.subm=rk(t.subm)}
+  for(const l of Object.values(L)){l.o=l.o.map(lat);l.sub=rk(l.sub);l.subm=rk(l.subm)}
+  save();saveL();
+}
+if(!fresh&&+ls(VKEY,0)<6){
+  const TERM=[[/(?<![\p{L}\p{N}])ingen DR(?![\p{L}\p{N}])/gu,'ingen diabetisk retinopati'],[/centerinvolverende DME/g,'centerinvolverende diabetisk makulaødem'],
+    [/(?<![\p{L}\p{N}{])ERM(?![\p{L}\p{N}])/gu,'epiretinal membran'],[/(?<![\p{L}\p{N}])PED(?![\p{L}\p{N}])/gu,'pigmentepitelløsning'],[/\(fx i GA\)/g,'(fx i generel anæstesi)'],
+    [/OCT RNFL:/g,'OCT af nervefiberlaget:'],[/(?<![\p{L}\p{N}{])CST(?= (?:O[DS] )?\{\{)/gu,'central tykkelse'],[/PRP-laser/g,'panretinal laserbehandling']];
+  const term=x=>TERM.reduce((a,[r,v])=>a.replace(r,v),String(x));
+  const rk=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[term(k),Array.isArray(v)?v.map(term):v]));
+  for(const t of T){t.body=term(t.body);t.sub=rk(t.sub);t.subm=rk(t.subm)}
+  for(const l of Object.values(L)){l.o=l.o.map(term);l.sub=rk(l.sub);l.subm=rk(l.subm)}
+  save();saveL();
+}
+if(!fresh&&+ls(VKEY,0)<7){
+  const ids=new Set(T.map(t=>t.id));for(const x of SEED)if(!ids.has(x.id)&&+x.id.slice(1)>=16)T.push(fix(structuredClone(x)));
+  for(const [k,v] of Object.entries(LSEED))if(!L[k])L[k]=fixL(structuredClone(v));save();saveL();
+}
+if(!fresh&&+ls(VKEY,0)<8){
+  const ids=new Set(T.map(t=>t.id));for(const x of SEED)if(!ids.has(x.id)&&+x.id.slice(1)>=30)T.push(fix(structuredClone(x)));
+  for(const [k,v] of Object.entries(LSEED))if(!L[k])L[k]=fixL(structuredClone(v));
+  const o1=T.find(t=>t.id==='o1'),o16=T.find(t=>t.id==='o16');
+  if(o1)o1.body=o1.body.replace('Forsegment: {{Katarakttype: nukleær | kortikal | bagre subkapsulær | blandet}} katarakt. Pupil dilaterer {{Dilatation: godt | moderat | dårligt}}.\nFundus: {{Fundus: normale forhold | se beskrivelse}}','{{>Spaltelampe}}\nKatarakt: {{Katarakttype: nukleær | kortikal | bagre subkapsulær | blandet}}. Pupil dilaterer {{Dilatation: godt | moderat | dårligt}}.\n{{>Oftalmoskopi}}');
+  if(o16)o16.body=o16.body.replace('?[Øje!=OS] Cornea OD: {{Cornea OD+: klar | guttae | stromaødem | epitelødem | central fortynding | ar | Vogt-striae | Fleischer-ring}}\n?[Øje!=OD] Cornea OS: {{Cornea OS+: klar | guttae | stromaødem | epitelødem | central fortynding | ar | Vogt-striae | Fleischer-ring}}\nLinse: {{Linse: klar | katarakt | pseudofak}}','{{>Spaltelampe}}\n{{>Oftalmoskopi}}');
+  save();saveL();
+}
+if(!fresh&&+ls(VKEY,0)<9){
+  const ids=new Set(T.map(t=>t.id));for(const x of SEED)if(!ids.has(x.id)&&+x.id.slice(1)>=34)T.push(fix(structuredClone(x)));
+  for(const [k,v] of Object.entries(LSEED))if(!L[k])L[k]=fixL(structuredClone(v));
+  for(const t of T){if(PLANIDS.includes(t.id))t.body=planify(t.body);if(RXIDS.includes(t.id))t.body=addRx(t.body)}
+  save();saveL();
+}
+if(!fresh&&+ls(VKEY,0)<10){
+  /* control notes: Indledning, Siden sidst/Aktuelt, Objektivt, Konklusion, Plan. Options the user added to a field are kept */
+  for(const t of T){const x=SEED.find(y=>y.id===t.id);if(!x||!['o2','o3','o7','o22','o23','o24','o33'].includes(t.id)||t.body===x.body)continue;
+    const old=parse(t.body);t.body=x.body;
+    for(const [n,f] of old){const nf=parse(t.body).get(n);if(nf&&!nf.list&&f.o.length&&nf.o.length){const ex=f.o.filter(z=>!nf.o.includes(z));if(ex.length)setBodyOpts(t,n,[...nf.o,...ex])}}}
+  for(const [k,v] of Object.entries(LSEED)){const l=L[k];if(!l){L[k]=fixL(structuredClone(v));continue}
+    if(['Plan','Operationer','Cornea','Papil'].includes(k)){for(const o of v.o)if(!l.o.includes(o))l.o.push(o);for(const [p,a] of Object.entries(v.sub))if(!l.sub[p])l.sub[p]=a.slice()}}
+  save();saveL();
+}
+if(!fresh&&+ls(VKEY,0)<11){
+  /* every template: Indledning, Anamnese/Siden sidst/Aktuelt, Objektivt, Konklusion, Plan (operations: Indikation, Operationsbeskrivelse, Komplikationer, Plan) */
+  for(const t of T){const x=SEED.find(y=>y.id===t.id);if(!x||x.cat===BCAT||t.body===x.body)continue;
+    const old=parse(t.body);t.body=x.body;
+    for(const [n,f] of old){const nf=parse(t.body).get(n);if(nf&&!nf.list&&f.o.length&&nf.o.length){const ex=f.o.filter(z=>!nf.o.includes(z));if(ex.length)setBodyOpts(t,n,[...nf.o,...ex])}}}
+  const l=L.Plan,v=LSEED.Plan;if(l){for(const o of v.o)if(!l.o.includes(o))l.o.push(o);for(const [p,a] of Object.entries(v.sub))l.sub[p]=[...new Set([...a,...(l.sub[p]||[])])]}
+  save();saveL();
+}
+if(!fresh&&+ls(VKEY,0)<12){
+  /* several logical choices: fields that can hold more than one finding become multi-select; Operationsøje follows Øje */
+  for(const t of T){const x=SEED.find(y=>y.id===t.id);if(!x||t.body===x.body)continue;
+    if(x.cat!==BCAT){const old=parse(t.body);t.body=x.body;
+      for(const [n,f] of old){const nf=parse(t.body).get(n);if(nf&&!nf.list&&f.o.length&&nf.o.length){const ex=f.o.filter(z=>!nf.o.includes(z));if(ex.length)setBodyOpts(t,n,[...nf.o,...ex])}}continue}
+    const nm=parse(x.body);
+    t.body=t.body.replace(RX,(all,raw)=>{if(isInc(raw))return all;const f=pf(raw),g=nm.get(f.name);if(!g)return all;
+      const o=f.list?[]:[...new Set([...f.o,...g.o])];return (g.multi&&!f.multi)||o.length!==f.o.length?tag(f.name,g.multi||f.multi,o,f.def,f.list):all});
+    if(x.body.includes('{{=Operationsøje')&&!t.body.includes('{{=Operationsøje'))t.body='{{=Operationsøje: ~Øje}}\n'+t.body}
+  save();
+}
+if(!fresh&&+ls(VKEY,0)<13){
+  /* drug list: trade names, with substance and strength in brackets */
+  const P=L['Præparater'];if(P){for(const [o,n] of [['Dexamethason 0,1% øjendråber','Maxidex øjendråber (dexamethason 0,1%)'],['Prednisolonacetat 1% øjendråber','Pred Forte øjendråber (prednisolonacetat 1%)'],['Fluorometholon 0,1% øjendråber','FML Liquifilm øjendråber (fluorometholon 0,1%)'],['Loteprednol 0,5% øjendråber','Lotemax øjendråber (loteprednol 0,5%)'],['Dexamethason og tobramycin øjendråber','Tobradex øjendråber (dexamethason og tobramycin)'],['Kloramfenikol 0,5% øjendråber','Kloramfenikol DAK øjendråber (kloramfenikol 0,5%)'],['Moxifloxacin 0,5% øjendråber','Vigamox øjendråber (moxifloxacin 0,5%)'],['Nepafenac 0,1% øjendråber','Nevanac øjendråber (nepafenac 0,1%)'],['Ketorolac 0,5% øjendråber','Acular øjendråber (ketorolac 0,5%)'],['Cyclopentolat 1% øjendråber','Minims Cyclopentolat øjendråber (cyclopentolat 1%)'],['Atropin 1% øjendråber','Minims Atropin øjendråber (atropin 1%)'],['Aciclovir 3% øjensalve','Zovirax øjensalve (aciclovir 3%)'],['Ciclosporin 0,1% øjendråber','Ikervis øjendråber (ciclosporin 0,1%)'],['Timolol 0,5% øjendråber','Timosan øjendråber (timolol 0,5%)'],['Latanoprost 0,005% øjendråber','Xalatan øjendråber (latanoprost 0,005%)']]){P.o=P.o.map(x=>x===o?n:x);if(P.sub[o]&&!P.sub[n]){P.sub[n]=P.sub[o];delete P.sub[o]}}P.o=[...new Set(P.o)];saveL()}
+}
+if(!fresh&&+ls(VKEY,0)<14){
+  /* cornea wording (makulering, udtynding), more cornea findings, preoperative drop plan, new cornea templates */
+  const TW=[['med apikalt ar','med apikal makulering'],['med ar','med makulering'],['med central fortynding','med central udtynding'],['cornea-ar','corneamakulering'],['apikalt ar','apikal makulering'],['progredierende fortynding','progredierende udtynding']];
+  const tw=x=>TW.reduce((a,[o,n])=>a.replace(new RegExp('(?<![\\p{L}-])'+o+'(?![\\p{L}])','gu'),n),String(x));
+  const ids=new Set(T.map(t=>t.id));for(const x of SEED)if(!ids.has(x.id)&&+x.id.slice(1)>=35)T.push(fix(structuredClone(x)));
+  for(const t of T){t.body=tw(t.body);if(['o5','o29'].includes(t.id)&&!t.body.includes('{{Præoperativ dråbeplan')&&t.body.includes('{{>Plan}}'))t.body=t.body.replace('{{>Plan}}','Præoperativ dråbeplan: {{Præoperativ dråbeplan: #Præparater}}\n{{>Plan}}')}
+  for(const l of Object.values(L)){l.o=[...new Set(l.o.map(tw))];l.sub=Object.fromEntries(Object.entries(l.sub).map(([k,v])=>[tw(k),v.map(tw)]))}
+  for(const k of ['Cornea','Præparater','Dosering','Varighed']){const l=L[k],v=LSEED[k];if(!l){L[k]=fixL(structuredClone(v));continue}
+    for(const o of v.o)if(!l.o.includes(o))l.o.push(o);for(const [p,a] of Object.entries(v.sub))if(!l.sub[p])l.sub[p]=a.slice()}
+  save();saveL();
+}
+if(!fresh&&+ls(VKEY,0)<15){
+  const ids=new Set(T.map(t=>t.id));for(const x of SEED)if(!ids.has(x.id)&&+x.id.slice(1)>=42)T.push(fix(structuredClone(x)));
+  for(const k of ['Operationer','Præparater']){const l=L[k],v=LSEED[k];if(!l){L[k]=fixL(structuredClone(v));continue}for(const o of v.o)if(!l.o.includes(o))l.o.push(o)}
+  save();saveL();
+}
+if(!fresh&&+ls(VKEY,0)<16){
+  /* date fields with a calendar */
+  const DR=[["dag {{Behandlingsdag}} i behandling", "behandling startet {{Behandlingsstart: %siden}}"], ["taget {{Biopsidato}}", "taget {{Biopsidato: %dato}}"], ["{{Antal dage}} dage efter {{Indgreb}}.", "Efter {{Indgreb}} {{Operationsdato: %siden}}."], [", {{Tid siden operation}} postoperativt.", ", opereret {{Operationsdato: %siden}}."], ["Akut henvendelse {{Dage}} dage efter {{Indgreb: kataraktoperation | intravitreal injektion | vitrektomi | keratoplastik}} {{Øje: OD | OS}}.", "Akut henvendelse efter {{Indgreb: kataraktoperation | intravitreal injektion | vitrektomi | keratoplastik}} {{Øje: OD | OS}} {{Indgrebsdato: %siden}}."]];for(const t of T){for(const [a,b] of DR)t.body=t.body.split(a).join(b)}save();
+}
+try{localStorage.setItem(VKEY,VER)}catch(e){}
+
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({sel,vals,opts,cat,q,dv:1,exp:[...exp],col:[...col]}));
+const start=d=>{
+  if(d&&d.sel&&T.some(t=>t.id===d.sel)){sel=d.sel;opts=d.opts||{};cat=d.cat||'Alle';q=d.q||'';$('q').value=q;
+    for(const [k,v] of Object.entries(d.vals||{}))if(v&&isObj(v.s)){vals[k]={s:obj(v.s,Array.isArray,a=>a.map(String)),t:String(v.t??'')};if(typeof v.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(v.d))vals[k].d=v.d;if(Array.isArray(v.rx))vals[k].rx=v.rx.filter(isObj).map(r=>({d:String(r.d??''),e:String(r.e??''),f:String(r.f??''),v:String(r.v??''),x:String(r.x??'')}))}}
+  if(d&&d.sel===sel&&d.dv===1)defFor=sel;if(Array.isArray(d?.exp))exp=new Set(d.exp.map(String));if(Array.isArray(d?.col))col=new Set(d.col.map(String));renderCats();renderList();if(!sel)sel=order[0]??null;renderForm();
+};
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
