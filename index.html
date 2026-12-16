@@ -1232,7 +1232,7 @@ function renderForm(){
   let h=`<div class="ph"><div class="meta">${esc(label(t.cat+'|'+t.folder))}</div><h2>${esc(t.title)}</h2>
   <div class="acts"><button class="ib fav" id="fav" aria-pressed="${t.fav}">${t.fav?'★ Favorit':'☆ Favorit'}</button><button class="ib" id="var">Lav variant</button><button class="ib" id="edit">Rediger tekst</button><button class="ib eo${editOpts?' on':''}" id="eo">${editOpts?'✓ Færdig':'✎ Ret valg'}</button></div></div>`;
   h+=editOpts?'<div class="editbar"><b>Ret valg:</b> ✎ omdøber og × sletter et valg. Vælg et valg for at give det undervalg. Felter med fælles valgliste ændres i alle skabeloner, der bruger listen.</div>'
-    :'<p class="tip"><span class="dot"></span>Standardfund står allerede i notatet. Klik kun det, der afviger. Brug <i>udelad</i> ved et felt, der ikke er undersøgt. Højreklik på et valg for flere muligheder.</p>';
+    :'<p class="tip"><span class="dot"></span><span>Standardfund står allerede i notatet. Klik kun det, der afviger. Brug <i>udelad</i> ved et felt, der ikke er undersøgt. Højreklik på et valg for flere muligheder.</span></p>';
   const root={html:'',box:null},st=[root],top=()=>st[st.length-1],close=c=>{if(c.box){c.html+='</div>';c.box=null}};
   for(const it of layout(fb)){
     if(it.g){st.push({g:it.g,html:'',box:null,tg:[],fs:[]});continue}
