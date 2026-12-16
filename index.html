@@ -188,6 +188,7 @@ dialog::backdrop{background:#0b2e3bb0}
 .dt .ago{font-size:13px;color:var(--mut);margin-left:4px}
 .rf{display:inline-flex;align-items:center;gap:3px}.rf input::placeholder{font-size:13px}.rf input{border:1px solid var(--line);background:var(--card);color:inherit;border-radius:10px;padding:7px 7px;font-size:15px;min-height:38px;font-family:inherit;text-align:right}
 .rf span,.dt .x{font-size:13px;color:var(--mut)}
+.rg{display:inline-flex;align-items:center;gap:6px;flex-wrap:nowrap}
 .card.plan{border-color:light-dark(#cfdde2,#2c4550)}
 .st.sel{background:var(--sel);color:light-dark(#0f3b4c,#9fd3e3)}
 .rx{display:flex;flex-direction:column;gap:10px}
@@ -236,7 +237,7 @@ dialog::backdrop{background:#0b2e3bb0}
     <div class="f"><label for="eFold">Undergruppe (mappe) – brug / for flere niveauer, fx Katarakt/Kompliceret</label><input id="eFold" list="fl" placeholder="Ingen – ligger direkte i kategorien"><datalist id="fl"></datalist></div>
     <div class="f"><label for="eTags">Søgeord (sygdom, organ, procedure)</label><input id="eTags" placeholder="fx AMD, glaukom, katarakt"></div>
     <div class="f"><label for="eBody">Tekst</label><textarea id="eBody"></textarea></div>
-    <div class="help"><code>{{Fund}}</code> fritekstfelt · <code>{{Øje: OD | OS | OU}}</code> valgknapper · <code>{{Gener+: blænding | sløret syn}}</code> flere valg · <code>{{IOL: @IOL-linser}}</code> bruger en fælles valgliste · <code>{{i dag}}</code> dagens dato · <code>klar*</code> stjerne = forudvalgt standardvalg, fx <code>{{Cornea: @Cornea | klar*}}</code>. <code>{{Operationsdato: %dato}}</code> giver en kalender, og <code>{{Refraktion OD: %refraktion}}</code> giver felter til sfære, cylinder og akse. <code>%siden</code> skriver også hvor længe siden, fx “12.12.2026 (for 4 dage siden)”. En linje med <code>{{=Plan: Kontrol}}</code> giver skabelonen sit eget standardvalg – også i en byggeklods.<br>En linje med kun <code>{{>Spaltelampe}}</code> indsætter byggeklodsen “Spaltelampe” fra kategorien Byggeklodser.<br>
+    <div class="help"><code>{{Fund}}</code> fritekstfelt · <code>{{Øje: OD | OS | OU}}</code> valgknapper · <code>{{Gener+: blænding | sløret syn}}</code> flere valg · <code>{{IOL: @IOL-linser}}</code> bruger en fælles valgliste · <code>{{i dag}}</code> dagens dato · <code>klar*</code> stjerne = forudvalgt standardvalg, fx <code>{{Cornea: @Cornea | klar*}}</code>. <code>{{Operationsdato: %dato}}</code> giver en kalender, og <code>{{Refraktion OD: %refraktion}}</code> giver felter til sfære, cylinder, akse og addition, og <code>{{Keratometri OD: %keratometri}}</code> til K1 og K2 med akser. <code>%siden</code> skriver også hvor længe siden, fx “12.12.2026 (for 4 dage siden)”. En linje med <code>{{=Plan: Kontrol}}</code> giver skabelonen sit eget standardvalg – også i en byggeklods.<br>En linje med kun <code>{{>Spaltelampe}}</code> indsætter byggeklodsen “Spaltelampe” fra kategorien Byggeklodser.<br>
 En linje der starter med <code>?[Rygning]</code> er et afsnit, du slår til og fra. <code>?[!Rygning]</code> vises kun når afsnittet er slået fra. <code>?[Øje=OU]</code> vises kun når OU er valgt, og <code>?[Øje!=OU]</code> når OU ikke er valgt. De kan kombineres: <code>?[Biometri]?[Øje!=OS]</code>. Samme feltnavn flere steder udfyldes ét sted.<br>Valglister: <span id="eLists"></span></div>
   </div>
   <div class="df"><button class="ib del l" id="eDel">Slet</button><button class="ib" id="eDup">Lav variant</button><button class="ib" id="eCan">Annuller</button><button class="hb p" id="eSave">Gem</button></div>
@@ -901,7 +902,12 @@ function addRef(b){const has=/\{\{Refraktion( O[DS])?: %refraktion/.test(b),out=
   for(const l of b.split('\n')){out.push(l);if(has||!/\{\{Visus/.test(l)||!/\{\{Korrektion/.test(l))continue;const h=(l.match(/^(?:\?\[[^\]]+\]\s*)*/)||[''])[0].trim();
     out.push((h?h:'')+'?[Refraktion] Refraktion: '+(/\{\{Visus OD/.test(l)?'OD {{Refraktion OD: %refraktion}}, OS {{Refraktion OS: %refraktion}}':'{{Refraktion: %refraktion}}'))}
   let first=true;return out.join('\n').replace(/\{\{Korrektion: ([^}]*)\}\}/g,(a,o)=>{if(!first||o.includes('aktuel refraktion'))return a;first=false;return `{{Korrektion: ${o} | med aktuel refraktion}}`})}
-for(const x of SEED){if(PLANIDS.includes(x.id))x.body=planify(x.body);if(RXIDS.includes(x.id))x.body=addRx(x.body);if(x.cat!=='Byggeklodser')x.body=addRef(x.body)}
+const KERIDS=['o1','o16','o22','o23','o40'];
+function addKer(b){if(b.includes('%keratometri'))return b;const L1='Keratometri OD: {{Keratometri OD: %keratometri}}',L2='Keratometri OS: {{Keratometri OS: %keratometri}}';
+  if(b.includes('?[Biometri]?[Øje!=OS] Planlagt IOL OD'))return b.replace('?[Biometri]?[Øje!=OS] Planlagt IOL OD',`?[Biometri]?[Øje!=OS] ${L1}\n?[Biometri]?[Øje!=OD] ${L2}\n?[Biometri]?[Øje!=OS] Planlagt IOL OD`);
+  const a=b.split('\n'),i=a.findIndex(l=>/Tomografi|Topografi|Pachymetri|^Graft/.test(l));const ins=/\{\{Øje: OD \| OS\}\}/.test(b)?['?[Keratometri] Keratometri: {{Keratometri: %keratometri}}']:['?[Keratometri] '+L1,'?[Keratometri] '+L2];
+  a.splice(i<0?a.length:i+1,0,...ins);return a.join('\n')}
+for(const x of SEED){if(KERIDS.includes(x.id))x.body=addKer(x.body);if(PLANIDS.includes(x.id))x.body=planify(x.body);if(RXIDS.includes(x.id))x.body=addRx(x.body);if(x.cat!=='Byggeklodser')x.body=addRef(x.body)}
 const LSEED={
 'IOL-linser':{o:['monofokal','torisk','EDOF','multifokal'],sub:{'monofokal':['SN60WF','ZCB00','CT Lucia 611P'],'torisk':['SN6ATx','ZCT'],'EDOF':['Vivity','Symfony'],'multifokal':['PanOptix','Synergy']},subm:{}},
 'IOL-styrke':{o:['+16,0','+17,0','+18,0','+18,5','+19,0','+19,5','+20,0','+20,5','+21,0','+21,5','+22,0','+22,5','+23,0','+23,5','+24,0','+25,0','+26,0'],sub:{},subm:{}},
@@ -928,7 +934,7 @@ const LSEED={
 'Varighed':{o:['på operationsdagen','fra 3 dage før operationen','i 1 uge','i 2 uger','i 3 uger','i 4 uger','i 6 uger','i 3 måneder','indtil næste kontrol','som fast behandling','herefter nedtrapning med 1 dråbe hver uge','pauseres','seponeres'],sub:{},subm:{}},
 'OCT-fund':{o:['tør makula','let restvæske','intraretinal væske','subretinal væske','pigmentepitelløsning'],sub:{},subm:{}},
 };
-const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=17,SEP='›';
+const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=18,SEP='›';
 const cleanF=s=>String(s).split('/').map(x=>x.trim()).filter(Boolean).join('/');
 const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
 const obj=(o,f,m)=>Object.fromEntries(Object.entries(isObj(o)?o:{}).filter(([,v])=>f(v)).map(([k,v])=>[k,m(v)]));
@@ -965,7 +971,7 @@ const RX=/\{\{([^}]+)\}\}/g;
 function pf(raw){const [n,...r]=raw.split(':');let name=n.trim(),multi=false;if(name.endsWith('+')){multi=true;name=name.slice(0,-1).trim()}
   const tok=r.length?r.join(':').split('|').map(s=>s.trim()).filter(Boolean):[];let list=null;
   if(tok[0]?.startsWith('#'))return {name,multi:false,list:null,rx:tok[0].slice(1).trim(),o:[],def:[]};
-  if(tok[0]?.trim()==='%refraktion')return {name,multi:false,list:null,rx:null,ref:true,o:[],def:[]};
+  if(['%refraktion','%keratometri'].includes(tok[0]?.trim()))return {name,multi:false,list:null,rx:null,ref:tok[0].trim().slice(1),o:[],def:[]};
   if(tok[0]?.startsWith('%'))return {name,multi:false,list:null,rx:null,date:tok[0].slice(1).trim()==='siden'?'siden':'dato',o:[],def:[]};
   if(tok[0]?.startsWith('@'))list=tok.shift().slice(1).trim();
   const st=x=>x.replace(/\*$/,'').trim();
@@ -1060,10 +1066,16 @@ function ago(iso){const [y,m,d]=iso.split('-').map(Number),t=new Date(),a=Date.U
 /* refraction: sphere, cylinder (dioptres, signed, two decimals) and axis, e.g. "+1,25 -0,75 × 90°" */
 const num=x=>{const n=parseFloat(String(x??'').replace(',','.').replace(/\s/g,''));return isNaN(n)?null:n};
 const dpt=n=>(n>0?'+':n<0?'-':'')+Math.abs(n).toFixed(2).replace('.',',');
-function fmtRef(r){const sp=num(r.s),cy=num(r.c),ax=num(r.a);if(sp===null&&(cy===null||cy===0))return '';
-  let t=sp===null||sp===0?'plan':dpt(sp);if(cy!==null&&cy!==0)t+=' '+dpt(cy)+(ax!==null?` × ${Math.round(ax)}°`:'');return t}
+function fmtRef(r){const sp=num(r.s),cy=num(r.c),ax=num(r.a),ad=num(r.d);if(sp===null&&(cy===null||cy===0)&&!ad)return '';
+  let t=sp===null||sp===0?'plan':dpt(sp);if(cy!==null&&cy!==0)t+=' '+dpt(cy)+(ax!==null?` × ${Math.round(ax)}°`:'');if(ad)t+=' (addition '+dpt(ad)+')';return t}
+/* keratometry: K1 and K2 with axes, and the corneal astigmatism */
+const kd=n=>n.toFixed(2).replace('.',',');
+function fmtKer(r){const k1=num(r.k1),k2=num(r.k2),a1=num(r.a1),a2=num(r.a2),ax=a=>a!==null?` × ${Math.round(a)}°`:'';if(k1===null&&k2===null)return '';
+  const p=[];if(k1!==null)p.push(`K1 ${kd(k1)} D${ax(a1)}`);if(k2!==null)p.push(`K2 ${kd(k2)} D${ax(a2)}`);
+  let t=p.join(', ');if(k1!==null&&k2!==null)t+=` (cornea-astigmatisme ${kd(Math.abs(k2-k1))} D)`;return t}
+let REFM=new Map();const fmtR=(r,kind)=>kind==='keratometri'?fmtKer(r):fmtRef(r);
 const fmtD=(iso,kind)=>{const [y,m,d]=iso.split('-');return `${d}.${m}.${y}`+(kind==='siden'?` (${ago(iso)})`:'')};
-const val=n=>{const v=vals[n];if(!v)return'';if(v.rx)return v.rx.map(rxLine).join('\n');if(v.d)return fmtD(v.d,DATEM.get(n));if(v.r)return fmtRef(v.r);let s=v.s['']||[];const d=DEFM.get(n)||[],tx=v.t.trim();
+const val=n=>{const v=vals[n];if(!v)return'';if(v.rx)return v.rx.map(rxLine).join('\n');if(v.d)return fmtD(v.d,DATEM.get(n));if(v.r)return fmtR(v.r,REFM.get(n));let s=v.s['']||[];const d=DEFM.get(n)||[],tx=v.t.trim();
   if(tx&&d.length&&s.length===d.length&&s.every(x=>d.includes(x)))s=[];return[...s.map(o=>txt(n,'',o)),tx].filter(Boolean).map((x,i)=>i?lc(x):x).join(', ')};
 /* journal text: later items in a list start in lower case (not names such as Fuchs), a new sentence starts in upper case */
 const PROPER=/^(Fuchs|Descemet|Mohs|Malyugin|Cionni|Yamane|Vogt|Fleischer|Khodadoust|Seidel|Nd:YAG)/;
@@ -1071,7 +1083,7 @@ const lc=x=>/^[A-ZÆØÅ][a-zæøå]/.test(x)&&!PROPER.test(x)?x[0].toLowerCase(
 const uc=x=>x?x[0].toUpperCase()+x.slice(1):x;
 function build(t,html){
   const out=[];follow(t);
-  DEFM=new Map([...parse(full(t))].map(([n,f])=>[n,f.def]));DATEM=new Map([...parse(full(t))].filter(([,f])=>f.date).map(([n,f])=>[n,f.date]));
+  DEFM=new Map([...parse(full(t))].map(([n,f])=>[n,f.def]));DATEM=new Map([...parse(full(t))].filter(([,f])=>f.date).map(([n,f])=>[n,f.date]));REFM=new Map([...parse(full(t))].filter(([,f])=>f.ref).map(([n,f])=>[n,f.ref]));
   for(let ln of full(t).split('\n')){
     if(ln[0]==='\u0001'||DIRL.test(ln))continue;
     const h=head(ln);if(h){if(!lineOn(h))continue;ln=ln.slice(h.len)}
@@ -1161,7 +1173,10 @@ let rxOpen=null,rxX=new Set();
 function fieldHtml(t,n){
   const i=FI.get(n),f=FL[i][1];
   if(f.ref){const r=vals[n]?.r||{},inp=(k,ph,u,w)=>`<label class="rf"><input id="f${i}${k==='s'?'':k}" data-rf="${i}|${k}" inputmode="decimal" autocomplete="off" value="${esc(r[k]??'')}" placeholder="${ph}" style="width:${w}px"><span>${u}</span></label>`;
-    return `<div class="f fr"><div class="fl"><label for="f${i}">${esc(n)}</label><small>sfære, cylinder og akse</small></div><div class="fc"><div class="dt">${inp('s','Sfære','D',64)}${inp('c','Cylinder','D',64)}<span class="x">×</span>${inp('a','Akse','°',50)}<span class="ago" id="rfo${i}">${esc(fmtRef(r))}</span></div></div></div>`}
+    const ker=f.ref==='keratometri',g=a=>`<span class="rg">${a}</span>`;
+    const body=ker?g(`<span class="x">K1</span>${inp('k1','K1','D',72)}<span class="x">×</span>${inp('a1','Akse','°',50)}`)+g(`<span class="x">K2</span>${inp('k2','K2','D',72)}<span class="x">×</span>${inp('a2','Akse','°',50)}`)
+      :g(`${inp('s','Sfære','D',64)}${inp('c','Cylinder','D',64)}<span class="x">×</span>${inp('a','Akse','°',50)}`)+g(`<span class="x">Addition</span>${inp('d','Add','D',66)}`);
+    return `<div class="f fr"><div class="fl"><label for="f${i}${ker?'k1':''}">${esc(n)}</label><small>${ker?'K1 og K2 med akser':'sfære, cylinder, akse og evt. addition'}</small></div><div class="fc"><div class="dt">${body}<span class="ago" id="rfo${i}">${esc(fmtR(r,f.ref))}</span></div></div></div>`}
   if(f.date){const v=vals[n]?.d||'',td=new Date(),yd=new Date(td-864e5);
     return `<div class="f fr"><div class="fl"><label for="f${i}">${esc(n)}</label><small>${f.date==='siden'?'dato og tid siden':'dato'}</small></div><div class="fc"><div class="dt"><input type="date" id="f${i}" data-dt="${i}" value="${esc(v)}" max="2100-12-31"><button class="chip sm${v===isoD(td)?' on':''}" data-dq="${i}|${isoD(td)}">I dag</button><button class="chip sm${v===isoD(yd)?' on':''}" data-dq="${i}|${isoD(yd)}">I går</button>${v?`<span class="ago">${esc(f.date==='siden'?ago(v):fmtD(v,'dato'))}</span><button class="rxx" data-dq="${i}|" aria-label="Ryd dato">×</button>`:''}</div></div></div>`}
   if(f.rx)return `<div class="f fr rxf"><div class="fl"><label>${esc(n)}</label><small>${(vals[n]?.rx||[]).length||'ingen'} præparat${(vals[n]?.rx||[]).length===1?'':'er'}</small></div><div class="fc">${rxHtml(t,n,i,f)}</div></div>`;
@@ -1316,9 +1331,11 @@ $('form').onchange=e=>{const m=e.target.dataset.mr;if(m===undefined)return;const
 const rxOpts=(f,r,k)=>k==='f'?[...new Set([...(lst(f.rx).sub[r.d]||[]),...lst('Dosering').o])]:lst('Varighed').o;
 $('form').addEventListener('change',e=>{const i=e.target.dataset.dt;if(i===undefined)return;const n=FL[i][0];if(e.target.value)V(n).d=e.target.value;else if(vals[n])delete vals[n].d;renderForm()});
 $('form').addEventListener('input',e=>{const x=e.target.dataset.rf;if(x===undefined)return;const [i,k]=x.split('|'),n=FL[i][0],v=V(n);v.r??={};v.r[k]=e.target.value;
-  if(!Object.values(v.r).some(z=>String(z).trim()))delete v.r;const o=$('rfo'+i);if(o)o.textContent=fmtRef(v.r||{});renderPrev()});
+  if(!Object.values(v.r).some(z=>String(z).trim()))delete v.r;const o=$('rfo'+i);if(o)o.textContent=fmtR(v.r||{},FL[i][1].ref);renderPrev()});
 $('form').addEventListener('change',e=>{const x=e.target.dataset.rf;if(x===undefined)return;const [i,k]=x.split('|'),r=vals[FL[i][0]]?.r,z=num(e.target.value);if(!r||z===null)return;
-  if(k!=='a')r[k]=dpt(Math.round(z*4)/4);else r[k]=String(Math.min(180,Math.max(0,Math.round(z))));e.target.value=r[k];renderPrev()});
+  if(/^a/.test(k))r[k]=String(Math.min(180,Math.max(0,Math.round(z))));else if(/^k/.test(k))r[k]=kd(z);else r[k]=dpt(Math.round(z*4)/4);e.target.value=r[k];
+  if(k==='a1'&&!String(r.a2??'').trim()){r.a2=String((+r.a1+90)%180||180);const q=e.target.closest('.dt')?.querySelector('[data-rf$="|a2"]');if(q)q.value=r.a2}
+  const o=$('rfo'+i);if(o)o.textContent=fmtR(r,FL[i][1].ref);renderPrev()});
 $('form').addEventListener('input',e=>{const x=e.target.dataset.rxt;if(x===undefined)return;const [i,j]=x.split('|');vals[FL[i][0]].rx[j].x=e.target.value;renderPrev()});
 $('form').oninput=e=>{const i=e.target.dataset.t;if(i===undefined)return;tch.add(FL[i][0]);V(FL[i][0]).t=e.target.value;if(e.target.tagName==='TEXTAREA')grow(e.target);renderPrev()};
 $('form').addEventListener('keydown',e=>{const id=e.target.id;if(id!=='addin'&&id!=='renin')return;
@@ -1616,6 +1633,7 @@ if(!fresh&&+ls(VKEY,0)<17){
   /* refraction with sphere, cylinder and axis after visus */
   for(const t of T){if(t.cat===BCAT)continue;t.body=addRef(t.body.replace('{{Refraktion OD}}','{{Refraktion OD: %refraktion}}').replace('{{Refraktion OS}}','{{Refraktion OS: %refraktion}}'))}save();
 }
+if(!fresh&&+ls(VKEY,0)<18){for(const t of T)if(KERIDS.includes(t.id))t.body=addKer(t.body);save()}
 try{localStorage.setItem(VKEY,VER)}catch(e){}
 
 const hot=window.claude?.hot;
