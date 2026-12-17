@@ -5,10 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Makro-notater</title>
 <meta name="theme-color" content="#0f3b4c">
+<meta name="makro-build" content="2026-12-17.2">
 <script>/* installable app: only on the GitHub Pages copy, where manifest.webmanifest, sw.js and icons/ sit beside this page */
 if(/\.github\.io$/.test(location.hostname)){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png'],['icon','icons/icon-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}
   for(const [n,c] of [['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-title','Makro'],['apple-mobile-web-app-status-bar-style','black-translucent']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}
-  if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+  if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{const up=()=>r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()})}).catch(()=>{}));
+  /* new version: when the app is opened or brought back, compare the build number on GitHub with this one and offer to update (never reload by itself, so a note being written is not lost) */
+  const build=()=>document.querySelector('meta[name=makro-build]')?.content||'';
+  const check=()=>fetch('./?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/name="makro-build" content="([^"]+)"/);if(m&&m[1]!==build()&&!document.getElementById('upd')){const b=document.createElement('button');b.id='upd';b.textContent='Ny version klar – tryk for at opdatere';b.onclick=()=>location.reload();document.body.appendChild(b)}}).catch(()=>{});
+  addEventListener('load',()=>setTimeout(check,1500));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()})}
 </script>
 <meta name="claude:search" content="Et værktøj til kliniske makrotekster og notatskabeloner til øjenafdelingen, fra forundersøgelser og injektioner til administrative notater. Indeholder skabeloner til bl.a. cornea, keratoplastik og linsekirurgi. Skabeloner ligger i kategorier og mapper, som kan omdøbes og flyttes ved træk eller højreklik. Valg kan have undervalg og fælles valglister, og linjer tilpasser sig valg af øje (OD, OS, OU). Man søger en skabelon frem, udfylder felter og vælger varianter med klik, ser den færdige tekst live og kopierer den med ét tryk til journalsystemet. Ligner en tekstekspander eller snippet-manager med en mørk petrolfarvet topbjælke, kategoriliste, formular og forhåndsvisning.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,6 +76,7 @@ aside{border-right:1px solid var(--line);overflow:auto;background:var(--card)}
 .big{flex:1;background:var(--acc);color:#fff;border:0;border-radius:12px;min-height:52px;font-size:17px;font-weight:700}
 .note{color:var(--mut);font-size:13px;margin-top:12px}
 .empty{color:var(--mut);padding:30px 10px;text-align:center}
+#upd{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:60;background:var(--acc);color:#fff;border:0;border-radius:12px;padding:12px 20px;font-weight:600;font-size:15px;box-shadow:0 8px 24px -8px #0006;cursor:pointer}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--top);color:#fff;padding:12px 20px;border-radius:12px;opacity:0;transition:.2s;pointer-events:none;font-weight:600}
 #toast.on{opacity:1;transform:translateX(-50%)}
 dialog{border:0;border-radius:16px;padding:0;width:min(760px,94vw);background:var(--card);color:var(--ink)}
@@ -235,7 +241,7 @@ dialog::backdrop{background:#0b2e3bb0}
 <main>
   <aside><div class="cats" id="cats"></div><div class="list" id="list"></div></aside>
   <section class="pane form" id="form"></section>
-  <section class="pane prev"><div class="cp"><button class="big" id="copy">Kopier notat</button><button class="ib" id="reset" title="Tilbage til standardfund">Nulstil</button></div><div class="paper" id="paper"></div><p class="note">Skabelonerne er eksempler – ret dem til dine egne. Skabeloner gemmes kun i denne browser; tag en eksport som backup. Indtast ikke CPR-nr. eller andre patientdata, der skal gemmes. Genveje: Ctrl+K søg · ↑↓ vælg · Ctrl+Enter kopier.</p></section>
+  <section class="pane prev"><div class="cp"><button class="big" id="copy">Kopier notat</button><button class="ib" id="reset" title="Tilbage til standardfund">Nulstil</button></div><div class="paper" id="paper"></div><p class="note">Skabelonerne er eksempler – ret dem til dine egne. Skabeloner gemmes kun i denne browser; tag en eksport som backup. Indtast ikke CPR-nr. eller andre patientdata, der skal gemmes. Genveje: Ctrl+K søg · ↑↓ vælg · Ctrl+Enter kopier. <span id="bver"></span></p></section>
 </main>
 <div id="toast"></div>
 <div id="menu" role="menu"></div>
@@ -1718,6 +1724,7 @@ if(!fresh&&+ls(VKEY,0)<18){for(const t of T)if(KERIDS.includes(t.id))t.body=addK
 if(!fresh&&+ls(VKEY,0)<19){for(const t of T)if(t.cat!=='Byggeklodser'&&(SEED.some(x=>x.id===t.id)||String(t.id).startsWith('t')))t.body=addDx(t.body);save();if(!L['Diagnosekoder']){L['Diagnosekoder']=fixL(structuredClone(LSEED['Diagnosekoder']));saveL()}}
 try{localStorage.setItem(VKEY,VER)}catch(e){}
 
+{const v=document.querySelector('meta[name=makro-build]')?.content;if(v&&$('bver'))$('bver').textContent='Version '+v+'.'}
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({sel,vals,opts,cat,q,dv:1,exp:[...exp],col:[...col],om:[...omit]}));
 const start=d=>{
