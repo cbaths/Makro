@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Makro-notater</title>
 <meta name="theme-color" content="#0f3b4c">
-<meta name="makro-build" content="2026-12-17.2">
+<meta name="makro-build" content="2026-12-18.1">
 <script>/* installable app: only on the GitHub Pages copy, where manifest.webmanifest, sw.js and icons/ sit beside this page */
 if(/\.github\.io$/.test(location.hostname)){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png'],['icon','icons/icon-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}
   for(const [n,c] of [['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-title','Makro'],['apple-mobile-web-app-status-bar-style','black-translucent']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}
@@ -705,11 +705,11 @@ Patienten har haft mulighed for at stille spørgsmål og giver informeret samtyk
 Præoperativ dråbeplan: {{Præoperativ dråbeplan: #Præparater}}
 {{>Plan}}`},
 
-{id:'o30',cat:'Byggeklodser',title:'Spaltelampe',tags:'objektiv undersøgelse, forsegment, normalfund, byggeklods',fav:false,uses:0,body:`?[!Forskellige fund OD/OS] Spaltelampe: {{Øjenlåg+: @Øjenlåg | Pæne øjenlågskanter*}}. {{TMH: @TMH | Intakt TMH*}}. {{Bulbus+: @Bulbus | Bulbus bleg*}}. Cornea {{Cornea+: @Cornea | klar*}}. {{Forkammer+: @Forkammer | Ingen IOR*}}. Iris {{Iris+: @Iris | nat*}}. Lens {{Lens: @Lens | klar*}}.
+{id:'o30',cat:'Byggeklodser',title:'Spaltelampe',tags:'objektiv undersøgelse, forsegment, normalfund, byggeklods',fav:false,uses:0,body:`?[!Forskellige fund OD/OS] Spaltelampe OU: {{Øjenlåg+: @Øjenlåg | Pæne øjenlågskanter*}}. {{TMH: @TMH | Intakt TMH*}}. {{Bulbus+: @Bulbus | Bulbus bleg*}}. Cornea {{Cornea+: @Cornea | klar*}}. {{Forkammer+: @Forkammer | Ingen IOR*}}. Iris {{Iris+: @Iris | nat*}}. Lens {{Lens: @Lens | klar*}}.
 ?[Forskellige fund OD/OS] Spaltelampe OD: {{Øjenlåg OD+: @Øjenlåg | Pæne øjenlågskanter*}}. {{TMH OD: @TMH | Intakt TMH*}}. {{Bulbus OD+: @Bulbus | Bulbus bleg*}}. Cornea {{Cornea OD+: @Cornea | klar*}}. {{Forkammer OD+: @Forkammer | Ingen IOR*}}. Iris {{Iris OD+: @Iris | nat*}}. Lens {{Lens OD: @Lens | klar*}}.
 ?[Forskellige fund OD/OS] Spaltelampe OS: {{Øjenlåg OS+: @Øjenlåg | Pæne øjenlågskanter*}}. {{TMH OS: @TMH | Intakt TMH*}}. {{Bulbus OS+: @Bulbus | Bulbus bleg*}}. Cornea {{Cornea OS+: @Cornea | klar*}}. {{Forkammer OS+: @Forkammer | Ingen IOR*}}. Iris {{Iris OS+: @Iris | nat*}}. Lens {{Lens OS: @Lens | klar*}}.`},
-{id:'o31',cat:'Byggeklodser',title:'Oftalmoskopi',tags:'objektiv undersøgelse, fundus, bagsegment, normalfund, byggeklods',fav:false,uses:0,body:`?[!Forskellige fund OD/OS] Oftalmoskopi ({{Pupil: @Pupil | dilateret*}}): {{Indblik: @Indblik | Klart indblik*}} til {{Papil+: @Papil | velafgrænset papil*}}. {{Kar+: @Kar | Alderssvarende kar*}}. Makula {{Makula+: @Makula | i.a.*}}.
-?[!Forskellige fund OD/OS]?[Periferi] Perifere retina {{Periferi+: @Periferi | overalt tilliggende uden huller eller rifter*}}.
+{id:'o31',cat:'Byggeklodser',title:'Oftalmoskopi',tags:'objektiv undersøgelse, fundus, bagsegment, normalfund, byggeklods',fav:false,uses:0,body:`?[!Forskellige fund OD/OS] Oftalmoskopi OU ({{Pupil: @Pupil | dilateret*}}): {{Indblik: @Indblik | Klart indblik*}} til {{Papil+: @Papil | velafgrænset papil*}}. {{Kar+: @Kar | Alderssvarende kar*}}. Makula {{Makula+: @Makula | i.a.*}}.
+?[!Forskellige fund OD/OS]?[Periferi] Perifere retina OU {{Periferi+: @Periferi | overalt tilliggende uden huller eller rifter*}}.
 ?[Forskellige fund OD/OS] Oftalmoskopi OD ({{Pupil}}): {{Indblik OD: @Indblik | Klart indblik*}} til {{Papil OD+: @Papil | velafgrænset papil*}}. {{Kar OD+: @Kar | Alderssvarende kar*}}. Makula {{Makula OD+: @Makula | i.a.*}}.
 ?[Forskellige fund OD/OS]?[Periferi] Perifere retina OD {{Periferi OD+: @Periferi | overalt tilliggende uden huller eller rifter*}}.
 ?[Forskellige fund OD/OS] Oftalmoskopi OS ({{Pupil}}): {{Indblik OS: @Indblik | Klart indblik*}} til {{Papil OS+: @Papil | velafgrænset papil*}}. {{Kar OS+: @Kar | Alderssvarende kar*}}. Makula {{Makula OS+: @Makula | i.a.*}}.
@@ -962,7 +962,7 @@ const LSEED={
 'Diagnosekoder':{o:[],sub:{},subm:{}},
 'OCT-fund':{o:['tør makula','let restvæske','intraretinal væske','subretinal væske','pigmentepitelløsning'],sub:{},subm:{}},
 };
-const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=19,SEP='›';
+const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=20,SEP='›';
 const cleanF=s=>String(s).split('/').map(x=>x.trim()).filter(Boolean).join('/');
 const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
 const obj=(o,f,m)=>Object.fromEntries(Object.entries(isObj(o)?o:{}).filter(([,v])=>f(v)).map(([k,v])=>[k,m(v)]));
@@ -1424,7 +1424,12 @@ $('form').addEventListener('change',e=>{const x=e.target.dataset.rf;if(x===undef
   if(k==='a1'&&!String(r.a2??'').trim()){r.a2=String((+r.a1+90)%180||180);const q=e.target.closest('.dt')?.querySelector('[data-rf$="|a2"]');if(q)q.value=r.a2}
   const o=$('rfo'+i);if(o)o.textContent=fmtR(r,FL[i][1].ref);renderPrev()});
 $('form').addEventListener('input',e=>{const x=e.target.dataset.rxt;if(x===undefined)return;const [i,j]=x.split('|');vals[FL[i][0]].rx[j].x=e.target.value;renderPrev()});
-$('form').oninput=e=>{const i=e.target.dataset.t;if(i===undefined)return;tch.add(FL[i][0]);V(FL[i][0]).t=e.target.value;if(e.target.tagName==='TEXTAREA')grow(e.target);renderPrev()};
+const defsOf=n=>{const f=FL[FI.get(n)]?.[1];if(!f)return[];const ok=f.list?(L[f.list]?.o||[]):f.o,d=f.def.filter(x=>ok.includes(x));return f.multi?d:d.slice(0,1)};
+$('form').oninput=e=>{const i=e.target.dataset.t;if(i===undefined)return;const n=FL[i][0],v=V(n),d=defsOf(n),s=v.s['']||[];tch.add(n);v.t=e.target.value;if(e.target.tagName==='TEXTAREA')grow(e.target);
+  /* free text replaces the preset choice: it is unselected while typing, the field stays, and it returns when the text is emptied */
+  if(d.length&&v.t.trim()&&s.length&&same(s,d)){s.forEach(y=>clearDesc(v,y));v.s['']=[];const r=e.target.closest('.fr');r.querySelectorAll('.chips .chip.on').forEach(c=>{c.classList.remove('on');c.setAttribute('aria-pressed','false')});r.querySelectorAll('.sub').forEach(x=>x.remove())}
+  else if(d.length&&!v.t.trim()&&!s.length){v.s['']=d.slice();const id=e.target.id;renderForm();const a=$(id);if(a){a.focus();a.setSelectionRange?.(a.value.length,a.value.length)}return}
+  renderPrev()};
 $('form').addEventListener('keydown',e=>{const id=e.target.id;if(id!=='addin'&&id!=='renin')return;
   if(e.key==='Enter'){e.preventDefault();id==='addin'?commitAdd(e.target):commitRename(e.target)}
   else if(e.key==='Escape'){e.preventDefault();adding=renaming=null;renderForm()}});
@@ -1722,6 +1727,8 @@ if(!fresh&&+ls(VKEY,0)<17){
 }
 if(!fresh&&+ls(VKEY,0)<18){for(const t of T)if(KERIDS.includes(t.id))t.body=addKer(t.body);save()}
 if(!fresh&&+ls(VKEY,0)<19){for(const t of T)if(t.cat!=='Byggeklodser'&&(SEED.some(x=>x.id===t.id)||String(t.id).startsWith('t')))t.body=addDx(t.body);save();if(!L['Diagnosekoder']){L['Diagnosekoder']=fixL(structuredClone(LSEED['Diagnosekoder']));saveL()}}
+/* both eyes together are written as OU */
+if(!fresh&&+ls(VKEY,0)<20){const R2=[["] Spaltelampe: {{Øjenlåg+", "] Spaltelampe OU: {{Øjenlåg+"], ["] Oftalmoskopi ({{Pupil:", "] Oftalmoskopi OU ({{Pupil:"], ["?[Periferi] Perifere retina {{Periferi+", "?[Periferi] Perifere retina OU {{Periferi+"]];for(const t of T)for(const [a,b] of R2)t.body=t.body.split(a).join(b);save()}
 try{localStorage.setItem(VKEY,VER)}catch(e){}
 
 {const v=document.querySelector('meta[name=makro-build]')?.content;if(v&&$('bver'))$('bver').textContent='Version '+v+'.'}
