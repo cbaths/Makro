@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Makro</title>
 <meta name="theme-color" content="#0f3b4c">
-<meta name="makro-build" content="2026-12-19.6">
+<meta name="makro-build" content="2026-12-19.7">
 <script>/* installable app: only on the GitHub Pages copy, where manifest.webmanifest, sw.js and icons/ sit beside this page */
 if(/\.github\.io$/.test(location.hostname)){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png'],['icon','icons/icon-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}
   for(const [n,c] of [['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-title','Makro'],['apple-mobile-web-app-status-bar-style','black-translucent']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}
@@ -411,14 +411,15 @@ Konklusion: {{Konklusion+: Bagre glaslegemeløsning uden rift | Netrift | Netlø
 {{>Plan}}
 Informeret om symptomer på netløsning og om at henvende sig akut ved forværring.`},
 {id:'o9',cat:'Biopsisvar',title:'Biopsisvar – øjenlåg / konjunktiva',tags:'histologi, BCC, basalcellekarcinom, tumor, patologi',fav:false,uses:0,body:`Biopsisvar {{i dag}}
-Indledning: Biopsisvar meddelt {{Kontaktform: ambulant | telefonisk}}. Biopsi fra {{Lokalisation+: øvre øjenlåg | nedre øjenlåg | mediale øjenkrog | laterale øjenkrog | konjunktiva}} {{Øje: OD | OS | OU}} taget {{Biopsidato: %dato}}.
+Indledning: Biopsisvar {{Formidling: meddelt ambulant | meddelt telefonisk | modtaget og journalført}}. Biopsi fra {{Lokalisation+: øvre øjenlåg | nedre øjenlåg | mediale øjenkrog | laterale øjenkrog | konjunktiva}} {{Øje: OD | OS | OU}} taget {{Biopsidato: %dato}}.
+?[Formidling=modtaget og journalført] Patienten er endnu ikke informeret og orienteres om svaret ved første kommende kontrol.
 
 Svar: {{Resultat: basalcellekarcinom | planocellulært karcinom | sebaceøst karcinom | benign forandring}}.
 ?[Rande] Rande: {{Rande: frie | ikke frie}}.
 
 Konklusion: {{Konklusion: Benign forandring – ingen yderligere behandling | Malign forandring, radikalt fjernet | Malign forandring, ikke radikalt fjernet}}.
 {{>Plan}}
-?[Kontaktperson] Kontaktperson oplyst.`},
+?[Formidling!=modtaget og journalført]?[Kontaktperson] Kontaktperson oplyst.`},
 {id:'o10',cat:'Telefon',title:'Telefonkonsultation',tags:'telefon, opkald, rådgivning, røde flag',fav:false,uses:0,body:`Telefonkonsultation {{i dag}}
 Indledning: Kontakt fra {{Hvem: patient | pårørende | egen læge | praktiserende øjenlæge | hjemmesygepleje}} vedr. {{Årsag}}.
 Anamnese: {{Anamnese}}
@@ -966,7 +967,7 @@ const LSEED={
 'Diagnosekoder':{o:[],sub:{},subm:{}},
 'OCT-fund':{o:['tør makula','let restvæske','intraretinal væske','subretinal væske','pigmentepitelløsning'],sub:{},subm:{}},
 };
-const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=24,SEP='›';
+const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=25,SEP='›';
 const cleanF=s=>String(s).split('/').map(x=>x.trim()).filter(Boolean).join('/');
 const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
 const obj=(o,f,m)=>Object.fromEntries(Object.entries(isObj(o)?o:{}).filter(([,v])=>f(v)).map(([k,v])=>[k,m(v)]));
@@ -1043,7 +1044,9 @@ function layout(body){
   for(let ln of body.split('\n')){
     if(ln[0]==='\u0001'){const k=ln[1];if(k==='G'){items.push({g:ln.slice(2)});continue}if(k==='E'){items.push({ge:1});continue}ln=ln.slice(2)}
     const h=head(ln),sec=h?.parts.find(p=>p.s&&!p.not)?.s??null,on=lineOn(h);
-    for(const p of h?.parts||[])if(p.s&&!secs.has(p.s)){secs.add(p.s);items.push({s:p.s})}
+    /* a section button is shown only while the line's field conditions hold, fx Kontaktperson only when the result was told to the patient */
+    const condOk=(h?.parts||[]).every(p=>p.s||cond(p));
+    if(condOk)for(const p of h?.parts||[])if(p.s&&!secs.has(p.s)){secs.add(p.s);items.push({s:p.s})}
     for(const x of ln.matchAll(RX)){if(isDir(x[1]))continue;const n=pf(x[1]).name;if(isToday(n))continue;
       let it=seen.get(n);if(!it){it={n,sec,vis:false,plain:false};seen.set(n,it);items.push(it)}
       it.vis||=on;if(!sec)it.plain=true}}
@@ -1747,6 +1750,8 @@ if(!fresh&&+ls(VKEY,0)<22){const R3=[["?[Periferi] Perifere retina OU {{", "?[Pe
 if(!fresh&&+ls(VKEY,0)<23){for(const t of T)if(t.cat!=='Byggeklodser')t.body=addSup(t.body);save()}
 /* outside control notes the heading is simply Anamnese */
 if(!fresh&&+ls(VKEY,0)<24){for(const t of T)t.body=t.body.split('{{Overskrift: Anamnese* | Siden sidst}}').join('Anamnese');save()}
+/* biopsy result: told to the patient, or only recorded and told at the next visit */
+if(!fresh&&+ls(VKEY,0)<25){for(const t of T){if(!t.body.includes("Indledning: Biopsisvar meddelt {{Kontaktform: ambulant | telefonisk}}. "))continue;t.body=t.body.split('\n').flatMap(l=>l.includes("Indledning: Biopsisvar meddelt {{Kontaktform: ambulant | telefonisk}}. ")?[l.replace("Indledning: Biopsisvar meddelt {{Kontaktform: ambulant | telefonisk}}. ","Indledning: Biopsisvar {{Formidling: meddelt ambulant | meddelt telefonisk | modtaget og journalført}}. "),"?[Formidling=modtaget og journalført] Patienten er endnu ikke informeret og orienteres om svaret ved første kommende kontrol."]:[l===("?[Kontaktperson] Kontaktperson oplyst.")?"?[Formidling!=modtaget og journalført]?[Kontaktperson] Kontaktperson oplyst.":l]).join('\n')}save()}
 try{localStorage.setItem(VKEY,VER)}catch(e){}
 
 {const v=document.querySelector('meta[name=makro-build]')?.content;if(v&&$('bver'))$('bver').textContent='Version '+v+'.'}
