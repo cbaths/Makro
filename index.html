@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Makro-notater</title>
 <meta name="theme-color" content="#0f3b4c">
-<meta name="makro-build" content="2026-12-19.1">
+<meta name="makro-build" content="2026-12-19.2">
 <script>/* installable app: only on the GitHub Pages copy, where manifest.webmanifest, sw.js and icons/ sit beside this page */
 if(/\.github\.io$/.test(location.hostname)){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png'],['icon','icons/icon-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}
   for(const [n,c] of [['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-title','Makro'],['apple-mobile-web-app-status-bar-style','black-translucent']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}
@@ -278,7 +278,7 @@ const SEED=[
 {{=Plan: Opskrives til operation}}
 {{=Operation: fakoemulsifikation med IOL-implantation}}
 Indledning: Henvist fra {{Henviser: praktiserende øjenlæge | egen læge | anden afdeling}} pga. gradvist faldende syn {{Øje: OD | OS | OU}}.
-{{Overskrift: Anamnese* | Aktuelt}}: {{Gener+: sløret syn | blænding | nedsat kontrastsyn | problemer med bilkørsel}}.
+Anamnese: {{Gener+: sløret syn | blænding | nedsat kontrastsyn | problemer med bilkørsel}}.
 ?[Tidligere øjensygdom] Tidligere øjensygdom: {{Tidligere øjensygdom}}
 ?[Alfablokker] Behandles med alfablokker (fx tamsulosin) – risiko for floppy iris.
 Medicin: {{Medicin: se FMK | ingen fast medicin}}. Allergi: {{Allergi: ingen kendte | se CAVE}}
@@ -300,7 +300,7 @@ Konklusion: Symptomgivende katarakt {{Øje}}.
 ?[Information om kataraktoperation] Informeret om indgreb og risici, herunder infektion, bagre kapselruptur, netløsning og fortsat behov for briller.`},
 {id:'o2',folder:'Glaukom',cat:'Kontrol',title:'Glaukom – kontrol',tags:'grøn stær, POAG, NTG, OHT, tryk, synsfelt',fav:true,uses:0,body:`Glaukomkontrol {{i dag}}
 Indledning: {{Indledning: Planlagt kontrol | Ekstra kontrol}} af {{Glaukomtype: primært åbenvinklet glaukom | normaltryksglaukom | okulær hypertension | pseudoeksfoliationsglaukom | snævervinklet glaukom}} {{Øje: OD | OS | OU}}. Aktuel behandling: {{Behandling+: latanoprost | timolol | dorzolamid | brimonidin | brinzolamid | ingen}}.
-{{Overskrift: Siden sidst* | Aktuelt}}: {{Forløb+: velbefindende | uændrede gener | nye symptomer}}. Compliance: {{Compliance: god | usikker}}.
+{{Overskrift: Siden sidst* | Anamnese}}: {{Forløb+: velbefindende | uændrede gener | nye symptomer}}. Compliance: {{Compliance: god | usikker}}.
 ?[Bivirkninger] Bivirkninger: {{Bivirkninger+: rødme | øjenvippevækst | svie}}.
 
 Objektivt:
@@ -315,7 +315,7 @@ Konklusion: {{Konklusion+: Velreguleret glaukom | Ikke velreguleret glaukom | Pr
 {{>Plan}}`},
 {id:'o3',folder:'Retina',cat:'Kontrol',title:'Diabetisk retinopati – kontrol',tags:'DR, DME, screening, diabetes, fundusfoto',fav:false,uses:0,body:`Diabetisk øjenkontrol {{i dag}}
 Indledning: {{Indledning: Planlagt kontrol | Screening | Ekstra kontrol}} for diabetisk retinopati. Diabetes {{Diabetes: type 1 | type 2}}, HbA1c {{HbA1c}} mmol/mol.
-{{Overskrift: Siden sidst* | Aktuelt}}: {{Forløb+: velbefindende | uændret syn | synsfald | nye flydere}}.
+{{Overskrift: Siden sidst* | Anamnese}}: {{Forløb+: velbefindende | uændret syn | synsfald | nye flydere}}.
 
 Objektivt:
 Visus: OD {{Visus OD}}, OS {{Visus OS}}
@@ -330,7 +330,7 @@ Konklusion: {{Konklusion+: Ingen diabetisk retinopati | Stationær diabetisk ret
 {id:'o4',folder:'Anti-VEGF',cat:'Injektion',title:'Intravitreal injektion – anti-VEGF',tags:'våd AMD, nAMD, DME, RVO, aflibercept, faricimab, treat-and-extend',fav:true,uses:0,body:`Intravitreal injektion {{i dag}}
 {{=Plan: Næste injektion}}
 Indledning: Injektion nr. {{Injektion nr.}} med {{Præparat: @Anti-VEGF}} {{Øje: OD | OS | OU}} pga. {{Indikation: våd AMD | diabetisk makulaødem | grenveneokklusion | centralveneokklusion}}.
-{{Overskrift: Siden sidst* | Aktuelt}}: {{Forløb+: velbefindende | uændret syn | bedre syn | dårligere syn | gener efter sidste injektion}}.
+{{Overskrift: Siden sidst* | Anamnese}}: {{Forløb+: velbefindende | uændret syn | bedre syn | dårligere syn | gener efter sidste injektion}}.
 
 Objektivt:
 ?[Øje!=OU] Visus: {{Visus}}
@@ -345,7 +345,7 @@ Konklusion: {{Konklusion: Inaktiv sygdom – interval forlænges | Uændret akti
 {id:'o5',cat:'Præoperativ',title:'Præoperativ samtale',tags:'samtykke, information, før operation',fav:false,uses:0,body:`Præoperativ samtale {{i dag}}
 {{=Plan: Operation som planlagt}}
 Indledning: Præoperativ samtale før {{Indgreb+: kataraktoperation | vitrektomi | trabekulektomi | øjenlågskirurgi | skeleoperation}} {{Øje: OD | OS | OU}} i {{Anæstesi: lokalanæstesi | generel anæstesi}}.
-{{Overskrift: Aktuelt* | Siden sidst}}: {{Forløb+: uændrede forhold siden forundersøgelsen | nye symptomer}}.
+{{Overskrift: Anamnese* | Siden sidst}}: {{Forløb+: uændrede forhold siden forundersøgelsen | nye symptomer}}.
 Antikoagulation: {{AK-behandling: ingen | fortsættes | pauseres efter plan}}
 ?[Alfablokker] Alfablokkerbehandling noteret – risiko for floppy iris.
 ?[Monokulær] Patienten er funktionelt monokulær – særskilt informeret.
@@ -380,7 +380,7 @@ Komplikationer: {{Komplikationer+: ingen* | bagre kapselruptur | forreste vitrek
 {id:'o7',cat:'Postoperativ',title:'Postoperativ kontrol',tags:'dag 1, efter operation, katarakt, vitrektomi',fav:false,uses:0,body:`Postoperativ kontrol {{i dag}}
 {{=Lens: pseudofak}}
 Indledning: Kontrol {{Tid: dag 1 | 1 uge | 4 uger}} efter {{Indgreb+: kataraktoperation | vitrektomi | trabekulektomi}} {{Øje: OD | OS | OU}}.
-{{Overskrift: Siden sidst* | Aktuelt}}: {{Forløb+: ingen gener | let gruskornsfornemmelse | smerter | synsfald}}.
+{{Overskrift: Siden sidst* | Anamnese}}: {{Forløb+: ingen gener | let gruskornsfornemmelse | smerter | synsfald}}.
 
 Objektivt:
 ?[Øje!=OU] Visus: {{Visus}} {{Korrektion: uden korrektion | med pinhole | med egen korrektion}}. Tryk: {{Tryk}} mmHg
@@ -393,7 +393,7 @@ Konklusion: {{Konklusion+: Ukompliceret postoperativt forløb | Postoperativ inf
 {{>Plan}}`},
 {id:'o8',folder:'Retina',cat:'Akut',title:'Akut – lysglimt / mistanke om netløsning',tags:'ablatio, PVD, glaslegemeløsning, rift, flydere',fav:false,uses:0,body:`Akut {{i dag}} – lysglimt og flydere
 Indledning: Akut henvendelse pga. {{Symptomer+: lysglimt | nye flydere | skygge i synsfeltet}} {{Øje: OD | OS | OU}}.
-{{Overskrift: Aktuelt* | Anamnese}}: Symptomer siden {{Debut}}.
+Anamnese: Symptomer siden {{Debut}}.
 ?[Skygge] Skygge fra {{Skyggeretning+: oven | neden | temporalt | nasalt}}.
 Refraktion: {{Refraktion: myop | emmetrop | hypermetrop}}. Pseudofak: {{Pseudofak: nej | ja}}
 
@@ -421,7 +421,7 @@ Konklusion: {{Konklusion: Benign forandring – ingen yderligere behandling | Ma
 ?[Kontaktperson] Kontaktperson oplyst.`},
 {id:'o10',cat:'Telefon',title:'Telefonkonsultation',tags:'telefon, opkald, rådgivning, røde flag',fav:false,uses:0,body:`Telefonkonsultation {{i dag}}
 Indledning: Kontakt fra {{Hvem: patient | pårørende | egen læge | praktiserende øjenlæge | hjemmesygepleje}} vedr. {{Årsag}}.
-{{Overskrift: Aktuelt* | Siden sidst}}: {{Aktuelt}}
+{{Overskrift: Anamnese* | Siden sidst}}: {{Anamnese}}
 ?[Efter operation] Efter {{Indgreb}} {{Operationsdato: %siden}}. Røde flag: {{Røde flag: ingen smerter, tiltagende rødme eller synsfald | smerter eller synsfald – ses akut}}.
 
 Rådgivning: {{Rådgivning}}
@@ -485,7 +485,7 @@ Komplikationer: {{Komplikationer+: ingen* | IOL-pitting | trykstigning}}
 
 {id:'o16',cat:'Forundersøgelse',folder:'Cornea',title:'Cornea – forundersøgelse',tags:'hornhinde, Fuchs, keratokonus, bulløs keratopati, makulering, ar, dystrofi, DMEK',fav:true,uses:0,body:`Forundersøgelse {{i dag}} – cornea
 Indledning: Henvist fra {{Henviser: praktiserende øjenlæge | egen læge | anden afdeling}} pga. {{Henvisningsårsag+: nedsat syn | blænding | morgensløring | smerter | uregelmæssig astigmatisme | kontaktlinseintolerans}} {{Øje: OD | OS | OU}}.
-{{Overskrift: Anamnese* | Aktuelt}}: {{Gener+: gradvist faldende syn | morgensløring | blænding | smerter | lysskyhed}}.
+Anamnese: {{Gener+: gradvist faldende syn | morgensløring | blænding | smerter | lysskyhed}}.
 ?[Tidligere øjensygdom] Tidligere: {{Tidligere+: kataraktoperation | keratoplastik | herpes keratitis | glaukom | refraktiv kirurgi}}
 ?[Kontaktlinser] Kontaktlinsebruger: {{Kontaktlinser: bløde linser | hårde linser | sklerallinser}}
 Medicin: {{Medicin: se FMK | ingen fast medicin}}. Allergi: {{Allergi: ingen kendte | se CAVE}}
@@ -506,7 +506,7 @@ Konklusion: {{Diagnose+: Fuchs endoteldystrofi | keratokonus | pseudofak bulløs
 {id:'o17',cat:'Akut',folder:'Cornea',title:'Keratitis – akut',tags:'hornhindebetændelse, infiltrat, ulcus, kontaktlinse, herpes, acanthamoeba, svamp',fav:true,uses:0,body:`Akut {{i dag}} – keratitis
 {{=Plan: Kontrol}}
 Indledning: Akut henvendelse pga. rødt, smertefuldt øje {{Øje: OD | OS}}.
-{{Overskrift: Aktuelt* | Anamnese}}: {{Symptomer+: smerter | rødme | lysskyhed | tåreflåd | sløret syn}} siden {{Debut}}.
+Anamnese: {{Symptomer+: smerter | rødme | lysskyhed | tåreflåd | sløret syn}} siden {{Debut}}.
 Risikofaktorer: {{Risikofaktorer+: kontaktlinser | sovet med linser | traume | tidligere herpes keratitis | øjenoverfladesygdom | ingen kendte}}
 
 Objektivt:
@@ -524,7 +524,7 @@ Behandling: {{Behandling+: @Keratitis-behandling}}
 Må ikke bruge kontaktlinser. Informeret om at henvende sig akut ved forværring.`},
 {id:'o18',cat:'Akut',folder:'Cornea',title:'Fremmedlegeme / corneaerosion',tags:'erosion, fremmedlegeme, rustring, recidiverende erosion, ridse',fav:false,uses:0,body:`Akut {{i dag}} – fremmedlegeme eller corneaerosion
 Indledning: Akut henvendelse pga. {{Årsag: fremmedlegeme i cornea | corneaerosion | recidiverende corneaerosion}} {{Øje: OD | OS}}.
-{{Overskrift: Aktuelt* | Anamnese}}: {{Anamnese+: arbejde med slibning eller metal | ridset af negl eller papir | smerter ved opvågning | ukendt årsag}} {{Tidspunkt}}.
+Anamnese: {{Anamnese+: arbejde med slibning eller metal | ridset af negl eller papir | smerter ved opvågning | ukendt årsag}} {{Tidspunkt}}.
 ?[Beskyttelsesbriller] Beskyttelsesbriller: {{Beskyttelsesbriller: anvendt | ikke anvendt}}
 
 Objektivt:
@@ -581,7 +581,7 @@ Komplikationer: {{Komplikationer+: ingen* | for tynd cornea – hypo-osmolær ri
 {{>Plan}}`},
 {id:'o22',cat:'Kontrol',folder:'Cornea',title:'Keratoplastik – kontrol',tags:'graft, afstødning, DMEK, DSAEK, PK, DALK, suturer',fav:true,uses:0,body:`Kontrol efter keratoplastik {{i dag}}
 Indledning: {{Indledning: Planlagt kontrol | Ekstra kontrol}} efter {{Type: DMEK | DSAEK | perforerende keratoplastik | DALK}} {{Øje: OD | OS}}, opereret {{Operationsdato: %siden}}.
-{{Overskrift: Siden sidst* | Aktuelt}}: {{Forløb+: ingen gener | sløret syn | rødme | lysskyhed | smerter}}.
+{{Overskrift: Siden sidst* | Anamnese}}: {{Forløb+: ingen gener | sløret syn | rødme | lysskyhed | smerter}}.
 
 Objektivt:
 Visus: {{Visus}} {{Korrektion: med egen korrektion | med pinhole | uden korrektion}}. Tryk: {{Tryk}} mmHg
@@ -596,7 +596,7 @@ Konklusion: {{Konklusion+: Klar graft uden tegn på afstødning | Mistanke om af
 ?[Information om afstødning] Informeret om symptomer på afstødning: rødme, lysskyhed, synsfald og smerter.`},
 {id:'o23',cat:'Kontrol',folder:'Cornea',title:'Keratokonus – kontrol',tags:'keratokonus, tomografi, Kmax, progression, crosslinking',fav:false,uses:0,body:`Keratokonuskontrol {{i dag}}
 Indledning: {{Indledning: Planlagt kontrol | Ekstra kontrol}} af keratokonus {{Øje: OD | OS | OU}}.
-{{Overskrift: Siden sidst* | Aktuelt}}: {{Forløb+: uændret syn | synsfald | øget lysfølsomhed | problemer med kontaktlinser}}.
+{{Overskrift: Siden sidst* | Anamnese}}: {{Forløb+: uændret syn | synsfald | øget lysfølsomhed | problemer med kontaktlinser}}.
 
 Objektivt:
 Visus: OD {{Visus OD}}, OS {{Visus OS}} {{Korrektion: med egen korrektion | med kontaktlinser | uden korrektion}}
@@ -610,7 +610,7 @@ Konklusion: {{Konklusion: Stationær keratokonus | Progredierende keratokonus}} 
 ?[Information] Informeret om ikke at gnide øjnene.`},
 {id:'o24',cat:'Postoperativ',folder:'Cornea',title:'DMEK – postoperativ kontrol',tags:'luftboble, rebubbling, graftløsning, dag 1',fav:false,uses:0,body:`Postoperativ kontrol {{i dag}}
 Indledning: Kontrol {{Tid: dag 1 | uge 1 | måned 1}} efter DMEK {{Øje: OD | OS}}.
-{{Overskrift: Siden sidst* | Aktuelt}}: {{Forløb+: ingen gener | let gruskornsfornemmelse | smerter | sløret syn}}.
+{{Overskrift: Siden sidst* | Anamnese}}: {{Forløb+: ingen gener | let gruskornsfornemmelse | smerter | sløret syn}}.
 
 Objektivt:
 Visus: {{Visus}}. Tryk: {{Tryk}} mmHg
@@ -674,7 +674,7 @@ Komplikationer: {{Komplikationer+: ingen* | blødning | iatrogen rift | iristrau
 {id:'o28',cat:'Akut',folder:'Linse',title:'Mistanke om endoftalmitis',tags:'endoftalmitis, hypopyon, infektion efter operation, injektion, glaslegemetap',fav:false,uses:0,body:`Akut {{i dag}} – mistanke om endoftalmitis
 {{=Plan: Kontrol}}
 Indledning: Akut henvendelse efter {{Indgreb: kataraktoperation | intravitreal injektion | vitrektomi | keratoplastik}} {{Øje: OD | OS}} {{Indgrebsdato: %siden}}.
-{{Overskrift: Aktuelt* | Anamnese}}: {{Symptomer+: smerter | rødme | synsfald | hævede øjenlåg}}.
+Anamnese: {{Symptomer+: smerter | rødme | synsfald | hævede øjenlåg}}.
 
 Objektivt:
 Visus: {{Visus: lysopfattelse | håndbevægelser | fingertælling}}
@@ -691,7 +691,7 @@ Bagvagt orienteret.`},
 {id:'o29',cat:'Præoperativ',folder:'Cornea',title:'Præoperativ samtale – keratoplastik',tags:'hornhindetransplantation, DMEK, samtykke, afstødning, rygleje',fav:false,uses:0,body:`Præoperativ samtale {{i dag}} – keratoplastik
 {{=Plan: Operation som planlagt}}
 Indledning: Præoperativ samtale før {{Indgreb: DMEK | DMEK kombineret med kataraktoperation | DSAEK | perforerende keratoplastik | DALK}} {{Øje: OD | OS}} i {{Anæstesi: lokalanæstesi | generel anæstesi}}.
-{{Overskrift: Aktuelt* | Siden sidst}}: {{Forløb+: uændrede forhold siden forundersøgelsen | tiltagende gener | nye symptomer}}.
+{{Overskrift: Anamnese* | Siden sidst}}: {{Forløb+: uændrede forhold siden forundersøgelsen | tiltagende gener | nye symptomer}}.
 Antikoagulation: {{AK-behandling: ingen | fortsættes | pauseres efter plan}}
 ?[Objektivt]
 ?[Objektivt] Objektivt:
@@ -716,7 +716,7 @@ Præoperativ dråbeplan: {{Præoperativ dråbeplan: #Præparater}}
 ?[Forskellige fund OD/OS]?[Periferi] Perifere retina OS {{Periferi OS+: @Periferi | overalt tilliggende uden huller eller rifter*}}.`},
 {id:'o32',cat:'Forundersøgelse',title:'Forundersøgelse – generel',tags:'ny henvisning, første besøg, objektiv undersøgelse',fav:true,uses:0,body:`Forundersøgelse {{i dag}}
 Indledning: Henvist fra {{Henviser: praktiserende øjenlæge | egen læge | anden afdeling}} pga. {{Henvisningsårsag}} {{Øje: OD | OS | OU}}.
-{{Overskrift: Anamnese* | Aktuelt}}: {{Anamnese}}
+Anamnese: {{Anamnese}}
 ?[Tidligere øjensygdom] Tidligere øjensygdom: {{Tidligere øjensygdom}}
 Medicin: {{Medicin: se FMK | ingen fast medicin}}. Allergi: {{Allergi: ingen kendte | se CAVE}}
 
@@ -731,7 +731,7 @@ Konklusion: {{Konklusion}}
 {{>Plan}}`},
 {id:'o33',cat:'Kontrol',title:'Ambulant kontrol – generel',tags:'opfølgning, kontrolbesøg, objektiv undersøgelse',fav:true,uses:0,body:`Ambulant kontrol {{i dag}}
 Indledning: {{Indledning: Planlagt kontrol | Ekstra kontrol | Kontrol efter behandling}} af {{Årsag}} {{Øje: OD | OS | OU}}.
-{{Overskrift: Siden sidst* | Aktuelt}}: {{Forløb+: velbefindende | uændrede gener | nye symptomer}}.
+{{Overskrift: Siden sidst* | Anamnese}}: {{Forløb+: velbefindende | uændrede gener | nye symptomer}}.
 
 Objektivt:
 Visus: OD {{Visus OD}}, OS {{Visus OS}} {{Korrektion: med egen korrektion | med pinhole | uden korrektion}}
@@ -748,7 +748,7 @@ Dråbeplan: {{Dråbeplan: #Præparater}}`},
 {id:'o35',cat:'Kontrol',folder:'Cornea',title:'Keratitis – kontrol',tags:'hornhindebetændelse, infiltrat, ulcus, dyrkningssvar, opfølgning',fav:false,uses:0,body:`Kontrol {{i dag}} – keratitis
 {{=Plan: Kontrol}}
 Indledning: {{Indledning: Planlagt kontrol | Ekstra kontrol}} af {{Ætiologi+: bakteriel keratitis | herpes simplex keratitis | svampekeratitis | acanthamoeba-keratitis | marginal keratitis}} {{Øje: OD | OS}}, behandling startet {{Behandlingsstart: %siden}}.
-{{Overskrift: Siden sidst* | Aktuelt}}: {{Forløb+: mindre smerter | mindre rødme | bedre syn | uændrede gener | tiltagende smerter | dårligere syn}}. Compliance: {{Compliance: god | usikker}}.
+{{Overskrift: Siden sidst* | Anamnese}}: {{Forløb+: mindre smerter | mindre rødme | bedre syn | uændrede gener | tiltagende smerter | dårligere syn}}. Compliance: {{Compliance: god | usikker}}.
 ?[Dyrkningssvar] Dyrkningssvar: {{Dyrkningssvar}}
 
 Objektivt:
@@ -763,7 +763,7 @@ Må ikke bruge kontaktlinser. Informeret om at henvende sig akut ved forværring
 {id:'o36',cat:'Akut',folder:'Cornea',title:'Herpes simplex keratitis',tags:'HSV, dendrit, dendritisk ulcus, geografisk ulcus, stromal keratitis, endotheliitis, aciclovir, valaciclovir',fav:false,uses:0,body:`Akut {{i dag}} – herpes simplex keratitis
 {{=Plan: Kontrol}}
 Indledning: Akut henvendelse pga. {{Symptomer+: rødme | smerter | lysskyhed | sløret syn | tåreflåd}} {{Øje: OD | OS}}.
-{{Overskrift: Aktuelt* | Anamnese}}: Symptomer siden {{Debut}}. Tidligere herpes keratitis: {{Tidligere episoder: ingen | 1 tidligere episode | flere tidligere episoder}}. Forebyggende behandling: {{Forebyggende: ingen | valaciclovir | aciclovir}}.
+Anamnese: Symptomer siden {{Debut}}. Tidligere herpes keratitis: {{Tidligere episoder: ingen | 1 tidligere episode | flere tidligere episoder}}. Forebyggende behandling: {{Forebyggende: ingen | valaciclovir | aciclovir}}.
 
 Objektivt:
 Visus: {{Visus}}. Tryk: {{Tryk}} mmHg
@@ -778,7 +778,7 @@ Informeret om at henvende sig ved forværring eller nye symptomer.`},
 {id:'o37',cat:'Akut',folder:'Cornea',title:'Herpes zoster ophthalmicus',tags:'helvedesild, HZO, zoster, trigeminus, Hutchinson, uveitis',fav:false,uses:0,body:`Akut {{i dag}} – herpes zoster ophthalmicus
 {{=Plan: Kontrol}}
 Indledning: {{Indledning: Akut henvendelse | Henvist fra egen læge}} pga. herpes zoster ophthalmicus {{Øje: OD | OS}}.
-{{Overskrift: Aktuelt* | Anamnese}}: Udslæt siden {{Debut}}. {{Symptomer+: smerter | rødme | lysskyhed | sløret syn}}. Antiviral behandling: {{Antiviral: ikke startet | valaciclovir startet | aciclovir startet}}.
+Anamnese: Udslæt siden {{Debut}}. {{Symptomer+: smerter | rødme | lysskyhed | sløret syn}}. Antiviral behandling: {{Antiviral: ikke startet | valaciclovir startet | aciclovir startet}}.
 ?[Hutchinsons tegn] Hutchinsons tegn: udslæt på næsetippen.
 
 Objektivt:
@@ -793,7 +793,7 @@ Informeret om at henvende sig ved synsfald, tiltagende smerter eller rødme.`},
 {id:'o38',cat:'Forundersøgelse',folder:'Cornea',title:'Tørre øjne – forundersøgelse',tags:'øjenoverflade, keratoconjunctivitis sicca, meibomsk kirteldysfunktion, blefaritis, Sjögren, Schirmer',fav:false,uses:0,body:`Forundersøgelse {{i dag}} – tørre øjne
 {{=Plan: Behandling}}
 Indledning: Henvist fra {{Henviser: praktiserende øjenlæge | egen læge | anden afdeling}} pga. {{Henvisningsårsag+: tørre øjne | gruskornsfornemmelse | svie | tåreflåd | svingende syn}} {{Øje: OD | OS | OU}}.
-{{Overskrift: Anamnese* | Aktuelt}}: Gener i {{Varighed: måneder | år}}, værst {{Forværring+: ved skærmarbejde | i blæst | om morgenen | om aftenen}}. Hidtidig behandling: {{Hidtidig behandling+: fugtende dråber | øjenlågshygiejne | ingen}}.
+Anamnese: Gener i {{Varighed: måneder | år}}, værst {{Forværring+: ved skærmarbejde | i blæst | om morgenen | om aftenen}}. Hidtidig behandling: {{Hidtidig behandling+: fugtende dråber | øjenlågshygiejne | ingen}}.
 ?[Systemisk sygdom] Systemisk sygdom: {{Systemisk+: Sjögrens syndrom | reumatoid artrit | rosacea | skjoldbruskkirtelsygdom}}.
 Medicin: {{Medicin: se FMK | ingen fast medicin}}. Allergi: {{Allergi: ingen kendte | se CAVE}}
 
@@ -811,7 +811,7 @@ Konklusion: {{Konklusion+: Evaporativ tørhed | Nedsat tåreproduktion | Meiboms
 {id:'o39',cat:'Kontrol',folder:'Cornea',title:'Fuchs endoteldystrofi – kontrol',tags:'Fuchs, guttae, endotel, ødem, morgensløring, pachymetri, DMEK',fav:false,uses:0,body:`Kontrol {{i dag}} – Fuchs endoteldystrofi
 {{=Plan: Kontrol}}
 Indledning: {{Indledning: Planlagt kontrol | Ekstra kontrol}} af Fuchs endoteldystrofi {{Øje: OD | OS | OU}}.
-{{Overskrift: Siden sidst* | Aktuelt}}: {{Forløb+: uændret syn | morgensløring | tiltagende sløring | blænding | smerter}}.
+{{Overskrift: Siden sidst* | Anamnese}}: {{Forløb+: uændret syn | morgensløring | tiltagende sløring | blænding | smerter}}.
 
 Objektivt:
 Visus: OD {{Visus OD}}, OS {{Visus OS}} {{Korrektion: med egen korrektion | med pinhole | uden korrektion}}
@@ -828,7 +828,7 @@ Konklusion: {{Konklusion: Stationær Fuchs endoteldystrofi | Progredierende Fuch
 {{=Plan: Opskrives til operation}}
 {{=Operation: pterygiumexcision med konjunktivaltransplantat}}
 Indledning: Henvist fra {{Henviser: praktiserende øjenlæge | egen læge | anden afdeling}} pga. pterygium {{Øje: OD | OS | OU}}.
-{{Overskrift: Anamnese* | Aktuelt}}: {{Gener+: kosmetiske gener | irritation | rødme | synsforstyrrelse}}.
+Anamnese: {{Gener+: kosmetiske gener | irritation | rødme | synsforstyrrelse}}.
 ?[Recidiv] Recidiv efter operation {{Tidligere operation}}.
 Medicin: {{Medicin: se FMK | ingen fast medicin}}. Allergi: {{Allergi: ingen kendte | se CAVE}}
 
@@ -856,7 +856,7 @@ Komplikationer: {{Komplikationer+: ingen* | blødning | transplantat roteret og 
 {id:'o42',cat:'Kontrol',folder:'Cornea',title:'Recidiverende corneaerosion – kontrol',tags:'erosion, epitel, basalmembrandystrofi, map-dot-fingerprint, stromal punktur, fototerapeutisk keratektomi',fav:false,uses:0,body:`Kontrol {{i dag}} – recidiverende corneaerosion
 {{=Plan: Kontrol}}
 Indledning: {{Indledning: Planlagt kontrol | Ekstra kontrol}} af recidiverende corneaerosion {{Øje: OD | OS | OU}}.
-{{Overskrift: Siden sidst* | Aktuelt}}: {{Forløb+: ingen nye anfald | færre anfald | uændret hyppighed af anfald | hyppigere anfald | smerter ved opvågning}}. Hidtidig behandling: {{Hidtidig behandling+: fugtende øjensalve til natten | hyperton saltvandssalve til natten | bandagekontaktlinse | ingen}}.
+{{Overskrift: Siden sidst* | Anamnese}}: {{Forløb+: ingen nye anfald | færre anfald | uændret hyppighed af anfald | hyppigere anfald | smerter ved opvågning}}. Hidtidig behandling: {{Hidtidig behandling+: fugtende øjensalve til natten | hyperton saltvandssalve til natten | bandagekontaktlinse | ingen}}.
 
 Objektivt:
 Visus: OD {{Visus OD}}, OS {{Visus OS}} {{Korrektion: med egen korrektion | med pinhole | uden korrektion}}
@@ -870,7 +870,7 @@ Informeret om at holde øjet fugtigt om natten og om at åbne øjnene forsigtigt
 {id:'o43',cat:'Akut',folder:'Cornea',title:'Acanthamoeba-keratitis',tags:'acanthamoeba, kontaktlinser, postevand, ringinfiltrat, radiær keratoneuritis, konfokal mikroskopi, PHMB',fav:false,uses:0,body:`Akut {{i dag}} – mistanke om acanthamoeba-keratitis
 {{=Plan: Kontrol}}
 Indledning: {{Indledning: Akut henvendelse | Henvist fra praktiserende øjenlæge}} pga. mistanke om acanthamoeba-keratitis {{Øje: OD | OS}}.
-{{Overskrift: Aktuelt* | Anamnese}}: {{Symptomer+: udtalte smerter | rødme | lysskyhed | sløret syn | tåreflåd}} siden {{Debut}}.
+Anamnese: {{Symptomer+: udtalte smerter | rødme | lysskyhed | sløret syn | tåreflåd}} siden {{Debut}}.
 Risikofaktorer: {{Risikofaktorer+: kontaktlinser | linser skyllet i postevand | badning eller svømning med linser | sovet med linser | traume}}.
 ?[Tidligere behandling] Tidligere behandlet for {{Tidligere behandling: herpes simplex keratitis | bakteriel keratitis}} uden effekt.
 
@@ -887,7 +887,7 @@ Må ikke bruge kontaktlinser. Informeret om langvarigt behandlingsforløb og om 
 {id:'o44',cat:'Akut',folder:'Cornea',title:'Kemisk øjenskade',tags:'ætsning, base, kalk, syre, skylning, pH, limbal iskæmi, Roper-Hall, Dua',fav:false,uses:0,body:`Akut {{i dag}} – kemisk øjenskade
 {{=Plan: Kontrol}}
 Indledning: Akut henvendelse efter {{Stof: base (fx kalk, cement eller ludopløsning) | syre | opløsningsmiddel | ukendt stof}} i {{Øje: OD | OS | OU}} kl. {{Tidspunkt}}.
-{{Overskrift: Aktuelt* | Anamnese}}: Skylning før ankomst: {{Skylning før ankomst: ingen | med vand i under 15 minutter | med vand i over 15 minutter}}. {{Symptomer+: smerter | sløret syn | lysskyhed}}.
+Anamnese: Skylning før ankomst: {{Skylning før ankomst: ingen | med vand i under 15 minutter | med vand i over 15 minutter}}. {{Symptomer+: smerter | sløret syn | lysskyhed}}.
 
 Objektivt:
 pH før skylning: {{pH før}}. Skyllet med {{Skyllevæske: isotonisk saltvand | Ringer-laktat | sterilt vand}} {{Skyllemængde}} liter til pH {{pH efter}}.
@@ -903,7 +903,7 @@ Informeret om at henvende sig akut ved forværring.`},
 {id:'o45',cat:'Akut',folder:'Cornea',title:'Kontaktlinsekomplikation',tags:'kontaktlinser, linser, sterile infiltrater, papillær konjunktivitis, neovaskularisering, linsepause',fav:false,uses:0,body:`Akut {{i dag}} – kontaktlinsekomplikation
 {{=Plan: Kontrol}}
 Indledning: Akut henvendelse pga. {{Symptomer+: rødme | smerter | lysskyhed | sløret syn | fremmedlegemefornemmelse}} hos kontaktlinsebruger {{Øje: OD | OS | OU}}.
-{{Overskrift: Aktuelt* | Anamnese}}: Symptomer siden {{Debut}}. Linsetype: {{Linsetype: bløde endagslinser | bløde månedslinser | hårde linser | sklerallinser | ortokeratologiske linser}}. Linsehygiejne: {{Hygiejne+: god hygiejne | sovet med linser | skyllet i postevand | badet med linser | overskredet anbefalet brugstid}}.
+Anamnese: Symptomer siden {{Debut}}. Linsetype: {{Linsetype: bløde endagslinser | bløde månedslinser | hårde linser | sklerallinser | ortokeratologiske linser}}. Linsehygiejne: {{Hygiejne+: god hygiejne | sovet med linser | skyllet i postevand | badet med linser | overskredet anbefalet brugstid}}.
 
 Objektivt:
 Visus: {{Visus}}. Tryk: {{Tryk: normalt palpatorisk | ikke målt}}
@@ -962,7 +962,7 @@ const LSEED={
 'Diagnosekoder':{o:[],sub:{},subm:{}},
 'OCT-fund':{o:['tør makula','let restvæske','intraretinal væske','subretinal væske','pigmentepitelløsning'],sub:{},subm:{}},
 };
-const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=20,SEP='›';
+const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=21,SEP='›';
 const cleanF=s=>String(s).split('/').map(x=>x.trim()).filter(Boolean).join('/');
 const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
 const obj=(o,f,m)=>Object.fromEntries(Object.entries(isObj(o)?o:{}).filter(([,v])=>f(v)).map(([k,v])=>[k,m(v)]));
@@ -1732,6 +1732,9 @@ if(!fresh&&+ls(VKEY,0)<18){for(const t of T)if(KERIDS.includes(t.id))t.body=addK
 if(!fresh&&+ls(VKEY,0)<19){for(const t of T)if(t.cat!=='Byggeklodser'&&(SEED.some(x=>x.id===t.id)||String(t.id).startsWith('t')))t.body=addDx(t.body);save();if(!L['Diagnosekoder']){L['Diagnosekoder']=fixL(structuredClone(LSEED['Diagnosekoder']));saveL()}}
 /* both eyes together are written as OU */
 if(!fresh&&+ls(VKEY,0)<20){const R2=[["] Spaltelampe: {{Øjenlåg+", "] Spaltelampe OU: {{Øjenlåg+"], ["] Oftalmoskopi ({{Pupil:", "] Oftalmoskopi OU ({{Pupil:"], ["?[Periferi] Perifere retina {{Periferi+", "?[Periferi] Perifere retina OU {{Periferi+"]];for(const t of T)for(const [a,b] of R2)t.body=t.body.split(a).join(b);save()}
+/* "Aktuelt" is written "Anamnese" (same meaning); "Siden sidst" stays a choice in control notes */
+const fixAkt=b=>b.replace(/\{\{Overskrift:([^}]*)\}\}/g,(m,o)=>{const seen=new Set(),a=o.split('|').map(x=>x.trim()).map(x=>x==='Aktuelt'?'Anamnese':x==='Aktuelt*'?'Anamnese*':x).filter(x=>{const k=x.replace(/\*$/,'');if(seen.has(k))return false;seen.add(k);return true});return a.length===1?a[0].replace(/\*$/,''):'{{Overskrift: '+a.join(' | ')+'}}'}).split('{{Aktuelt}}').join('{{Anamnese}}');
+if(!fresh&&+ls(VKEY,0)<21){for(const t of T)t.body=fixAkt(t.body);save()}
 try{localStorage.setItem(VKEY,VER)}catch(e){}
 
 {const v=document.querySelector('meta[name=makro-build]')?.content;if(v&&$('bver'))$('bver').textContent='Version '+v+'.'}
