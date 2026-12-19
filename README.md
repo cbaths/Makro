@@ -1,4 +1,4 @@
-# Makro-notater
+# Makro
 
 Skabeloner og klikbare valg til oftalmologiske journalnotater (cornea og linse).
 Alt kører i browseren; skabeloner og valglister gemmes lokalt i den enkelte browser.
@@ -14,7 +14,7 @@ Indtast ikke CPR-numre eller andre patientdata i skabelonerne.
 
 - **iPhone / iPad (Safari):** Del-knappen → *Føj til hjemmeskærm*.
 - **Android (Chrome):** menuen ⋮ → *Installer app*.
-- **Windows / Mac (Chrome eller Edge):** installer-ikonet i adresselinjen, eller menuen → *Installer Makro-notater*.
+- **Windows / Mac (Chrome eller Edge):** installer-ikonet i adresselinjen, eller menuen → *Installer Makro*.
 - **Mac (Safari):** Arkiv → *Føj til Dock*.
 
 Appen åbner i eget vindue, virker uden net og henter automatisk rettelser, når der er net.
