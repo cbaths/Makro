@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Makro</title>
 <meta name="theme-color" content="#0f3b4c">
-<meta name="makro-build" content="2026-12-19.3">
+<meta name="makro-build" content="2026-12-19.4">
 <script>/* installable app: only on the GitHub Pages copy, where manifest.webmanifest, sw.js and icons/ sit beside this page */
 if(/\.github\.io$/.test(location.hostname)){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png'],['icon','icons/icon-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}
   for(const [n,c] of [['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-title','Makro'],['apple-mobile-web-app-status-bar-style','black-translucent']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}
@@ -709,11 +709,11 @@ Præoperativ dråbeplan: {{Præoperativ dråbeplan: #Præparater}}
 ?[Forskellige fund OD/OS] Spaltelampe OD: {{Øjenlåg OD+: @Øjenlåg | Pæne øjenlågskanter*}}. {{TMH OD: @TMH | Intakt TMH*}}. {{Bulbus OD+: @Bulbus | Bulbus bleg*}}. Cornea {{Cornea OD+: @Cornea | klar*}}. {{Forkammer OD+: @Forkammer | Ingen IOR*}}. Iris {{Iris OD+: @Iris | nat*}}. Lens {{Lens OD: @Lens | klar*}}.
 ?[Forskellige fund OD/OS] Spaltelampe OS: {{Øjenlåg OS+: @Øjenlåg | Pæne øjenlågskanter*}}. {{TMH OS: @TMH | Intakt TMH*}}. {{Bulbus OS+: @Bulbus | Bulbus bleg*}}. Cornea {{Cornea OS+: @Cornea | klar*}}. {{Forkammer OS+: @Forkammer | Ingen IOR*}}. Iris {{Iris OS+: @Iris | nat*}}. Lens {{Lens OS: @Lens | klar*}}.`},
 {id:'o31',cat:'Byggeklodser',title:'Oftalmoskopi',tags:'objektiv undersøgelse, fundus, bagsegment, normalfund, byggeklods',fav:false,uses:0,body:`?[!Forskellige fund OD/OS] Oftalmoskopi OU ({{Pupil: @Pupil | dilateret*}}): {{Indblik: @Indblik | Klart indblik*}} til {{Papil+: @Papil | velafgrænset papil*}}. {{Kar+: @Kar | Alderssvarende kar*}}. Makula {{Makula+: @Makula | i.a.*}}.
-?[!Forskellige fund OD/OS]?[Periferi] Perifere retina OU {{Periferi+: @Periferi | overalt tilliggende uden huller eller rifter*}}.
+?[!Forskellige fund OD/OS]?[Periferi undersøgt] + Perifere retina {{Periferi+: @Periferi | overalt tilliggende uden huller eller rifter*}}.
 ?[Forskellige fund OD/OS] Oftalmoskopi OD ({{Pupil}}): {{Indblik OD: @Indblik | Klart indblik*}} til {{Papil OD+: @Papil | velafgrænset papil*}}. {{Kar OD+: @Kar | Alderssvarende kar*}}. Makula {{Makula OD+: @Makula | i.a.*}}.
-?[Forskellige fund OD/OS]?[Periferi] Perifere retina OD {{Periferi OD+: @Periferi | overalt tilliggende uden huller eller rifter*}}.
+?[Forskellige fund OD/OS]?[Periferi undersøgt] + Perifere retina {{Periferi OD+: @Periferi | overalt tilliggende uden huller eller rifter*}}.
 ?[Forskellige fund OD/OS] Oftalmoskopi OS ({{Pupil}}): {{Indblik OS: @Indblik | Klart indblik*}} til {{Papil OS+: @Papil | velafgrænset papil*}}. {{Kar OS+: @Kar | Alderssvarende kar*}}. Makula {{Makula OS+: @Makula | i.a.*}}.
-?[Forskellige fund OD/OS]?[Periferi] Perifere retina OS {{Periferi OS+: @Periferi | overalt tilliggende uden huller eller rifter*}}.`},
+?[Forskellige fund OD/OS]?[Periferi undersøgt] + Perifere retina {{Periferi OS+: @Periferi | overalt tilliggende uden huller eller rifter*}}.`},
 {id:'o32',cat:'Forundersøgelse',title:'Forundersøgelse – generel',tags:'ny henvisning, første besøg, objektiv undersøgelse',fav:true,uses:0,body:`Forundersøgelse {{i dag}}
 Indledning: Henvist fra {{Henviser: praktiserende øjenlæge | egen læge | anden afdeling}} pga. {{Henvisningsårsag}} {{Øje: OD | OS | OU}}.
 Anamnese: {{Anamnese}}
@@ -947,7 +947,7 @@ const LSEED={
 'Forkammer':{o:['Ingen IOR','Celler 1+','Celler 2+','Celler 3+','Flare','Fibrin','Hypopyon','Lavt forkammer'],sub:{},subm:{}},
 'Iris':{o:['nat','med transilluminationsdefekter','med rubeosis','med pseudoeksfoliation','med bagre synekier'],sub:{},subm:{}},
 'Lens':{o:['klar','med let katarakt','med katarakt','pseudofak','pseudofak med bagre kapselfibrose','afak'],sub:{},subm:{}},
-'Pupil':{o:['dilateret','udilateret'],sub:{},subm:{}},
+'Pupil':{o:['dilateret','ikke-dilateret'],sub:{},subm:{}},
 'Indblik':{o:['Klart indblik','Nedsat indblik pga. katarakt','Nedsat indblik pga. glaslegemeopaciteter','Intet indblik'],sub:{},subm:{}},
 'Papil':{o:['velafgrænset papil','let øget excavation','udtalt excavation','glaukomatøs excavation','randblødning','bleg papil','papilødem'],sub:{},subm:{}},
 'Kar':{o:['Alderssvarende kar','Arteriosklerotiske kar','Blødninger','Bomuldspletter','Neovaskularisationer'],sub:{},subm:{}},
@@ -962,7 +962,7 @@ const LSEED={
 'Diagnosekoder':{o:[],sub:{},subm:{}},
 'OCT-fund':{o:['tør makula','let restvæske','intraretinal væske','subretinal væske','pigmentepitelløsning'],sub:{},subm:{}},
 };
-const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=21,SEP='›';
+const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=22,SEP='›';
 const cleanF=s=>String(s).split('/').map(x=>x.trim()).filter(Boolean).join('/');
 const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
 const obj=(o,f,m)=>Object.fromEntries(Object.entries(isObj(o)?o:{}).filter(([,v])=>f(v)).map(([k,v])=>[k,m(v)]));
@@ -1129,9 +1129,11 @@ const uc=x=>x?x[0].toUpperCase()+x.slice(1):x;
 function build(t,html){
   const out=[];follow(t);OMX=new Set();
   DEFM=new Map([...parse(full(t))].map(([n,f])=>[n,f.def]));DATEM=new Map([...parse(full(t))].filter(([,f])=>f.date).map(([n,f])=>[n,f.date]));REFM=new Map([...parse(full(t))].filter(([,f])=>f.ref).map(([n,f])=>[n,f.ref]));
-  for(let ln of full(t).split('\n')){
+  let prevOk=false;
+  for(let ln of full(t).split('\n')){const wasOk=prevOk;prevOk=false;
     if(ln[0]==='\u0001'||DIRL.test(ln))continue;
     const h=head(ln);if(h){if(!lineOn(h))continue;ln=ln.slice(h.len)}
+    let cont=false;if(ln.startsWith('+ ')){cont=true;ln=ln.slice(2)}
     if(omit.size&&[...ln.matchAll(RX)].some(x=>omit.has(pf(x[1]).name))){const r=dropSeg(ln);r.gone.forEach(n=>OMX.add(n));if(r.ln===null)continue;ln=r.ln}
     const rxs=[...ln.matchAll(RX)].map(x=>pf(x[1])).filter(f=>f.rx||f.dx);
     if(rxs.length&&rxs.every(f=>!vals[f.name]?.rx?.length&&!vals[f.name]?.dx?.length))continue;
@@ -1144,7 +1146,8 @@ function build(t,html){
       s+=html?(v?`<span class="v">${esc(v)}</span>`:`<mark>${esc(name)}</mark>`):(v||'___');
       if(v.endsWith('.')&&ln[last]==='.')last++;
     }
-    out.push(s+(html?esc(ln.slice(last)):ln.slice(last)));
+    const res=s+(html?esc(ln.slice(last)):ln.slice(last));
+    if(cont&&wasOk)out[out.length-1]+=' '+res;else out.push(res);prevOk=true;
   }
   return out.join('\n').replace(/\n{3,}/g,'\n\n').trim();
 }
@@ -1735,6 +1738,8 @@ if(!fresh&&+ls(VKEY,0)<20){const R2=[["] Spaltelampe: {{Øjenlåg+", "] Spaltela
 /* "Aktuelt" is written "Anamnese" (same meaning); "Siden sidst" stays a choice in control notes */
 const fixAkt=b=>b.replace(/\{\{Overskrift:([^}]*)\}\}/g,(m,o)=>{const seen=new Set(),a=o.split('|').map(x=>x.trim()).map(x=>x==='Aktuelt'?'Anamnese':x==='Aktuelt*'?'Anamnese*':x).filter(x=>{const k=x.replace(/\*$/,'');if(seen.has(k))return false;seen.add(k);return true});return a.length===1?a[0].replace(/\*$/,''):'{{Overskrift: '+a.join(' | ')+'}}'}).split('{{Aktuelt}}').join('{{Anamnese}}');
 if(!fresh&&+ls(VKEY,0)<21){for(const t of T)t.body=fixAkt(t.body);save()}
+/* ophthalmoscopy: dilated or not dilated, and the periphery, when examined, in the same entry */
+if(!fresh&&+ls(VKEY,0)<22){const R3=[["?[Periferi] Perifere retina OU {{", "?[Periferi undersøgt] + Perifere retina {{"], ["?[Periferi] Perifere retina OD {{", "?[Periferi undersøgt] + Perifere retina {{"], ["?[Periferi] Perifere retina OS {{", "?[Periferi undersøgt] + Perifere retina {{"]];for(const t of T)for(const [a,b] of R3)t.body=t.body.split(a).join(b);save();const l=L.Pupil;if(l){l.o=l.o.map(x=>x==='udilateret'?'ikke-dilateret':x);for(const m of [l.sub,l.subm])if(m.udilateret!==undefined){m['ikke-dilateret']=m.udilateret;delete m.udilateret}saveL()}}
 try{localStorage.setItem(VKEY,VER)}catch(e){}
 
 {const v=document.querySelector('meta[name=makro-build]')?.content;if(v&&$('bver'))$('bver').textContent='Version '+v+'.'}
