@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Makro</title>
 <meta name="theme-color" content="#0f3b4c">
-<meta name="makro-build" content="2026-12-19.5">
+<meta name="makro-build" content="2026-12-19.6">
 <script>/* installable app: only on the GitHub Pages copy, where manifest.webmanifest, sw.js and icons/ sit beside this page */
 if(/\.github\.io$/.test(location.hostname)){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png'],['icon','icons/icon-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}
   for(const [n,c] of [['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-title','Makro'],['apple-mobile-web-app-status-bar-style','black-translucent']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}
@@ -345,7 +345,7 @@ Konklusion: {{Konklusion: Inaktiv sygdom – interval forlænges | Uændret akti
 {id:'o5',cat:'Præoperativ',title:'Præoperativ samtale',tags:'samtykke, information, før operation',fav:false,uses:0,body:`Præoperativ samtale {{i dag}}
 {{=Plan: Operation som planlagt}}
 Indledning: Præoperativ samtale før {{Indgreb+: kataraktoperation | vitrektomi | trabekulektomi | øjenlågskirurgi | skeleoperation}} {{Øje: OD | OS | OU}} i {{Anæstesi: lokalanæstesi | generel anæstesi}}.
-{{Overskrift: Anamnese* | Siden sidst}}: {{Forløb+: uændrede forhold siden forundersøgelsen | nye symptomer}}.
+Anamnese: {{Forløb+: uændrede forhold siden forundersøgelsen | nye symptomer}}.
 Antikoagulation: {{AK-behandling: ingen | fortsættes | pauseres efter plan}}
 ?[Alfablokker] Alfablokkerbehandling noteret – risiko for floppy iris.
 ?[Monokulær] Patienten er funktionelt monokulær – særskilt informeret.
@@ -421,7 +421,7 @@ Konklusion: {{Konklusion: Benign forandring – ingen yderligere behandling | Ma
 ?[Kontaktperson] Kontaktperson oplyst.`},
 {id:'o10',cat:'Telefon',title:'Telefonkonsultation',tags:'telefon, opkald, rådgivning, røde flag',fav:false,uses:0,body:`Telefonkonsultation {{i dag}}
 Indledning: Kontakt fra {{Hvem: patient | pårørende | egen læge | praktiserende øjenlæge | hjemmesygepleje}} vedr. {{Årsag}}.
-{{Overskrift: Anamnese* | Siden sidst}}: {{Anamnese}}
+Anamnese: {{Anamnese}}
 ?[Efter operation] Efter {{Indgreb}} {{Operationsdato: %siden}}. Røde flag: {{Røde flag: ingen smerter, tiltagende rødme eller synsfald | smerter eller synsfald – ses akut}}.
 
 Rådgivning: {{Rådgivning}}
@@ -691,7 +691,7 @@ Bagvagt orienteret.`},
 {id:'o29',cat:'Præoperativ',folder:'Cornea',title:'Præoperativ samtale – keratoplastik',tags:'hornhindetransplantation, DMEK, samtykke, afstødning, rygleje',fav:false,uses:0,body:`Præoperativ samtale {{i dag}} – keratoplastik
 {{=Plan: Operation som planlagt}}
 Indledning: Præoperativ samtale før {{Indgreb: DMEK | DMEK kombineret med kataraktoperation | DSAEK | perforerende keratoplastik | DALK}} {{Øje: OD | OS}} i {{Anæstesi: lokalanæstesi | generel anæstesi}}.
-{{Overskrift: Anamnese* | Siden sidst}}: {{Forløb+: uændrede forhold siden forundersøgelsen | tiltagende gener | nye symptomer}}.
+Anamnese: {{Forløb+: uændrede forhold siden forundersøgelsen | tiltagende gener | nye symptomer}}.
 Antikoagulation: {{AK-behandling: ingen | fortsættes | pauseres efter plan}}
 ?[Objektivt]
 ?[Objektivt] Objektivt:
@@ -966,7 +966,7 @@ const LSEED={
 'Diagnosekoder':{o:[],sub:{},subm:{}},
 'OCT-fund':{o:['tør makula','let restvæske','intraretinal væske','subretinal væske','pigmentepitelløsning'],sub:{},subm:{}},
 };
-const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=23,SEP='›';
+const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=24,SEP='›';
 const cleanF=s=>String(s).split('/').map(x=>x.trim()).filter(Boolean).join('/');
 const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
 const obj=(o,f,m)=>Object.fromEntries(Object.entries(isObj(o)?o:{}).filter(([,v])=>f(v)).map(([k,v])=>[k,m(v)]));
@@ -1745,6 +1745,8 @@ if(!fresh&&+ls(VKEY,0)<21){for(const t of T)t.body=fixAkt(t.body);save()}
 /* ophthalmoscopy: dilated or not dilated, and the periphery, when examined, in the same entry */
 if(!fresh&&+ls(VKEY,0)<22){const R3=[["?[Periferi] Perifere retina OU {{", "?[Periferi undersøgt] + Perifere retina {{"], ["?[Periferi] Perifere retina OD {{", "?[Periferi undersøgt] + Perifere retina {{"], ["?[Periferi] Perifere retina OS {{", "?[Periferi undersøgt] + Perifere retina {{"]];for(const t of T)for(const [a,b] of R3)t.body=t.body.split(a).join(b);save();const l=L.Pupil;if(l){l.o=l.o.map(x=>x==='udilateret'?'ikke-dilateret':x);for(const m of [l.sub,l.subm])if(m.udilateret!==undefined){m['ikke-dilateret']=m.udilateret;delete m.udilateret}saveL()}}
 if(!fresh&&+ls(VKEY,0)<23){for(const t of T)if(t.cat!=='Byggeklodser')t.body=addSup(t.body);save()}
+/* outside control notes the heading is simply Anamnese */
+if(!fresh&&+ls(VKEY,0)<24){for(const t of T)t.body=t.body.split('{{Overskrift: Anamnese* | Siden sidst}}').join('Anamnese');save()}
 try{localStorage.setItem(VKEY,VER)}catch(e){}
 
 {const v=document.querySelector('meta[name=makro-build]')?.content;if(v&&$('bver'))$('bver').textContent='Version '+v+'.'}
