@@ -10,7 +10,7 @@ Indtast ikke CPR-numre eller andre patientdata i skabelonerne.
 
 ## Installer som app
 
-Åbn https://cbaths.github.io/Makro-notater/ og:
+Åbn https://cbaths.github.io/Makro/ og:
 
 - **iPhone / iPad (Safari):** Del-knappen → *Føj til hjemmeskærm*.
 - **Android (Chrome):** menuen ⋮ → *Installer app*.
