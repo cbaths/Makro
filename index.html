@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Makro-notater</title>
 <meta name="theme-color" content="#0f3b4c">
-<meta name="makro-build" content="2026-12-18.1">
+<meta name="makro-build" content="2026-12-19.1">
 <script>/* installable app: only on the GitHub Pages copy, where manifest.webmanifest, sw.js and icons/ sit beside this page */
 if(/\.github\.io$/.test(location.hostname)){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png'],['icon','icons/icon-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}
   for(const [n,c] of [['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-title','Makro'],['apple-mobile-web-app-status-bar-style','black-translucent']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}
@@ -1324,7 +1324,10 @@ function commitAdd(inp){
   if(!adding)return;const t=cur(),{n,p}=adding;adding=null;const x=cleanO(inp.value);
   if(x){const v=V(n),a=v.s[p]||[],multi=multiAt(t,n,p),o=optsAt(t,n,p);
     if(!o.includes(x))writeOpts(t,n,p,[...o,x]);if(p===''&&cleanO(v.t)===x)v.t='';
-    if(!a.includes(x)){if(!multi)a.forEach(y=>clearDesc(v,p?p+SEP+y:y));v.s[p]=multi?[...a,x]:[x]}
+    if(!a.includes(x)){
+      /* a new choice follows the chip rules: in findings it replaces the preset normal value, elsewhere choices add up and "ingen" excludes the rest */
+      const def=p===''?defsOf(n):[],fnd=p===''&&FINDF.has(n),na=!multi?[x]:fnd?(def.includes(x)||same(a,def)?[x]:[...a.filter(y=>!def.includes(y)),x]):/^ingen\b/i.test(x)?[x]:[...a.filter(y=>!/^ingen\b/i.test(y)),x];
+      a.forEach(y=>{if(!na.includes(y))clearDesc(v,p?p+SEP+y:y)});v.s[p]=na}
     toast(`“${x}” gemt som valg`)}
   renderForm();
 }
