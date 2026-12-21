@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Makro</title>
 <meta name="theme-color" content="#0f3b4c">
-<meta name="makro-build" content="2026-12-21.3">
+<meta name="makro-build" content="2026-12-21.4">
 <script>/* installable app: only on the GitHub Pages copy, where manifest.webmanifest, sw.js and icons/ sit beside this page */
 if(/\.github\.io$/.test(location.hostname)){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png'],['icon','icons/icon-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}
   for(const [n,c] of [['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-title','Makro'],['apple-mobile-web-app-status-bar-style','black-translucent']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}
@@ -494,7 +494,7 @@ Komplikationer: {{Komplikationer+: ingen* | IOL-pitting | trykstigning}}
 {id:'o16',cat:'Forundersøgelse',folder:'Cornea',title:'Cornea – forundersøgelse',tags:'hornhinde, Fuchs, keratokonus, bulløs keratopati, makulering, ar, dystrofi, DMEK',fav:true,uses:0,body:`Forundersøgelse {{i dag}} – cornea
 Indledning: Henvist fra {{Henviser: praktiserende øjenlæge | egen læge | anden afdeling}} pga. {{Henvisningsårsag+: nedsat syn | blænding | morgensløring | smerter | uregelmæssig astigmatisme | kontaktlinseintolerans}} {{Øje: OD | OS | OU}}.
 Anamnese: {{Gener+: gradvist faldende syn | morgensløring | blænding | smerter | lysskyhed}}.
-?[Tidligere øjensygdom] Tidligere: {{Tidligere+: kataraktoperation | keratoplastik | herpes keratitis | glaukom | refraktiv kirurgi}}
+?[Tidligere øjensygdom] Tidligere øjensygdom: {{Tidligere øjensygdom+: kataraktoperation | keratoplastik | herpes keratitis | glaukom | refraktiv kirurgi}}
 ?[Kontaktlinser] Kontaktlinsebruger: {{Kontaktlinser: bløde linser | hårde linser | sklerallinser}}
 ?[Tidligere sygdom] Tidligere sygdom: {{Tidligere sygdom+: @Tidligere sygdom}}
 Medicin: {{Medicin: se FMK | ingen fast medicin}}. Allergi: {{Allergi: ingen kendte | se CAVE}}
@@ -979,7 +979,7 @@ const LSEED={
 'Tidligere sygdom':{o:["diabetes type 1", "diabetes type 2", "hypertension", "iskæmisk hjertesygdom", "apopleksi", "atopisk eksem", "astma", "rosacea", "reumatoid artritis", "Sjögrens syndrom", "anden autoimmun sygdom", "dissemineret sklerose", "søvnapnø", "Downs syndrom", "kræftsygdom"],sub:{},subm:{}},
 'OCT-fund':{o:['tør makula','let restvæske','intraretinal væske','subretinal væske','pigmentepitelløsning'],sub:{},subm:{}},
 };
-const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=26,SEP='›';
+const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=27,SEP='›';
 const cleanF=s=>String(s).split('/').map(x=>x.trim()).filter(Boolean).join('/');
 const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
 const obj=(o,f,m)=>Object.fromEntries(Object.entries(isObj(o)?o:{}).filter(([,v])=>f(v)).map(([k,v])=>[k,m(v)]));
@@ -1340,8 +1340,12 @@ let PL=[];
 const CPI='<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6.5A1.5 1.5 0 0 1 6.5 5H15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 function renderPrev(){const t=cur();if(!t){$('paper').innerHTML='';PL=[];return}
   const h=build(t,true).split('\n');PL=build(t,false).split('\n');
-  $('paper').innerHTML=h.map((x,k)=>x.trim()?`<div class="pl">${x}<button class="cpl" data-cl="${k}" title="Kopier linjen" aria-label="Kopier linjen">${CPI}</button><span class="nl">\n</span></div>`:'<div class="pl e"><span class="nl">\n</span></div>').join('')}
-$('paper').addEventListener('click',async e=>{const b=e.target.closest('[data-cl]');if(!b)return;const x=(PL[b.dataset.cl]||'').trim();if(!x)return;
+  $('paper').innerHTML=h.map((x,k)=>x.trim()?`<div class="pl">${x}<button class="cpl" data-cl="${k}" title="Kopier teksten uden overskrift" aria-label="Kopier linjen uden overskrift">${CPI}</button><span class="nl">\n</span></div>`:'<div class="pl e"><span class="nl">\n</span></div>').join('')}
+/* a single line is copied without its heading ("Anamnese: …" gives only the text); earlier illness keeps its heading.
+   A note in brackets in the heading, fx Oftalmoskopi OU (dilateret), is kept as a short first sentence */
+function noHead(x){if(/^Tidligere (øjen)?sygdom:/i.test(x))return x;const m=x.match(/^([^:.!?]{1,60}?):\s+(\S[\s\S]*)$/);if(!m)return x;
+  const par=m[1].match(/\(([^)]+)\)\s*$/);return (par?uc(par[1].trim())+'. ':'')+uc(m[2])}
+$('paper').addEventListener('click',async e=>{const b=e.target.closest('[data-cl]');if(!b)return;const x=noHead((PL[b.dataset.cl]||'').trim());if(!x)return;
   try{await navigator.clipboard.writeText(x);b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),1200);toast('Linje kopieret')}catch(err){toast('Kopiering blev afvist – markér teksten og kopier manuelt')}});
 function renderAll(){renderCats();renderList();renderForm()}
 function pick(id){if(id!==sel){sel=id;vals={};opts={};omit.clear();dxQ={};defFor=null;tch.clear();rxX.clear();rxOpen=null;adding=renaming=editField=null;txOpen=new Set()}renderList();renderForm()}
@@ -1775,6 +1779,7 @@ if(!fresh&&+ls(VKEY,0)<24){for(const t of T)t.body=t.body.split('{{Overskrift: A
 if(!fresh&&+ls(VKEY,0)<25){for(const t of T){if(!t.body.includes("Indledning: Biopsisvar meddelt {{Kontaktform: ambulant | telefonisk}}. "))continue;t.body=t.body.split('\n').flatMap(l=>l.includes("Indledning: Biopsisvar meddelt {{Kontaktform: ambulant | telefonisk}}. ")?[l.replace("Indledning: Biopsisvar meddelt {{Kontaktform: ambulant | telefonisk}}. ","Indledning: Biopsisvar {{Formidling: meddelt ambulant | meddelt telefonisk | modtaget og journalført}}. "),"?[Formidling=modtaget og journalført] Patienten er endnu ikke informeret og orienteres om svaret ved første kommende kontrol."]:[l===("?[Kontaktperson] Kontaktperson oplyst.")?"?[Formidling!=modtaget og journalført]?[Kontaktperson] Kontaktperson oplyst.":l]).join('\n')}save()}
 /* earlier general illness, besides earlier eye disease */
 if(!fresh&&+ls(VKEY,0)<26){for(const t of T)if(!t.body.includes('{{Tidligere sygdom'))t.body=t.body.split('\nMedicin: {{Medicin').join('\n'+"?[Tidligere sygdom] Tidligere sygdom: {{Tidligere sygdom+: @Tidligere sygdom}}"+'\nMedicin: {{Medicin');save();if(!L['Tidligere sygdom']){L['Tidligere sygdom']=fixL(structuredClone(LSEED['Tidligere sygdom']));saveL()}}
+if(!fresh&&+ls(VKEY,0)<27){for(const t of T)t.body=t.body.split('Tidligere øjensygdom: {{Tidligere+: kataraktoperation').join('Tidligere øjensygdom: {{Tidligere øjensygdom+: kataraktoperation');for(const t of T)t.body=t.body.split('?[Tidligere øjensygdom] Tidligere: {{Tidligere+').join('?[Tidligere øjensygdom] Tidligere øjensygdom: {{Tidligere+').split('Tidligere øjensygdom: {{Tidligere+: kataraktoperation').join('Tidligere øjensygdom: {{Tidligere øjensygdom+: kataraktoperation');save()}
 try{localStorage.setItem(VKEY,VER)}catch(e){}
 
 {const v=document.querySelector('meta[name=makro-build]')?.content;if(v&&$('bver'))$('bver').textContent='Version '+v+'.'}
