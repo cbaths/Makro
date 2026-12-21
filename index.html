@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Makro</title>
 <meta name="theme-color" content="#0f3b4c">
-<meta name="makro-build" content="2026-12-21.2">
+<meta name="makro-build" content="2026-12-21.3">
 <script>/* installable app: only on the GitHub Pages copy, where manifest.webmanifest, sw.js and icons/ sit beside this page */
 if(/\.github\.io$/.test(location.hostname)){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png'],['icon','icons/icon-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}
   for(const [n,c] of [['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-title','Makro'],['apple-mobile-web-app-status-bar-style','black-translucent']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}
@@ -287,6 +287,7 @@ Indledning: Henvist fra {{Henviser: praktiserende øjenlæge | egen læge | ande
 Anamnese: {{Gener+: sløret syn | blænding | nedsat kontrastsyn | problemer med bilkørsel}}.
 ?[Tidligere øjensygdom] Tidligere øjensygdom: {{Tidligere øjensygdom}}
 ?[Alfablokker] Behandles med alfablokker (fx tamsulosin) – risiko for floppy iris.
+?[Tidligere sygdom] Tidligere sygdom: {{Tidligere sygdom+: @Tidligere sygdom}}
 Medicin: {{Medicin: se FMK | ingen fast medicin}}. Allergi: {{Allergi: ingen kendte | se CAVE}}
 
 Objektivt:
@@ -495,6 +496,7 @@ Indledning: Henvist fra {{Henviser: praktiserende øjenlæge | egen læge | ande
 Anamnese: {{Gener+: gradvist faldende syn | morgensløring | blænding | smerter | lysskyhed}}.
 ?[Tidligere øjensygdom] Tidligere: {{Tidligere+: kataraktoperation | keratoplastik | herpes keratitis | glaukom | refraktiv kirurgi}}
 ?[Kontaktlinser] Kontaktlinsebruger: {{Kontaktlinser: bløde linser | hårde linser | sklerallinser}}
+?[Tidligere sygdom] Tidligere sygdom: {{Tidligere sygdom+: @Tidligere sygdom}}
 Medicin: {{Medicin: se FMK | ingen fast medicin}}. Allergi: {{Allergi: ingen kendte | se CAVE}}
 
 Objektivt:
@@ -725,6 +727,7 @@ Præoperativ dråbeplan: {{Præoperativ dråbeplan: #Præparater}}
 Indledning: Henvist fra {{Henviser: praktiserende øjenlæge | egen læge | anden afdeling}} pga. {{Henvisningsårsag}} {{Øje: OD | OS | OU}}.
 Anamnese: {{Anamnese}}
 ?[Tidligere øjensygdom] Tidligere øjensygdom: {{Tidligere øjensygdom}}
+?[Tidligere sygdom] Tidligere sygdom: {{Tidligere sygdom+: @Tidligere sygdom}}
 Medicin: {{Medicin: se FMK | ingen fast medicin}}. Allergi: {{Allergi: ingen kendte | se CAVE}}
 
 Objektivt:
@@ -802,6 +805,7 @@ Informeret om at henvende sig ved synsfald, tiltagende smerter eller rødme.`},
 Indledning: Henvist fra {{Henviser: praktiserende øjenlæge | egen læge | anden afdeling}} pga. {{Henvisningsårsag+: tørre øjne | gruskornsfornemmelse | svie | tåreflåd | svingende syn}} {{Øje: OD | OS | OU}}.
 Anamnese: Gener i {{Varighed: måneder | år}}, værst {{Forværring+: ved skærmarbejde | i blæst | om morgenen | om aftenen}}. Hidtidig behandling: {{Hidtidig behandling+: fugtende dråber | øjenlågshygiejne | ingen}}.
 ?[Systemisk sygdom] Systemisk sygdom: {{Systemisk+: Sjögrens syndrom | reumatoid artrit | rosacea | skjoldbruskkirtelsygdom}}.
+?[Tidligere sygdom] Tidligere sygdom: {{Tidligere sygdom+: @Tidligere sygdom}}
 Medicin: {{Medicin: se FMK | ingen fast medicin}}. Allergi: {{Allergi: ingen kendte | se CAVE}}
 
 Objektivt:
@@ -837,6 +841,7 @@ Konklusion: {{Konklusion: Stationær Fuchs endoteldystrofi | Progredierende Fuch
 Indledning: Henvist fra {{Henviser: praktiserende øjenlæge | egen læge | anden afdeling}} pga. pterygium {{Øje: OD | OS | OU}}.
 Anamnese: {{Gener+: kosmetiske gener | irritation | rødme | synsforstyrrelse}}.
 ?[Recidiv] Recidiv efter operation {{Tidligere operation}}.
+?[Tidligere sygdom] Tidligere sygdom: {{Tidligere sygdom+: @Tidligere sygdom}}
 Medicin: {{Medicin: se FMK | ingen fast medicin}}. Allergi: {{Allergi: ingen kendte | se CAVE}}
 
 Objektivt:
@@ -971,9 +976,10 @@ const LSEED={
 'Dosering':{o:['1 dråbe 1 gang dagligt','1 dråbe 2 gange dagligt','1 dråbe 3 gange dagligt','1 dråbe 4 gange dagligt','1 dråbe 6 gange dagligt','1 dråbe hver 2. time i vågen tid','1 dråbe hver time i vågen tid','1 dråbe til natten','1 dråbe efter behov','1 dråbe 3 gange med 10 minutters interval før operationen','5 gange dagligt','til natten'],sub:{},subm:{}},
 'Varighed':{o:['på operationsdagen','fra 3 dage før operationen','i 1 uge','i 2 uger','i 3 uger','i 4 uger','i 6 uger','i 3 måneder','indtil næste kontrol','som fast behandling','herefter nedtrapning med 1 dråbe hver uge','pauseres','seponeres'],sub:{},subm:{}},
 'Diagnosekoder':{o:[],sub:{},subm:{}},
+'Tidligere sygdom':{o:["diabetes type 1", "diabetes type 2", "hypertension", "iskæmisk hjertesygdom", "apopleksi", "atopisk eksem", "astma", "rosacea", "reumatoid artritis", "Sjögrens syndrom", "anden autoimmun sygdom", "dissemineret sklerose", "søvnapnø", "Downs syndrom", "kræftsygdom"],sub:{},subm:{}},
 'OCT-fund':{o:['tør makula','let restvæske','intraretinal væske','subretinal væske','pigmentepitelløsning'],sub:{},subm:{}},
 };
-const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=25,SEP='›';
+const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=26,SEP='›';
 const cleanF=s=>String(s).split('/').map(x=>x.trim()).filter(Boolean).join('/');
 const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
 const obj=(o,f,m)=>Object.fromEntries(Object.entries(isObj(o)?o:{}).filter(([,v])=>f(v)).map(([k,v])=>[k,m(v)]));
@@ -1136,7 +1142,7 @@ const fmtD=(iso,kind)=>{const [y,m,d]=iso.split('-');return `${d}.${m}.${y}`+(ki
 const val=n=>{const v=vals[n];if(!v)return'';if(v.dx)return v.dx.map((x,j)=>{const e=dxSide(n,j);return e?`${x} + ${TUL[e]} (${e})`:x}).join('; ');if(v.rx)return v.rx.map(rxLine).join('\n');if(v.d)return fmtD(v.d,DATEM.get(n));if(v.r)return fmtR(v.r,REFM.get(n));let s=v.s['']||[];const d=DEFM.get(n)||[],tx=v.t.trim();
   if(tx&&d.length&&s.length===d.length&&s.every(x=>d.includes(x)))s=[];return[...s.map(o=>txt(n,'',o)),tx].filter(Boolean).map((x,i)=>i?lc(x):x).join(', ')};
 /* journal text: later items in a list start in lower case (not names such as Fuchs), a new sentence starts in upper case */
-const PROPER=/^(Fuchs|Descemet|Mohs|Malyugin|Cionni|Yamane|Vogt|Fleischer|Khodadoust|Seidel|Nd:YAG)/;
+const PROPER=/^(Fuchs|Sjögren|Downs|Descemet|Mohs|Malyugin|Cionni|Yamane|Vogt|Fleischer|Khodadoust|Seidel|Nd:YAG)/;
 const lc=x=>/^[A-ZÆØÅ][a-zæøå]/.test(x)&&!PROPER.test(x)?x[0].toLowerCase()+x.slice(1):x;
 const uc=x=>x?x[0].toUpperCase()+x.slice(1):x;
 const ABBR=/(?:^|[\s(])(?:pga|vedr|fx|f\.eks|evt|ca|inkl|ekskl|dvs|bl\.a|mht|jf|ift|ifm|iflg|hhv|ang|bla|mv|osv|kl|nr|ved ca)\.\s+$/i;
@@ -1767,6 +1773,8 @@ if(!fresh&&+ls(VKEY,0)<23){for(const t of T)if(t.cat!=='Byggeklodser')t.body=add
 if(!fresh&&+ls(VKEY,0)<24){for(const t of T)t.body=t.body.split('{{Overskrift: Anamnese* | Siden sidst}}').join('Anamnese');save()}
 /* biopsy result: told to the patient, or only recorded and told at the next visit */
 if(!fresh&&+ls(VKEY,0)<25){for(const t of T){if(!t.body.includes("Indledning: Biopsisvar meddelt {{Kontaktform: ambulant | telefonisk}}. "))continue;t.body=t.body.split('\n').flatMap(l=>l.includes("Indledning: Biopsisvar meddelt {{Kontaktform: ambulant | telefonisk}}. ")?[l.replace("Indledning: Biopsisvar meddelt {{Kontaktform: ambulant | telefonisk}}. ","Indledning: Biopsisvar {{Formidling: meddelt ambulant | meddelt telefonisk | modtaget og journalført}}. "),"?[Formidling=modtaget og journalført] Patienten er endnu ikke informeret og orienteres om svaret ved første kommende kontrol."]:[l===("?[Kontaktperson] Kontaktperson oplyst.")?"?[Formidling!=modtaget og journalført]?[Kontaktperson] Kontaktperson oplyst.":l]).join('\n')}save()}
+/* earlier general illness, besides earlier eye disease */
+if(!fresh&&+ls(VKEY,0)<26){for(const t of T)if(!t.body.includes('{{Tidligere sygdom'))t.body=t.body.split('\nMedicin: {{Medicin').join('\n'+"?[Tidligere sygdom] Tidligere sygdom: {{Tidligere sygdom+: @Tidligere sygdom}}"+'\nMedicin: {{Medicin');save();if(!L['Tidligere sygdom']){L['Tidligere sygdom']=fixL(structuredClone(LSEED['Tidligere sygdom']));saveL()}}
 try{localStorage.setItem(VKEY,VER)}catch(e){}
 
 {const v=document.querySelector('meta[name=makro-build]')?.content;if(v&&$('bver'))$('bver').textContent='Version '+v+'.'}
