@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Makro</title>
 <meta name="theme-color" content="#0f3b4c">
-<meta name="makro-build" content="2026-12-21.13">
+<meta name="makro-build" content="2026-12-21.14">
 <script>/* installable app: only on the GitHub Pages copy, where manifest.webmanifest, sw.js and icons/ sit beside this page */
 if(/\.github\.io$/.test(location.hostname)){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png'],['icon','icons/icon-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}
   for(const [n,c] of [['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-title','Makro'],['apple-mobile-web-app-status-bar-style','black-translucent']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}
@@ -730,11 +730,17 @@ Præoperativ dråbeplan: {{Præoperativ dråbeplan: #Præparater}}
 {id:'o30',cat:'Byggeklodser',title:'Spaltelampe',tags:'objektiv undersøgelse, forsegment, normalfund, byggeklods',fav:false,uses:0,body:`?[!Forskellige fund OD/OS] Spaltelampe OU: {{Øjenlåg+: @Øjenlåg | Pæne øjenlågskanter*}}. {{TMH: @TMH | Intakt TMH*}}. {{Bulbus+: @Bulbus | Bulbus bleg*}}. Cornea {{Cornea+: @Cornea | klar*}}. {{Forkammer+: @Forkammer | Ingen IOR*}}. Iris {{Iris+: @Iris | nat*}}. Lens {{Lens: @Lens | klar*}}.
 ?[Forskellige fund OD/OS] Spaltelampe OD: {{Øjenlåg OD+: @Øjenlåg | Pæne øjenlågskanter*}}. {{TMH OD: @TMH | Intakt TMH*}}. {{Bulbus OD+: @Bulbus | Bulbus bleg*}}. Cornea {{Cornea OD+: @Cornea | klar*}}. {{Forkammer OD+: @Forkammer | Ingen IOR*}}. Iris {{Iris OD+: @Iris | nat*}}. Lens {{Lens OD: @Lens | klar*}}.
 ?[Forskellige fund OD/OS] Spaltelampe OS: {{Øjenlåg OS+: @Øjenlåg | Pæne øjenlågskanter*}}. {{TMH OS: @TMH | Intakt TMH*}}. {{Bulbus OS+: @Bulbus | Bulbus bleg*}}. Cornea {{Cornea OS+: @Cornea | klar*}}. {{Forkammer OS+: @Forkammer | Ingen IOR*}}. Iris {{Iris OS+: @Iris | nat*}}. Lens {{Lens OS: @Lens | klar*}}.`},
-{id:'o31',cat:'Byggeklodser',title:'Oftalmoskopi',tags:'objektiv undersøgelse, fundus, bagsegment, normalfund, byggeklods',fav:false,uses:0,body:`?[!Forskellige fund OD/OS] Oftalmoskopi OU ({{Pupil: @Pupil | dilateret*}}): {{Indblik: @Indblik | Klart indblik*}} til {{Papil+: @Papil | velafgrænset papil*}}. {{Kar+: @Kar | Alderssvarende kar*}}. Makula {{Makula+: @Makula | i.a.*}}.
+{id:'o31',cat:'Byggeklodser',title:'Oftalmoskopi',tags:'objektiv undersøgelse, fundus, bagsegment, normalfund, byggeklods',fav:false,uses:0,body:`?[!Forskellige fund OD/OS]?[Dilateret] Oftalmoskopi OU (dilateret):
+?[!Forskellige fund OD/OS]?[!Dilateret] Oftalmoskopi OU (ikke-dilateret):
+?[!Forskellige fund OD/OS] + {{Indblik: @Indblik | Klart indblik*}} til {{Papil+: @Papil | velafgrænset papil*}}. {{Kar+: @Kar | Alderssvarende kar*}}. Makula {{Makula+: @Makula | i.a.*}}.
 ?[!Forskellige fund OD/OS]?[Periferi undersøgt] + Perifere retina {{Periferi+: @Periferi | overalt tilliggende uden huller eller rifter*}}.
-?[Forskellige fund OD/OS] Oftalmoskopi OD ({{Pupil}}): {{Indblik OD: @Indblik | Klart indblik*}} til {{Papil OD+: @Papil | velafgrænset papil*}}. {{Kar OD+: @Kar | Alderssvarende kar*}}. Makula {{Makula OD+: @Makula | i.a.*}}.
+?[Forskellige fund OD/OS]?[Dilateret] Oftalmoskopi OD (dilateret):
+?[Forskellige fund OD/OS]?[!Dilateret] Oftalmoskopi OD (ikke-dilateret):
+?[Forskellige fund OD/OS] + {{Indblik OD: @Indblik | Klart indblik*}} til {{Papil OD+: @Papil | velafgrænset papil*}}. {{Kar OD+: @Kar | Alderssvarende kar*}}. Makula {{Makula OD+: @Makula | i.a.*}}.
 ?[Forskellige fund OD/OS]?[Periferi undersøgt] + Perifere retina {{Periferi OD+: @Periferi | overalt tilliggende uden huller eller rifter*}}.
-?[Forskellige fund OD/OS] Oftalmoskopi OS ({{Pupil}}): {{Indblik OS: @Indblik | Klart indblik*}} til {{Papil OS+: @Papil | velafgrænset papil*}}. {{Kar OS+: @Kar | Alderssvarende kar*}}. Makula {{Makula OS+: @Makula | i.a.*}}.
+?[Forskellige fund OD/OS]?[Dilateret] Oftalmoskopi OS (dilateret):
+?[Forskellige fund OD/OS]?[!Dilateret] Oftalmoskopi OS (ikke-dilateret):
+?[Forskellige fund OD/OS] + {{Indblik OS: @Indblik | Klart indblik*}} til {{Papil OS+: @Papil | velafgrænset papil*}}. {{Kar OS+: @Kar | Alderssvarende kar*}}. Makula {{Makula OS+: @Makula | i.a.*}}.
 ?[Forskellige fund OD/OS]?[Periferi undersøgt] + Perifere retina {{Periferi OS+: @Periferi | overalt tilliggende uden huller eller rifter*}}.`},
 {id:'o32',cat:'Forundersøgelse',title:'Forundersøgelse – generel',tags:'ny henvisning, første besøg, objektiv undersøgelse',fav:true,uses:0,body:`Forundersøgelse {{i dag}}
 Indledning: Henvist fra {{Henviser: praktiserende øjenlæge | egen læge | anden afdeling}} pga. {{Henvisningsårsag}} {{Øje: OD | OS | OU}}.
@@ -1014,7 +1020,7 @@ const LSEED={
 'Tidligere sygdom':{o:["diabetes type 1", "diabetes type 2", "hypertension", "iskæmisk hjertesygdom", "apopleksi", "atopisk eksem", "astma", "rosacea", "reumatoid artritis", "Sjögrens syndrom", "anden autoimmun sygdom", "dissemineret sklerose", "søvnapnø", "Downs syndrom", "kræftsygdom"],sub:{},subm:{}},
 'OCT-fund':{o:['tør makula','let restvæske','intraretinal væske','subretinal væske','pigmentepitelløsning'],sub:{},subm:{}},
 };
-const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=33,SEP='›';
+const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=34,SEP='›';
 const cleanF=s=>String(s).split('/').map(x=>x.trim()).filter(Boolean).join('/');
 const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
 const obj=(o,f,m)=>Object.fromEntries(Object.entries(isObj(o)?o:{}).filter(([,v])=>f(v)).map(([k,v])=>[k,m(v)]));
@@ -1191,7 +1197,7 @@ function build(t,html){
   let prevOk=false;
   for(let ln of full(t).split('\n')){const wasOk=prevOk;prevOk=false;
     if(ln[0]==='\u0001'||DIRL.test(ln))continue;
-    const h=head(ln);if(h){if(!lineOn(h))continue;ln=ln.slice(h.len)}
+    const h=head(ln);if(h){if(!lineOn(h)){prevOk=wasOk;continue}ln=ln.slice(h.len)}
     let cont=false;if(ln.startsWith('+ ')){cont=true;ln=ln.slice(2)}
     if(omit.size&&[...ln.matchAll(RX)].some(x=>omit.has(pf(x[1]).name))){const r=dropSeg(ln);r.gone.forEach(n=>OMX.add(n));if(r.ln===null)continue;ln=r.ln}
     const rxs=[...ln.matchAll(RX)].map(x=>pf(x[1])).filter(f=>f.rx||f.dx);
@@ -1829,6 +1835,7 @@ if(!fresh&&+ls(VKEY,0)<30){const o=T.find(t=>t.id==='o46');if(o&&!o.body.include
 if(!fresh&&+ls(VKEY,0)<31){for(const t of T)if((t.id==='o23'||t.id==='o46')&&!t.body.includes('Keratokonustegn')&&t.body.includes('{{>Spaltelampe}}\n'))t.body=t.body.replace('{{>Spaltelampe}}\n',`{{>Spaltelampe}}\n?[!Spaltelampe§Forskellige fund OD/OS] Keratokonustegn OU: {{Vogts striae: Ingen Vogts striae* | Vogts striae}}. {{Fleischer-ring: ingen Fleischer-ring* | Fleischer-ring | partiel Fleischer-ring}}. {{Makulering: ingen makulering* | apikal makulering | subepitelial makulering | makulering efter crosslinking}}.\n?[Spaltelampe§Forskellige fund OD/OS] Keratokonustegn OD: {{Vogts striae OD: Ingen Vogts striae* | Vogts striae}}. {{Fleischer-ring OD: ingen Fleischer-ring* | Fleischer-ring | partiel Fleischer-ring}}. {{Makulering OD: ingen makulering* | apikal makulering | subepitelial makulering | makulering efter crosslinking}}.\n?[Spaltelampe§Forskellige fund OD/OS] Keratokonustegn OS: {{Vogts striae OS: Ingen Vogts striae* | Vogts striae}}. {{Fleischer-ring OS: ingen Fleischer-ring* | Fleischer-ring | partiel Fleischer-ring}}. {{Makulering OS: ingen makulering* | apikal makulering | subepitelial makulering | makulering efter crosslinking}}.\n`);save()}
 if(!fresh&&+ls(VKEY,0)<32){const P=L['Præparater'],v=LSEED['Præparater'];if(P){const k=P.o.indexOf('Zovirax øjensalve (aciclovir 3%)');const add=v.o.filter(o=>/^(Ciloxan|Kloramfenikol DAK øjensalve|Gentamicin)/.test(o)&&!P.o.includes(o));P.o.splice(k<0?P.o.length:k+1,0,...add);P.sub??={};for(const o of add)if(!P.sub[o]&&v.sub?.[o])P.sub[o]=[...v.sub[o]];saveL()}}
 if(!fresh&&+ls(VKEY,0)<33){const o=T.find(t=>t.id==='o33');if(o&&o.body.includes('Indledning: {{Indledning: Planlagt kontrol | Ekstra kontrol | Kontrol efter behandling}} af {{Årsag}} {{Øje: OD | OS | OU}}.\n'))o.body=o.body.replace('Indledning: {{Indledning: Planlagt kontrol | Ekstra kontrol | Kontrol efter behandling}} af {{Årsag}} {{Øje: OD | OS | OU}}.\n','?[Indledning!=Kontrol efter operation] Indledning: {{Indledning: Planlagt kontrol | Ekstra kontrol | Kontrol efter behandling | Kontrol efter operation}} af {{Årsag}} {{Øje: OD | OS | OU}}.\n?[Indledning=Kontrol efter operation] Indledning: {{Indledning}} med {{Operation: @Operationer}} {{Øje}} {{Operationsdato: %siden}}.\n');save()}
+if(!fresh&&+ls(VKEY,0)<34){const o=T.find(t=>t.id==='o31');if(o&&!o.body.includes('?[Dilateret]'))for(const [a,b] of [['?[!Forskellige fund OD/OS] Oftalmoskopi OU ({{Pupil: @Pupil | dilateret*}}): ','?[!Forskellige fund OD/OS]?[Dilateret] Oftalmoskopi OU (dilateret):\n?[!Forskellige fund OD/OS]?[!Dilateret] Oftalmoskopi OU (ikke-dilateret):\n?[!Forskellige fund OD/OS] + '],['?[Forskellige fund OD/OS] Oftalmoskopi OD ({{Pupil}}): ','?[Forskellige fund OD/OS]?[Dilateret] Oftalmoskopi OD (dilateret):\n?[Forskellige fund OD/OS]?[!Dilateret] Oftalmoskopi OD (ikke-dilateret):\n?[Forskellige fund OD/OS] + '],['?[Forskellige fund OD/OS] Oftalmoskopi OS ({{Pupil}}): ','?[Forskellige fund OD/OS]?[Dilateret] Oftalmoskopi OS (dilateret):\n?[Forskellige fund OD/OS]?[!Dilateret] Oftalmoskopi OS (ikke-dilateret):\n?[Forskellige fund OD/OS] + ']])o.body=o.body.split(a).join(b);save()}
 try{localStorage.setItem(VKEY,VER)}catch(e){}
 
 {const v=document.querySelector('meta[name=makro-build]')?.content;if(v&&$('bver')){$('bver').textContent='Version '+v+'. ';if(window.makroCheck){const b=document.createElement('button');b.className='lnk';b.textContent='Søg efter opdatering';b.onclick=()=>makroCheck(true);$('bver').append(b)}}}
