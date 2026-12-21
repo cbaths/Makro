@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Makro</title>
 <meta name="theme-color" content="#0f3b4c">
-<meta name="makro-build" content="2026-12-21.11">
+<meta name="makro-build" content="2026-12-21.12">
 <script>/* installable app: only on the GitHub Pages copy, where manifest.webmanifest, sw.js and icons/ sit beside this page */
 if(/\.github\.io$/.test(location.hostname)){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png'],['icon','icons/icon-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}
   for(const [n,c] of [['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-title','Makro'],['apple-mobile-web-app-status-bar-style','black-translucent']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}
@@ -1155,7 +1155,11 @@ function applyDefaults(t){if(defFor===t.id)return;defFor=t.id;
 const V=n=>vals[n]??={s:{},t:''};
 function txt(n,p,o){const kp=p?p+SEP+o:o,ch=vals[n]?.s[kp]||[];if(!ch.length)return o;const a=ch.map(c=>txt(n,kp,c));return o+(a.length>1?` (${a.join(', ')})`:' '+a[0])}
 let DEFM=new Map(),exp=new Set(),txOpen=new Set(),focusT=null;
-const rxLine=r=>[r.d,r.e,r.f,r.v].filter(Boolean).join(' ')+(r.x?.trim()?', '+r.x.trim():'')+'.';
+/* ointments and gels are not given in drops: "1 dråbe 3 gange dagligt" reads "3 gange dagligt", other counts become doseringer */
+const SALVE=d=>/salve|\bgel\b/i.test(d||'');
+const salv=x=>x.replace(/^1 dråbe /,'').replace(/\b1 dråbe\b/g,'1 dosering').replace(/\b(\d+) dråber\b/g,'$1 doseringer');
+const rxC=(r,x)=>x&&SALVE(r.d)?salv(x):x;
+const rxLine=r=>[r.d,r.e,rxC(r,r.f),rxC(r,r.v)].filter(Boolean).join(' ')+(r.x?.trim()?', '+r.x.trim():'')+'.';
 let DATEM=new Map();
 const isoD=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 function ago(iso){const [y,m,d]=iso.split('-').map(Number),t=new Date(),a=Date.UTC(y,m-1,d),b=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()),n=Math.round((b-a)/864e5);
@@ -1263,7 +1267,7 @@ const lst=k=>L[k]??=fixL({});
 function rxHtml(t,n,i,f){
   const rows=vals[n]?.rx||[],P=lst(f.rx),D=lst('Dosering').o,VA=lst('Varighed').o;
   let h='<div class="rx">';
-  rows.forEach((r,j)=>{const own=P.sub[r.d]||[],ds=[...new Set([...own,...D])];
+  rows.forEach((r,j)=>{const own=(P.sub[r.d]||[]).map(x=>rxC(r,x)),ds=rxOpts(f,r,'f'),VA=rxOpts(f,r,'v');
     const ch=(arr,cur,k,dfl=[])=>(cur&&!rxX.has(n+'#'+j+'#'+k)?[cur]:arr).map(x=>[x,arr.indexOf(x)]).filter(([,q])=>q>=0).map(([x,q])=>`<button class="chip${x===cur?' on':''}${dfl.includes(x)?' def':''}"${dfl.includes(x)?` title="Standarddosering for ${esc(r.d)}"`:''} data-rxc="${i}|${j}|${k}|${q}" aria-pressed="${x===cur}">${esc(x)}</button>`).join('');
     h+=`<div class="rxr"><div class="rxh"><b>${esc(r.d)}</b><span class="seg" role="group" aria-label="Øje">${EYES.map(e=>`<button class="${r.e===e?'on':''}" data-rxe="${i}|${j}|${e}" aria-pressed="${r.e===e}">${e}</button>`).join('')}</span><button class="rxx" data-rxx="${i}|${j}" title="Fjern præparat" aria-label="Fjern ${esc(r.d)}">×</button></div>
     <div class="rxk"><span class="rxl">Dosering</span><div class="chips">${ch(ds,r.f,'f',own)}${r.f&&!rxX.has(n+'#'+j+'#f')?`<button class="chip add sm" data-rxs="${i}|${j}|f">Skift</button>`:`<button class="chip add sm" data-rxn="${i}|${j}|f">+ valg</button>`}</div></div>
@@ -1437,14 +1441,14 @@ $('form').onclick=async e=>{
   if(b=g.closest('[data-rxd],[data-rxnew]')){const i=b.dataset.rxd?b.dataset.rxd.split('|')[0]:b.dataset.rxnew,[n,f]=FL[i],P=lst(f.rx);let d;
     if(b.dataset.rxnew!==undefined){d=cleanO(await ask({title:'Nyt præparat',lab:'Navn, styrke og form – fx “Dexamethason 0,1% øjendråber”'})??'');if(!d)return;if(!P.o.includes(d)){P.o.push(d);saveL()}}
     else d=P.o[b.dataset.rxd.split('|')[1]];
-    const eye=(vals['Øje']?.s['']||[]).find(x=>EYES.includes(x))||'',v=V(n);(v.rx??=[]).push({d,e:eye,f:(P.sub[d]||[])[0]||'',v:'',x:''});rxOpen=null;renderForm();return}
+    const eye=(vals['Øje']?.s['']||[]).find(x=>EYES.includes(x))||'',v=V(n);(v.rx??=[]).push({d,e:eye,f:rxC({d},(P.sub[d]||[])[0]||''),v:'',x:''});rxOpen=null;renderForm();return}
   if(b=g.closest('[data-rxe]')){const [i,j,e]=b.dataset.rxe.split('|'),r=vals[FL[i][0]].rx[j];r.e=r.e===e?'':e;renderForm();return}
   if(b=g.closest('[data-rxx]')){const [i,j]=b.dataset.rxx.split('|'),n=FL[i][0];vals[n].rx.splice(j,1);rxX.clear();renderForm();return}
   if(b=g.closest('[data-rxb]')){const [i,j]=b.dataset.rxb.split('|');txOpen.add(FL[i][0]+'#'+j);focusT=`rx${i}_${j}`;renderForm();return}
   if(b=g.closest('[data-rxc]')){const [i,j,k,q]=b.dataset.rxc.split('|'),n=FL[i][0],r=vals[n].rx[j],a=rxOpts(FL[i][1],r,k),x=a[q],key=n+'#'+j+'#'+k;if(r[k]===x&&!rxX.has(key))rxX.add(key);else{r[k]=r[k]===x?'':x;rxX.delete(key)}renderForm();return}
   if(b=g.closest('[data-rxs]')){const [i,j,k]=b.dataset.rxs.split('|');rxX.add(FL[i][0]+'#'+j+'#'+k);renderForm();return}
   if(b=g.closest('[data-rxn]')){const [i,j,k]=b.dataset.rxn.split('|'),n=FL[i][0],r=vals[n].rx[j],ln=k==='f'?'Dosering':'Varighed';
-    const x=cleanO(await ask({title:k==='f'?'Ny dosering':'Ny varighed',lab:k==='f'?'Fx “1 dråbe 5 gange dagligt” – gemmes i listen Dosering':'Fx “i 6 uger” – gemmes i listen Varighed'})??'');if(!x)return;
+    const x=cleanO(await ask({title:k==='f'?'Ny dosering':'Ny varighed',lab:k==='f'?(SALVE(r.d)?'Fx “5 gange dagligt” – gemmes i listen Dosering':'Fx “1 dråbe 5 gange dagligt” – gemmes i listen Dosering'):'Fx “i 6 uger” – gemmes i listen Varighed'})??'');if(!x)return;
     const l=lst(ln);if(!l.o.includes(x)){l.o.push(x);saveL()}r[k]=x;rxX.delete(n+'#'+j+'#'+k);renderForm();return}
   if(b=g.closest('[data-tx]')){const n=FL[b.dataset.tx][0];txOpen.add(n);focusT='f'+b.dataset.tx;renderForm();return}
   if(b=g.closest('[data-g]')){const k=b.dataset.g,S=b.dataset.fnd?exp:col;S.has(k)?S.delete(k):S.add(k);renderForm();return}
@@ -1469,10 +1473,10 @@ function makeList(t0,n,nm){
   L[nm]=l;t.body=t.body.replace(RX,(all,raw)=>{if(isInc(raw))return all;const x=pf(raw);return x.name===n&&(x.o.length||x.list)?tag(n,x.multi,[],x.def,nm):x.name===n?all:all});saveL();save();
 }
 $('form').addEventListener('contextmenu',e=>{const z=e.target.closest('[data-rxc]');if(z){e.preventDefault();rxMenu(z.dataset.rxc,e.clientX,e.clientY);return}const c=e.target.closest('[data-r]');if(!c)return;e.preventDefault();chipMenu(+c.dataset.r,+c.dataset.k,e.clientX,e.clientY)});
-function rxMenu(key,x,y){const [i,j,k,q]=key.split('|'),f=FL[i][1],r=vals[FL[i][0]].rx[j],v=rxOpts(f,r,k)[q],P=lst(f.rx),own=P.sub[r.d]||[],ln=k==='f'?'Dosering':'Varighed';
+function rxMenu(key,x,y){const [i,j,k,q]=key.split('|'),f=FL[i][1],r=vals[FL[i][0]].rx[j],v=rxOpts(f,r,k)[q],P=lst(f.rx),own=(P.sub[r.d]||[]).map(z=>rxC(r,z)),ln=k==='f'?'Dosering':'Varighed';
   menu(x,y,[...(k==='f'?[own[0]===v?{l:`Fjern som standarddosering for ${r.d}`,f:()=>{P.sub[r.d]=own.filter(z=>z!==v);saveL();renderForm()}}:{l:`Sæt som standarddosering for ${r.d}`,f:()=>{P.sub[r.d]=[v,...own.filter(z=>z!==v)];saveL();renderForm();toast('Standarddosering gemt')}}]:[]),
     {l:`Åbn listen “${ln}”`,f:()=>openLists(ln)},null,
-    {l:`Slet “${v}” fra listen`,d:1,confirm:'Klik igen for at slette',f:()=>{const l=lst(ln);l.o=l.o.filter(z=>z!==v);if(k==='f')P.sub[r.d]=own.filter(z=>z!==v);saveL();renderForm();toast(`“${v}” slettet`)}}])}
+    {l:`Slet “${v}” fra listen`,d:1,confirm:'Klik igen for at slette',f:()=>{const l=lst(ln);l.o=l.o.filter(z=>rxC(r,z)!==v);if(k==='f')P.sub[r.d]=own.filter(z=>rxC(r,z)!==v);saveL();renderForm();toast(`“${v}” slettet`)}}])}
 function chipMenu(r,k,x,y){const t=cur(),{n,p,o}=R[r],v=o[k],kp=p?p+SEP+v:v,src_=info(t,n).list;
   const mv=d=>{const a=o.slice();[a[k],a[k+d]]=[a[k+d],a[k]];writeOpts(t,n,p,a);renderForm()};
   menu(x,y,[
@@ -1485,7 +1489,7 @@ function chipMenu(r,k,x,y){const t=cur(),{n,p,o}=R[r],v=o[k],kp=p?p+SEP+v:v,src_
     {l:`Slet “${v}”`,d:1,confirm:src_?'Klik igen – slettes i alle skabeloner med listen':'Klik igen for at slette',f:()=>{writeOpts(t,n,p,o.filter(y=>y!==v));remapSubs(t,n,kp,null);const s=vals[n];if(s){s.s[p]=(s.s[p]||[]).filter(y=>y!==v);clearDesc(s,kp)}renderForm();toast(`“${v}” slettet`)}}])}
 $('form').onchange=e=>{const m=e.target.dataset.mr;if(m===undefined)return;const t=cur(),{n,p}=R[m],on=e.target.checked;setMultiAt(t,n,p,on);
   const v=vals[n];if(!on&&v&&(v.s[p]||[]).length>1){v.s[p].slice(1).forEach(y=>clearDesc(v,p?p+SEP+y:y));v.s[p]=v.s[p].slice(0,1)}renderForm()};
-const rxOpts=(f,r,k)=>k==='f'?[...new Set([...(lst(f.rx).sub[r.d]||[]),...lst('Dosering').o])]:lst('Varighed').o;
+const rxOpts=(f,r,k)=>[...new Set((k==='f'?[...(lst(f.rx).sub[r.d]||[]),...lst('Dosering').o]:lst('Varighed').o).map(x=>rxC(r,x)))];
 $('form').addEventListener('input',e=>{const i=e.target.dataset.dxq;if(i===undefined)return;const n=FL[i][0];dxQ[n]=e.target.value;$('dxr'+i).innerHTML=dxRes(cur(),n,i)});
 $('form').addEventListener('keydown',e=>{const i=e.target.dataset.dxq;if(i===undefined||e.key!=='Enter')return;e.preventDefault();const f=$('dxr'+i).querySelector('[data-dxa],[data-dxnew]');f?.click()});
 $('form').addEventListener('change',e=>{const i=e.target.dataset.dt;if(i===undefined)return;const n=FL[i][0];if(e.target.value){V(n).d=e.target.value;V(n).t='';txOpen.delete(n)}else if(vals[n])delete vals[n].d;renderForm()});
