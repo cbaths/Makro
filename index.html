@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Makro</title>
 <meta name="theme-color" content="#0f3b4c">
-<meta name="makro-build" content="2026-12-19.7">
+<meta name="makro-build" content="2026-12-21.1">
 <script>/* installable app: only on the GitHub Pages copy, where manifest.webmanifest, sw.js and icons/ sit beside this page */
 if(/\.github\.io$/.test(location.hostname)){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png'],['icon','icons/icon-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}
   for(const [n,c] of [['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-title','Makro'],['apple-mobile-web-app-status-bar-style','black-translucent']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}
@@ -68,6 +68,12 @@ aside{border-right:1px solid var(--line);overflow:auto;background:var(--card)}
 .sec{font-size:13px;color:var(--mut);margin:20px 0 8px;font-weight:600}
 .prev{background:var(--bg)}
 .paper{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;white-space:pre-wrap;font-size:15px;line-height:1.6;box-shadow:0 8px 24px -16px #0f3b4c55}
+.paper .pl{position:relative;padding-right:30px;white-space:pre-wrap}.paper .pl.e{min-height:1.6em}.paper .nl{display:none}
+.paper .cpl{position:absolute;right:-6px;top:1px;width:28px;height:26px;display:grid;place-items:center;border:0;border-radius:8px;background:none;color:var(--mut);opacity:0;transition:opacity .15s,background .15s,color .15s;cursor:pointer;padding:0}
+.paper .pl:hover .cpl,.paper .cpl:focus-visible{opacity:.85}.paper .cpl:hover{background:var(--sel);color:var(--top);opacity:1}
+.paper .cpl.ok{opacity:1;color:#fff;background:var(--top)}
+.paper .pl:hover{background:linear-gradient(90deg,transparent,var(--sel) 30%,var(--sel));border-radius:6px}
+@media(hover:none){.paper .cpl{opacity:.45}}
 .paper mark{background:var(--hl);color:inherit;border-radius:4px;padding:0 3px}
 .paper .v{color:var(--top);font-weight:600}
 :root[data-theme=dark] .paper .v{color:#7fd0e6}
@@ -1321,7 +1327,14 @@ function cardHtml(c){
   return `<section class="card${open?' open':''}${fnd?'':' plan'}"><div class="chd"><button class="cht" data-g="${esc(c.g)}" data-fnd="${fnd?1:''}" aria-expanded="${open}"><span class="ar">${open?'▾':'▸'}</span><b>${esc(c.g)}</b>${badge}</button>${tg.length?`<div class="tgs">${tg.map(s=>`<button class="pill${opts[s]?' on':''}" data-o="${esc(s)}" data-gp="${esc(c.g)}" aria-pressed="${!!opts[s]}">${opts[s]?'✓':'+'} ${esc(secL(s))}</button>`).join('')}</div>`:''}<button class="pill omc${allOm?' on':''}" data-oc="${esc(c.g)}" title="${allOm?'Tag undersøgelsen med i notatet igen':'Udelad hele '+esc(c.g)+' fra notatet'}">${allOm?'Tag med':'Udelad'}</button></div>${open?`<div class="cb">${c.html}</div>`:''}</section>`;
 }
 function grow(e){e.style.height='auto';e.style.height=e.scrollHeight+2+'px'}
-function renderPrev(){const t=cur();$('paper').innerHTML=t?build(t,true):''}
+/* each line of the note has a small copy button, so one entry (fx Spaltelampe) can be copied on its own */
+let PL=[];
+const CPI='<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6.5A1.5 1.5 0 0 1 6.5 5H15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+function renderPrev(){const t=cur();if(!t){$('paper').innerHTML='';PL=[];return}
+  const h=build(t,true).split('\n');PL=build(t,false).split('\n');
+  $('paper').innerHTML=h.map((x,k)=>x.trim()?`<div class="pl">${x}<button class="cpl" data-cl="${k}" title="Kopier linjen" aria-label="Kopier linjen">${CPI}</button><span class="nl">\n</span></div>`:'<div class="pl e"><span class="nl">\n</span></div>').join('')}
+$('paper').addEventListener('click',async e=>{const b=e.target.closest('[data-cl]');if(!b)return;const x=(PL[b.dataset.cl]||'').trim();if(!x)return;
+  try{await navigator.clipboard.writeText(x);b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),1200);toast('Linje kopieret')}catch(err){toast('Kopiering blev afvist – markér teksten og kopier manuelt')}});
 function renderAll(){renderCats();renderList();renderForm()}
 function pick(id){if(id!==sel){sel=id;vals={};opts={};omit.clear();dxQ={};defFor=null;tch.clear();rxX.clear();rxOpen=null;adding=renaming=editField=null;txOpen=new Set()}renderList();renderForm()}
 
