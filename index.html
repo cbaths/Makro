@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Makro</title>
 <meta name="theme-color" content="#0f3b4c">
-<meta name="makro-build" content="2026-12-21.9">
+<meta name="makro-build" content="2026-12-21.10">
 <script>/* installable app: only on the GitHub Pages copy, where manifest.webmanifest, sw.js and icons/ sit beside this page */
 if(/\.github\.io$/.test(location.hostname)){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png'],['icon','icons/icon-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}
   for(const [n,c] of [['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-title','Makro'],['apple-mobile-web-app-status-bar-style','black-translucent']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}
@@ -253,7 +253,7 @@ dialog::backdrop{background:#0b2e3bb0}
 <div id="toast"></div>
 <div id="menu" role="menu"></div>
 <dialog id="ld"><div class="dh">Valglister</div><div class="db">
-  <div class="lbar"><select id="lSel" aria-label="Vælg valgliste"></select><button class="ib" id="lNew">Ny liste</button><button class="ib" id="lRen">Omdøb</button><button class="ib del" id="lDel">Slet liste</button></div>
+  <div class="lbar"><select id="lSel" aria-label="Vælg valgliste"></select><button class="ib" id="lNew">Ny liste</button><button class="ib" id="lSort" title="Sortér valgene alfabetisk">Sortér A–Å</button><button class="ib" id="lRen">Omdøb</button><button class="ib del" id="lDel">Slet liste</button></div>
   <p class="help" id="lUse"></p><div id="lTree"></div></div>
   <div class="df"><button class="hb p" id="lClose">Luk</button></div></dialog>
 <dialog id="ask"><div class="dh" id="askT"></div><div class="db"><div class="f"><label for="askI" id="askL"></label><input id="askI"><select id="askS" aria-labelledby="askL"></select></div></div><div class="df"><button class="ib" id="askC">Annuller</button><button class="hb p" id="askO">OK</button></div></dialog>
@@ -1507,7 +1507,7 @@ function openLists(name){LS=name&&L[name]?name:LS&&L[LS]?LS:Object.keys(L).sort(
 function renderLists(){
   const names=Object.keys(L).sort(coll);
   $('lSel').innerHTML=names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');if(LS)$('lSel').value=LS;
-  $('lRen').disabled=$('lDel').disabled=!LS;
+  $('lRen').disabled=$('lDel').disabled=$('lSort').disabled=!LS;
   if(!LS){$('lUse').textContent='Ingen valglister endnu. Opret en med Ny liste.';$('lTree').innerHTML='';return}
   const u=usedBy(LS);
   $('lUse').innerHTML=`Brug listen i en skabelon med <code>{{Feltnavn: @${esc(LS)}}}</code>. `+(u.length?`Bruges i: ${u.map(t=>esc(t.title)).join(', ')}.`:'Bruges ikke i nogen skabelon endnu.');
@@ -1549,6 +1549,8 @@ $('lDel').onclick=()=>{const b=$('lDel');if(b.dataset.ok!=='1'){b.dataset.ok='1'
   for(const t of usedBy(old)){const ns=new Set();t.body=t.body.replace(RX,(all,raw)=>{if(isInc(raw))return all;const f=pf(raw);if(f.list!==old)return all;ns.add(f.name);return tag(f.name,f.multi,l.o,f.def)});
     for(const n of ns){for(const [k,v] of Object.entries(l.sub))t.sub[n+SEP+k]=v.slice();for(const k of Object.keys(l.subm))t.subm[n+SEP+k]=true}}
   delete L[old];LS=null;saveL();save();openLists();refresh();toast(`Valglisten “${old}” er slettet`)};
+/* sort the list's top-level choices alphabetically (Danish order); sub-choices keep their own order */
+$('lSort').onclick=()=>{const l=L[LS];if(!l)return;const b=l.o.join('\n');l.o=[...l.o].sort(coll);if(l.o.join('\n')===b)return toast('Listen er allerede sorteret');saveL();renderLists();refresh();toast(`“${LS}” er sorteret alfabetisk`)};
 $('lClose').onclick=()=>$('ld').close();
 $('ld').addEventListener('close',()=>{const b=$('lDel');b.dataset.ok='';b.textContent='Slet liste'});
 $('listsBtn').onclick=()=>openLists();
