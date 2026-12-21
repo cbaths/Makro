@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Makro</title>
 <meta name="theme-color" content="#0f3b4c">
-<meta name="makro-build" content="2026-12-21.7">
+<meta name="makro-build" content="2026-12-21.8">
 <script>/* installable app: only on the GitHub Pages copy, where manifest.webmanifest, sw.js and icons/ sit beside this page */
 if(/\.github\.io$/.test(location.hostname)){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png'],['icon','icons/icon-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}
   for(const [n,c] of [['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-title','Makro'],['apple-mobile-web-app-status-bar-style','black-translucent']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}
@@ -613,6 +613,9 @@ Visus: OD {{Visus OD}}, OS {{Visus OS}} {{Korrektion: med egen korrektion | med 
 Tomografi: Kmax OD {{Kmax OD}} D, OS {{Kmax OS}} D. Tyndeste punkt OD {{Tyndeste OD}} µm, OS {{Tyndeste OS}} µm.
 Udvikling siden sidst: OD {{Udvikling OD: stationær | progression}}, OS {{Udvikling OS: stationær | progression}}.
 {{>Spaltelampe}}
+?[!Spaltelampe§Forskellige fund OD/OS] Keratokonustegn OU: {{Vogts striae: Ingen Vogts striae* | Vogts striae}}. {{Fleischer-ring: ingen Fleischer-ring* | Fleischer-ring | partiel Fleischer-ring}}. {{Makulering: ingen makulering* | apikal makulering | subepitelial makulering | makulering efter crosslinking}}.
+?[Spaltelampe§Forskellige fund OD/OS] Keratokonustegn OD: {{Vogts striae OD: Ingen Vogts striae* | Vogts striae}}. {{Fleischer-ring OD: ingen Fleischer-ring* | Fleischer-ring | partiel Fleischer-ring}}. {{Makulering OD: ingen makulering* | apikal makulering | subepitelial makulering | makulering efter crosslinking}}.
+?[Spaltelampe§Forskellige fund OD/OS] Keratokonustegn OS: {{Vogts striae OS: Ingen Vogts striae* | Vogts striae}}. {{Fleischer-ring OS: ingen Fleischer-ring* | Fleischer-ring | partiel Fleischer-ring}}. {{Makulering OS: ingen makulering* | apikal makulering | subepitelial makulering | makulering efter crosslinking}}.
 ?[Kontaktlinser] Kontaktlinser: {{Kontaktlinser: velfungerende | ny tilpasning ønskes}}.
 
 Konklusion: {{Konklusion: Stationær keratokonus | Progredierende keratokonus}} {{Øje}}.
@@ -940,6 +943,9 @@ Visus: OD {{Visus OD}}, OS {{Visus OS}} {{Korrektion: med egen korrektion | med 
 Tomografi: Kmax OD {{Kmax OD}} D, OS {{Kmax OS}} D. Tyndeste punkt OD {{Tyndeste OD}} µm, OS {{Tyndeste OS}} µm.
 Udvikling siden sidst: OD {{Udvikling OD: stationær | progression}}, OS {{Udvikling OS: stationær | progression}}.
 {{>Spaltelampe}}
+?[!Spaltelampe§Forskellige fund OD/OS] Keratokonustegn OU: {{Vogts striae: Ingen Vogts striae* | Vogts striae}}. {{Fleischer-ring: ingen Fleischer-ring* | Fleischer-ring | partiel Fleischer-ring}}. {{Makulering: ingen makulering* | apikal makulering | subepitelial makulering | makulering efter crosslinking}}.
+?[Spaltelampe§Forskellige fund OD/OS] Keratokonustegn OD: {{Vogts striae OD: Ingen Vogts striae* | Vogts striae}}. {{Fleischer-ring OD: ingen Fleischer-ring* | Fleischer-ring | partiel Fleischer-ring}}. {{Makulering OD: ingen makulering* | apikal makulering | subepitelial makulering | makulering efter crosslinking}}.
+?[Spaltelampe§Forskellige fund OD/OS] Keratokonustegn OS: {{Vogts striae OS: Ingen Vogts striae* | Vogts striae}}. {{Fleischer-ring OS: ingen Fleischer-ring* | Fleischer-ring | partiel Fleischer-ring}}. {{Makulering OS: ingen makulering* | apikal makulering | subepitelial makulering | makulering efter crosslinking}}.
 ?[Kontaktlinser] Kontaktlinsetilpasning: {{Linsetilpasning: velcentreret og velfungerende | decentreret | ny tilpasning ønskes}}.
 
 Konklusion: {{Konklusion: Stationær keratokonus | Progredierende keratokonus | Stationær keratokonus efter crosslinking | Progression trods crosslinking}} {{Øje}}.
@@ -998,7 +1004,7 @@ const LSEED={
 'Tidligere sygdom':{o:["diabetes type 1", "diabetes type 2", "hypertension", "iskæmisk hjertesygdom", "apopleksi", "atopisk eksem", "astma", "rosacea", "reumatoid artritis", "Sjögrens syndrom", "anden autoimmun sygdom", "dissemineret sklerose", "søvnapnø", "Downs syndrom", "kræftsygdom"],sub:{},subm:{}},
 'OCT-fund':{o:['tør makula','let restvæske','intraretinal væske','subretinal væske','pigmentepitelløsning'],sub:{},subm:{}},
 };
-const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=30,SEP='›';
+const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=31,SEP='›';
 const cleanF=s=>String(s).split('/').map(x=>x.trim()).filter(Boolean).join('/');
 const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
 const obj=(o,f,m)=>Object.fromEntries(Object.entries(isObj(o)?o:{}).filter(([,v])=>f(v)).map(([k,v])=>[k,m(v)]));
@@ -1804,6 +1810,7 @@ if(!fresh&&+ls(VKEY,0)<27){for(const t of T)t.body=t.body.split('Tidligere øjen
 if(!fresh&&+ls(VKEY,0)<28){if(!T.some(t=>t.id==='o46')){const x=SEED.find(y=>y.id==='o46');if(x)T.push(fix(structuredClone(x)))}for(const t of T)if(t.folder)FD.add(t.cat+'|'+t.folder);save()}
 if(!fresh&&+ls(VKEY,0)<29){const o=T.find(t=>t.id==='o46');if(o&&!o.body.includes('Ingen tidligere crosslinking'))o.body=o.body.replace('?[Tidligere CXL] ','?[!Tidligere CXL] Ingen tidligere crosslinking.\n?[Tidligere CXL] ');save()}
 if(!fresh&&+ls(VKEY,0)<30){const o=T.find(t=>t.id==='o46');if(o&&!o.body.includes('{{Crosslinking:'))o.body=o.body.replace(/(\?\[!Tidligere CXL\][^\n]*\n)?\?\[Tidligere CXL\][^\n]*\n\?\[Tidligere CXL andet øje\][^\n]*\n/,`?[Crosslinking!=Tidligere crosslinking] {{Crosslinking: Ingen tidligere crosslinking* | Tidligere crosslinking}}.\n?[Crosslinking=Tidligere crosslinking] {{Crosslinking}} {{CXL øje: OD | OS | OU}} {{CXL dato: %siden}}.\n?[Crosslinking=Tidligere crosslinking]?[Andet øje anden dato] Tidligere crosslinking {{CXL øje 2: OD | OS}} {{CXL dato 2: %siden}}.\n`);save()}
+if(!fresh&&+ls(VKEY,0)<31){for(const t of T)if((t.id==='o23'||t.id==='o46')&&!t.body.includes('Keratokonustegn')&&t.body.includes('{{>Spaltelampe}}\n'))t.body=t.body.replace('{{>Spaltelampe}}\n',`{{>Spaltelampe}}\n?[!Spaltelampe§Forskellige fund OD/OS] Keratokonustegn OU: {{Vogts striae: Ingen Vogts striae* | Vogts striae}}. {{Fleischer-ring: ingen Fleischer-ring* | Fleischer-ring | partiel Fleischer-ring}}. {{Makulering: ingen makulering* | apikal makulering | subepitelial makulering | makulering efter crosslinking}}.\n?[Spaltelampe§Forskellige fund OD/OS] Keratokonustegn OD: {{Vogts striae OD: Ingen Vogts striae* | Vogts striae}}. {{Fleischer-ring OD: ingen Fleischer-ring* | Fleischer-ring | partiel Fleischer-ring}}. {{Makulering OD: ingen makulering* | apikal makulering | subepitelial makulering | makulering efter crosslinking}}.\n?[Spaltelampe§Forskellige fund OD/OS] Keratokonustegn OS: {{Vogts striae OS: Ingen Vogts striae* | Vogts striae}}. {{Fleischer-ring OS: ingen Fleischer-ring* | Fleischer-ring | partiel Fleischer-ring}}. {{Makulering OS: ingen makulering* | apikal makulering | subepitelial makulering | makulering efter crosslinking}}.\n`);save()}
 try{localStorage.setItem(VKEY,VER)}catch(e){}
 
 {const v=document.querySelector('meta[name=makro-build]')?.content;if(v&&$('bver'))$('bver').textContent='Version '+v+'.'}
