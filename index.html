@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Makro</title>
 <meta name="theme-color" content="#0f3b4c">
-<meta name="makro-build" content="2026-12-21.1">
+<meta name="makro-build" content="2026-12-21.2">
 <script>/* installable app: only on the GitHub Pages copy, where manifest.webmanifest, sw.js and icons/ sit beside this page */
 if(/\.github\.io$/.test(location.hostname)){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png'],['icon','icons/icon-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}
   for(const [n,c] of [['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-title','Makro'],['apple-mobile-web-app-status-bar-style','black-translucent']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}
@@ -1139,6 +1139,7 @@ const val=n=>{const v=vals[n];if(!v)return'';if(v.dx)return v.dx.map((x,j)=>{con
 const PROPER=/^(Fuchs|Descemet|Mohs|Malyugin|Cionni|Yamane|Vogt|Fleischer|Khodadoust|Seidel|Nd:YAG)/;
 const lc=x=>/^[A-ZÆØÅ][a-zæøå]/.test(x)&&!PROPER.test(x)?x[0].toLowerCase()+x.slice(1):x;
 const uc=x=>x?x[0].toUpperCase()+x.slice(1):x;
+const ABBR=/(?:^|[\s(])(?:pga|vedr|fx|f\.eks|evt|ca|inkl|ekskl|dvs|bl\.a|mht|jf|ift|ifm|iflg|hhv|ang|bla|mv|osv|kl|nr|ved ca)\.\s+$/i;
 function build(t,html){
   const out=[];follow(t);OMX=new Set();
   DEFM=new Map([...parse(full(t))].map(([n,f])=>[n,f.def]));DATEM=new Map([...parse(full(t))].filter(([,f])=>f.date).map(([n,f])=>[n,f.date]));REFM=new Map([...parse(full(t))].filter(([,f])=>f.ref).map(([n,f])=>[n,f.ref]));
@@ -1154,7 +1155,8 @@ function build(t,html){
     for(const x of ln.matchAll(RX)){
       s+=html?esc(ln.slice(last,x.index)):ln.slice(last,x.index);last=x.index+x[0].length;
       const pp=pf(x[1]),name=pp.name;let v=isToday(name)?today():val(name);
-      if(/(^|[.!?]\s+)$/.test(ln.slice(0,x.index)))v=uc(v);
+      /* a new sentence starts in upper case, but not after an abbreviation such as pga., vedr. or fx: there the sentence goes on in lower case */
+      {const pre=ln.slice(0,x.index);if(ABBR.test(pre))v=lc(v);else if(/(^|[.!?]\s+)$/.test(pre))v=uc(v)}
       if(pp.rx){s=s.replace(/\s+$/,'')+(s.trim()?'\n':'');s+=html?v.split('\n').map(r=>`<span class="v">${esc(r)}</span>`).join('\n'):v;continue}
       s+=html?(v?`<span class="v">${esc(v)}</span>`:`<mark>${esc(name)}</mark>`):(v||'___');
       if(v.endsWith('.')&&ln[last]==='.')last++;
