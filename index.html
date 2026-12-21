@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Makro</title>
 <meta name="theme-color" content="#0f3b4c">
-<meta name="makro-build" content="2026-12-21.6">
+<meta name="makro-build" content="2026-12-21.7">
 <script>/* installable app: only on the GitHub Pages copy, where manifest.webmanifest, sw.js and icons/ sit beside this page */
 if(/\.github\.io$/.test(location.hostname)){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png'],['icon','icons/icon-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}
   for(const [n,c] of [['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-title','Makro'],['apple-mobile-web-app-status-bar-style','black-translucent']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}
@@ -929,9 +929,9 @@ Konklusion: {{Konklusion: Kontaktlinserelateret keratitis | Sterile kontaktlinse
 Kontaktlinsepause indtil {{Linsepause: næste kontrol | fuldstændig opheling | videre aftale}}. Informeret om linsehygiejne.`},
 {id:'o46',cat:'Kontrol',folder:'Cornea',title:'Keratokonus – kontrol med CXL og RGP',tags:'keratokonus, crosslinking, CXL, RGP, hårde kontaktlinser, tomografi, Kmax, progression',fav:false,uses:0,body:`Keratokonuskontrol {{i dag}}
 Indledning: {{Indledning: Planlagt kontrol | Ekstra kontrol}} af keratokonus {{Øje: OD | OS | OU}}.
-?[!Tidligere CXL] Ingen tidligere crosslinking.
-?[Tidligere CXL] Tidligere crosslinking {{CXL øje: OD | OS | OU}} {{CXL dato: %siden}}.
-?[Tidligere CXL andet øje] Tidligere crosslinking {{CXL øje 2: OD | OS}} {{CXL dato 2: %siden}}.
+?[Crosslinking!=Tidligere crosslinking] {{Crosslinking: Ingen tidligere crosslinking* | Tidligere crosslinking}}.
+?[Crosslinking=Tidligere crosslinking] {{Crosslinking}} {{CXL øje: OD | OS | OU}} {{CXL dato: %siden}}.
+?[Crosslinking=Tidligere crosslinking]?[Andet øje anden dato] Tidligere crosslinking {{CXL øje 2: OD | OS}} {{CXL dato 2: %siden}}.
 ?[RGP-kontaktlinser] Bruger RGP-kontaktlinser {{RGP øje: OD | OS | OU}}. Linserne er {{Seponering: seponeret 1 uge | seponeret 2 uger | seponeret 3 uger | seponeret 4 uger | ikke seponeret}} før undersøgelsen.
 {{Overskrift: Siden sidst* | Anamnese}}: {{Forløb+: uændret syn | synsfald | øget lysfølsomhed | problemer med kontaktlinserne | gnider øjnene}}.
 
@@ -998,7 +998,7 @@ const LSEED={
 'Tidligere sygdom':{o:["diabetes type 1", "diabetes type 2", "hypertension", "iskæmisk hjertesygdom", "apopleksi", "atopisk eksem", "astma", "rosacea", "reumatoid artritis", "Sjögrens syndrom", "anden autoimmun sygdom", "dissemineret sklerose", "søvnapnø", "Downs syndrom", "kræftsygdom"],sub:{},subm:{}},
 'OCT-fund':{o:['tør makula','let restvæske','intraretinal væske','subretinal væske','pigmentepitelløsning'],sub:{},subm:{}},
 };
-const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=29,SEP='›';
+const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=30,SEP='›';
 const cleanF=s=>String(s).split('/').map(x=>x.trim()).filter(Boolean).join('/');
 const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
 const obj=(o,f,m)=>Object.fromEntries(Object.entries(isObj(o)?o:{}).filter(([,v])=>f(v)).map(([k,v])=>[k,m(v)]));
@@ -1803,6 +1803,7 @@ if(!fresh&&+ls(VKEY,0)<27){for(const t of T)t.body=t.body.split('Tidligere øjen
 /* new template: keratoconus control with earlier crosslinking and RGP lenses */
 if(!fresh&&+ls(VKEY,0)<28){if(!T.some(t=>t.id==='o46')){const x=SEED.find(y=>y.id==='o46');if(x)T.push(fix(structuredClone(x)))}for(const t of T)if(t.folder)FD.add(t.cat+'|'+t.folder);save()}
 if(!fresh&&+ls(VKEY,0)<29){const o=T.find(t=>t.id==='o46');if(o&&!o.body.includes('Ingen tidligere crosslinking'))o.body=o.body.replace('?[Tidligere CXL] ','?[!Tidligere CXL] Ingen tidligere crosslinking.\n?[Tidligere CXL] ');save()}
+if(!fresh&&+ls(VKEY,0)<30){const o=T.find(t=>t.id==='o46');if(o&&!o.body.includes('{{Crosslinking:'))o.body=o.body.replace(/(\?\[!Tidligere CXL\][^\n]*\n)?\?\[Tidligere CXL\][^\n]*\n\?\[Tidligere CXL andet øje\][^\n]*\n/,`?[Crosslinking!=Tidligere crosslinking] {{Crosslinking: Ingen tidligere crosslinking* | Tidligere crosslinking}}.\n?[Crosslinking=Tidligere crosslinking] {{Crosslinking}} {{CXL øje: OD | OS | OU}} {{CXL dato: %siden}}.\n?[Crosslinking=Tidligere crosslinking]?[Andet øje anden dato] Tidligere crosslinking {{CXL øje 2: OD | OS}} {{CXL dato 2: %siden}}.\n`);save()}
 try{localStorage.setItem(VKEY,VER)}catch(e){}
 
 {const v=document.querySelector('meta[name=makro-build]')?.content;if(v&&$('bver'))$('bver').textContent='Version '+v+'.'}
