@@ -6,7 +6,7 @@
 <title>Makro</title>
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1f28" media="(prefers-color-scheme: dark)">
-<meta name="makro-build" content="2026-12-22.3">
+<meta name="makro-build" content="2026-12-22.4">
 <script>/* installable app: only on the GitHub Pages copy, where manifest.webmanifest, sw.js and icons/ sit beside this page */
 if(/\.github\.io$/.test(location.hostname)){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png'],['icon','icons/icon-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}
   for(const [n,c] of [['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-title','Makro'],['apple-mobile-web-app-status-bar-style','default']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}
@@ -342,6 +342,19 @@ En linje der starter med <code>?[Rygning]</code> er et afsnit, du slår til og f
 <script>
 {
 const CATS=['Forundersøgelse','Kontrol','Injektion','Præoperativ','Operation','Postoperativ','Akut','Biopsisvar','Telefon','Administrativt','Byggeklodser','Andet'];
+/* crosslinking: the two protocols of the department; CXLO is the earlier wording, replaced in saved templates */
+const CXLP=`Protokol: {{Protokol: Accelereret protokol | Dresden-protokol}}.
+Epitel fjernet i {{Abrasio: 8 mm | 9 mm}} diameter.
+?[Protokol=Accelereret protokol] Riboflavin {{Riboflavin: 0,1% hypo-osmolær | 0,1% iso-osmolær}} dryppet på cornea i {{Riboflavin, virketid: 10 min | 20 min | 30 min}} før bestråling.
+?[Protokol=Dresden-protokol] Riboflavin {{Riboflavin}} dryppet på cornea i 30 min før bestråling.
+?[Pachymetri før bestråling] Pachymetri før bestråling: {{Pachymetri}} µm
+?[Protokol=Accelereret protokol] UVA-bestråling {{Bestråling: 9 mW/cm² i 10 min (5,4 J/cm²)* | 18 mW/cm² i 5 min (5,4 J/cm²)}}.
+?[Protokol=Dresden-protokol] UVA-bestråling 3 mW/cm² i 30 min (5,4 J/cm²).
+`,CXLO=`Protokol: {{Protokol: epitel fjernet, standard (3 mW/cm² i 30 min) | epitel fjernet, accelereret (9 mW/cm² i 10 min) | epitel bevaret}}
+?[Abrasio] Epitel fjernet i {{Abrasio: 8 mm | 9 mm}} diameter.
+Riboflavin {{Riboflavin: 0,1 % iso-osmolær | 0,1 % hypo-osmolær}} i {{Indsugning: 30 min | 20 min}}.
+?[Pachymetri før bestråling] Pachymetri før bestråling: {{Pachymetri}} µm
+`;
 const SEED=[
 {id:'o1',folder:'Katarakt',cat:'Forundersøgelse',title:'Katarakt – forundersøgelse',tags:'grå stær, cataract, phaco, biometri',fav:true,uses:0,body:`Forundersøgelse {{i dag}} – katarakt
 {{=Plan: Opskrives til operation}}
@@ -637,17 +650,13 @@ Forkammer: {{Forkammer: dannet, tæt sår | viskoelastika udskiftet}}
 
 Komplikationer: {{Komplikationer+: ingen* | suprachoroidal blødning | iristraume | linseskade}}
 {{>Plan}}`},
-{id:'o21',cat:'Operation',folder:'Cornea',title:'Crosslinking af cornea',tags:'CXL, keratokonus, riboflavin, UV',fav:false,uses:0,body:`Operation {{i dag}}: Crosslinking af cornea {{Øje: OD | OS}}
+{id:'o21',cat:'Operation',folder:'Cornea',title:'Crosslinking af cornea',tags:'CXL, keratokonus, riboflavin, UV, Dresden, accelereret',fav:false,uses:0,body:`Operation {{i dag}}: Crosslinking af cornea {{Øje: OD | OS}}
 {{=Plan: Kontrol}}
 Indikation: Progredierende keratokonus. Kmax {{Kmax}} D, tyndeste punkt {{Tyndeste punkt}} µm.
 Anæstesi: Topikal.
 
 Operationsbeskrivelse:
-Protokol: {{Protokol: epitel fjernet, standard (3 mW/cm² i 30 min) | epitel fjernet, accelereret (9 mW/cm² i 10 min) | epitel bevaret}}
-?[Abrasio] Epitel fjernet i {{Abrasio: 8 mm | 9 mm}} diameter.
-Riboflavin {{Riboflavin: 0,1 % iso-osmolær | 0,1 % hypo-osmolær}} i {{Indsugning: 30 min | 20 min}}.
-?[Pachymetri før bestråling] Pachymetri før bestråling: {{Pachymetri}} µm
-Bandagekontaktlinse påsat.
+${CXLP}Bandagekontaktlinse påsat.
 
 Komplikationer: {{Komplikationer+: ingen* | for tynd cornea – hypo-osmolær riboflavin anvendt}}
 {{>Plan}}`},
@@ -1080,15 +1089,15 @@ const LSEED={
 'Periferi':{o:['overalt tilliggende uden huller eller rifter','med rift','med gitterdegeneration','med netløsning'],sub:{},subm:{}},
 'Plan':{o:['Dråber efter afdelingens standard','Kontrol','Kontrol hos praktiserende øjenlæge','Næste injektion','Observation','Behandling','Opskrives til operation','Operation som planlagt','Henvises til','Ses akut i dag','Ambulant tid bestilles','Afsluttes','Genhenvisning ved forværring','Patienten er informeret og indforstået med planen'],sub:{'Næste injektion':['om 4 uger','om 6 uger','om 8 uger','om 10 uger','om 12 uger','om 16 uger'],'Henvises til':['vitreoretinal kirurgi','plastikkirurgisk afdeling','Mohs-kirurgi','pakkeforløb','anden afdeling'],'Kontrol':['i morgen','dag 1','om 2–3 dage','om 1 uge', 'om 2 uger', 'om 4 uger', 'om 3 måneder', 'om 6 måneder', 'om 1 år'],'Kontrol hos praktiserende øjenlæge':['om 1 uge','om 2–4 uger', 'om 2 uger', 'om 4 uger', 'om 3 måneder', 'om 6 måneder', 'om 1 år'],'Observation':['uden behandling','med uændret behandling'],'Behandling':['fortsætter uændret','intensiveres','nedtrappes','opstartes'],'Afsluttes':['til praktiserende øjenlæge','til egen læge']},subm:{}},
 'Operationer':{o:['fakoemulsifikation med IOL-implantation','fakoemulsifikation med torisk IOL-implantation','DMEK','DMEK kombineret med kataraktoperation','DSAEK','perforerende keratoplastik','DALK','crosslinking','sekundær IOL-implantation','IOL-udskiftning','YAG-kapsulotomi','pterygiumexcision med konjunktivaltransplantat','amnionmembrantransplantation','ny luftinjektion (rebubbling)','stromal punktur','fototerapeutisk keratektomi','epiteldebridement','amnionmembran på cornea'],sub:{},subm:{}},
-'Præparater':{o:['Maxidex øjendråber (dexamethason 0,1%)','Pred Forte øjendråber (prednisolonacetat 1%)','FML Liquifilm øjendråber (fluorometholon 0,1%)','Lotemax øjendråber (loteprednol 0,5%)','Tobradex øjendråber (dexamethason og tobramycin)','Kloramfenikol DAK øjendråber (kloramfenikol 0,5%)','Vigamox øjendråber (moxifloxacin 0,5%)','Nevanac øjendråber (nepafenac 0,1%)','Acular øjendråber (ketorolac 0,5%)','Minims Cyclopentolat øjendråber (cyclopentolat 1%)','Minims Atropin øjendråber (atropin 1%)','Natriumklorid 5% øjendråber','Natriumklorid 5% øjensalve','Zovirax øjensalve (aciclovir 3%)','Ciloxan øjensalve (ciprofloxacin 0,3%)','Kloramfenikol DAK øjensalve (kloramfenikol 1%)','Gentamicin øjensalve (gentamicin 0,3%)','Neutral øjensalve','Ikervis øjendråber (ciclosporin 0,1%)','Timosan øjendråber (timolol 0,5%)','Xalatan øjendråber (latanoprost 0,005%)','Yellox øjendråber (bromfenac 0,09%)','Mydriacyl øjendråber (tropicamid 1%)','Minims Phenylephrin øjendråber (phenylephrin 10%)','PHMB 0,02% øjendråber (sygehusapotek)','Klorhexidin 0,02% øjendråber (sygehusapotek)','Fugtende øjendråber uden konserveringsmiddel'],
-  sub:{'Maxidex øjendråber (dexamethason 0,1%)':['1 dråbe 4 gange dagligt'],'Pred Forte øjendråber (prednisolonacetat 1%)':['1 dråbe 4 gange dagligt'],'FML Liquifilm øjendråber (fluorometholon 0,1%)':['1 dråbe 2 gange dagligt'],'Lotemax øjendråber (loteprednol 0,5%)':['1 dråbe 4 gange dagligt'],'Tobradex øjendråber (dexamethason og tobramycin)':['1 dråbe 4 gange dagligt'],'Kloramfenikol DAK øjendråber (kloramfenikol 0,5%)':['1 dråbe 4 gange dagligt'],'Vigamox øjendråber (moxifloxacin 0,5%)':['1 dråbe 3 gange dagligt'],'Nevanac øjendråber (nepafenac 0,1%)':['1 dråbe 3 gange dagligt'],'Acular øjendråber (ketorolac 0,5%)':['1 dråbe 3 gange dagligt'],'Minims Cyclopentolat øjendråber (cyclopentolat 1%)':['1 dråbe 2 gange dagligt'],'Minims Atropin øjendråber (atropin 1%)':['1 dråbe 1 gang dagligt'],'Natriumklorid 5% øjendråber':['1 dråbe 4 gange dagligt'],'Natriumklorid 5% øjensalve':['til natten'],'Zovirax øjensalve (aciclovir 3%)':['5 gange dagligt'],'Ciloxan øjensalve (ciprofloxacin 0,3%)':['3 gange dagligt'],'Kloramfenikol DAK øjensalve (kloramfenikol 1%)':['3 gange dagligt','til natten'],'Gentamicin øjensalve (gentamicin 0,3%)':['3 gange dagligt'],'Neutral øjensalve':['til natten'],'Ikervis øjendråber (ciclosporin 0,1%)':['1 dråbe til natten'],'Timosan øjendråber (timolol 0,5%)':['1 dråbe 2 gange dagligt'],'Xalatan øjendråber (latanoprost 0,005%)':['1 dråbe til natten'],'Yellox øjendråber (bromfenac 0,09%)':['1 dråbe 2 gange dagligt'],'Mydriacyl øjendråber (tropicamid 1%)':['1 dråbe 3 gange med 10 minutters interval før operationen'],'Minims Phenylephrin øjendråber (phenylephrin 10%)':['1 dråbe 3 gange med 10 minutters interval før operationen'],'Fugtende øjendråber uden konserveringsmiddel':['1 dråbe efter behov']},subm:{}},
+'Præparater':{o:['Maxidex øjendråber (dexamethason 0,1%)','Pred Forte øjendråber (prednisolonacetat 1%)','FML Liquifilm øjendråber (fluorometholon 0,1%)','Lotemax øjendråber (loteprednol 0,5%)','Tobradex øjendråber (dexamethason og tobramycin)','Kloramfenikol DAK øjendråber (kloramfenikol 0,5%)','Vigamox øjendråber (moxifloxacin 0,5%)','Nevanac øjendråber (nepafenac 0,1%)','Acular øjendråber (ketorolac 0,5%)','Minims Cyclopentolat øjendråber (cyclopentolat 1%)','Minims Atropin øjendråber (atropin 1%)','Natriumklorid 5% øjendråber','Natriumklorid 5% øjensalve','Zovirax øjensalve (aciclovir 3%)','Ciloxan øjensalve (ciprofloxacin 0,3%)','Kloramfenikol DAK øjensalve (kloramfenikol 1%)','Gentamicin øjensalve (gentamicin 0,3%)','Neutral øjensalve','Ultracortenol øjensalve (prednisolonpivalat 0,5%)','Ikervis øjendråber (ciclosporin 0,1%)','Timosan øjendråber (timolol 0,5%)','Xalatan øjendråber (latanoprost 0,005%)','Yellox øjendråber (bromfenac 0,09%)','Mydriacyl øjendråber (tropicamid 1%)','Minims Phenylephrin øjendråber (phenylephrin 10%)','PHMB 0,02% øjendråber (sygehusapotek)','Klorhexidin 0,02% øjendråber (sygehusapotek)','Fugtende øjendråber uden konserveringsmiddel'],
+  sub:{'Maxidex øjendråber (dexamethason 0,1%)':['1 dråbe 4 gange dagligt'],'Pred Forte øjendråber (prednisolonacetat 1%)':['1 dråbe 4 gange dagligt'],'FML Liquifilm øjendråber (fluorometholon 0,1%)':['1 dråbe 2 gange dagligt'],'Lotemax øjendråber (loteprednol 0,5%)':['1 dråbe 4 gange dagligt'],'Tobradex øjendråber (dexamethason og tobramycin)':['1 dråbe 4 gange dagligt'],'Kloramfenikol DAK øjendråber (kloramfenikol 0,5%)':['1 dråbe 4 gange dagligt'],'Vigamox øjendråber (moxifloxacin 0,5%)':['1 dråbe 3 gange dagligt'],'Nevanac øjendråber (nepafenac 0,1%)':['1 dråbe 3 gange dagligt'],'Acular øjendråber (ketorolac 0,5%)':['1 dråbe 3 gange dagligt'],'Minims Cyclopentolat øjendråber (cyclopentolat 1%)':['1 dråbe 2 gange dagligt'],'Minims Atropin øjendråber (atropin 1%)':['1 dråbe 1 gang dagligt'],'Natriumklorid 5% øjendråber':['1 dråbe 4 gange dagligt'],'Natriumklorid 5% øjensalve':['til natten'],'Zovirax øjensalve (aciclovir 3%)':['5 gange dagligt'],'Ciloxan øjensalve (ciprofloxacin 0,3%)':['3 gange dagligt'],'Kloramfenikol DAK øjensalve (kloramfenikol 1%)':['3 gange dagligt','til natten'],'Gentamicin øjensalve (gentamicin 0,3%)':['3 gange dagligt'],'Neutral øjensalve':['til natten'],'Ultracortenol øjensalve (prednisolonpivalat 0,5%)':['3 gange dagligt','2 gange dagligt'],'Ikervis øjendråber (ciclosporin 0,1%)':['1 dråbe til natten'],'Timosan øjendråber (timolol 0,5%)':['1 dråbe 2 gange dagligt'],'Xalatan øjendråber (latanoprost 0,005%)':['1 dråbe til natten'],'Yellox øjendråber (bromfenac 0,09%)':['1 dråbe 2 gange dagligt'],'Mydriacyl øjendråber (tropicamid 1%)':['1 dråbe 3 gange med 10 minutters interval før operationen'],'Minims Phenylephrin øjendråber (phenylephrin 10%)':['1 dråbe 3 gange med 10 minutters interval før operationen'],'Fugtende øjendråber uden konserveringsmiddel':['1 dråbe efter behov']},subm:{}},
 'Dosering':{o:['1 dråbe 1 gang dagligt','1 dråbe 2 gange dagligt','1 dråbe 3 gange dagligt','1 dråbe 4 gange dagligt','1 dråbe 6 gange dagligt','1 dråbe hver 2. time i vågen tid','1 dråbe hver time i vågen tid','1 dråbe til natten','1 dråbe efter behov','1 dråbe 3 gange med 10 minutters interval før operationen','5 gange dagligt','til natten'],sub:{},subm:{}},
 'Varighed':{o:['på operationsdagen','fra 3 dage før operationen','i 1 uge','i 2 uger','i 3 uger','i 4 uger','i 6 uger','i 3 måneder','indtil næste kontrol','som fast behandling','herefter nedtrapning med 1 dråbe hver uge','pauseres','seponeres'],sub:{},subm:{}},
 'Diagnosekoder':{o:[],sub:{},subm:{}},
 'Tidligere sygdom':{o:["diabetes type 1", "diabetes type 2", "hypertension", "iskæmisk hjertesygdom", "apopleksi", "atopisk eksem", "astma", "rosacea", "reumatoid artritis", "Sjögrens syndrom", "anden autoimmun sygdom", "dissemineret sklerose", "søvnapnø", "Downs syndrom", "kræftsygdom"],sub:{},subm:{}},
 'OCT-fund':{o:['tør makula','let restvæske','intraretinal væske','subretinal væske','pigmentepitelløsning'],sub:{},subm:{}},
 };
-const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=37,SEP='›';
+const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=38,SEP='›';
 const cleanF=s=>String(s).split('/').map(x=>x.trim()).filter(Boolean).join('/');
 const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
 const obj=(o,f,m)=>Object.fromEntries(Object.entries(isObj(o)?o:{}).filter(([,v])=>f(v)).map(([k,v])=>[k,m(v)]));
@@ -1104,6 +1113,11 @@ function load(){
   fresh=true;old=structuredClone(SEED);try{old.push(...(ls('makro.v1',[])||[]).filter(t=>String(t.id).startsWith('t')))}catch(e){}
   return old.map(fix);
 }
+const coll=(a,b)=>a.localeCompare(b,'da',{numeric:true});
+/* lists that are looked up by name stand in alphabetical order. Findings keep the normal finding first. A list that is in order stays so when a choice is added */
+const AZ=['Anti-VEGF','Keratitis-behandling','Operationer','Præparater','Tidligere sygdom'],inAZ=a=>a.length>2&&a.every((x,i)=>!i||coll(a[i-1],x)<=0);
+const put=(a,x)=>inAZ(a)?[...a,x].sort(coll):[...a,x];
+for(const k of AZ)LSEED[k].o.sort(coll);
 let T=load(),L=Object.fromEntries(Object.entries(ls(LKEY,null)??structuredClone(LSEED)).map(([k,v])=>[k,fixL(v)]));
 let FD=new Set(ls(DKEY,[]).map(String)),fold=new Set(ls(FKEY,[]).map(String));
 for(const t of T)if(t.folder)FD.add(t.cat+'|'+t.folder);
@@ -1113,7 +1127,6 @@ const saveL=()=>{try{localStorage.setItem(LKEY,JSON.stringify(L))}catch(e){}};
 const saveFD=()=>{try{localStorage.setItem(DKEY,JSON.stringify([...FD]));localStorage.setItem(FKEY,JSON.stringify([...fold]))}catch(e){}};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const coll=(a,b)=>a.localeCompare(b,'da',{numeric:true});
 const split=k=>{const i=k.indexOf('|');return[k.slice(0,i),k.slice(i+1)]};
 const label=k=>{const [c,p]=split(k);return [c,...(p?p.split('/'):[])].join(' › ')};
 const today=()=>{const d=new Date();return `${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`};
@@ -1398,6 +1411,7 @@ function rowHtml(t,n,p,extra=''){
     if(renaming&&renaming.n===n&&renaming.p===p&&renaming.x===x)return `<input class="addin" id="renin" value="${esc(x)}" aria-label="Nyt navn for ${esc(x)}">`;
     return `<span class="cw"><button class="chip${a.includes(x)?' on':''}${optsAt(t,n,kp).length?' has':''}${dfl.includes(x)?' def':''}"${dfl.includes(x)?' title="Standardvalg"':''} data-r="${r}" data-k="${k}" aria-pressed="${a.includes(x)}">${esc(x)}</button>${editOpts?`<button class="eb" data-rn="${r}" data-k="${k}" aria-label="Omdøb ${esc(x)}" title="Omdøb">✎</button><button class="eb x" data-dr="${r}" data-k="${k}" aria-label="Slet ${esc(x)}" title="Slet">×</button>`:''}</span>`}).join('');
   h+=isAdd(n,p)?`<input class="addin" id="addin" placeholder="Nyt valg – Enter gemmer" value="${p===''?esc(vals[n]?.t??''):''}">`:`<button class="chip add sm" data-ar="${r}" title="${p?'Nyt undervalg':'Nyt klikbart valg'}">${p?'+ undervalg':'+ valg'}</button>`;
+  if(editOpts&&o.length>1&&!inAZ(o))h+=`<button class="chip add sm" data-az="${r}" title="Sortér valgene alfabetisk">Sortér A–Å</button>`;
   h+=extra+'</div>';
   for(const x of a){if(!o.includes(x))continue;const kp=p?p+SEP+x:x,so=optsAt(t,n,kp),sm=multiAt(t,n,kp);
     if(!so.length&&!editOpts&&!isAdd(n,kp))continue;
@@ -1504,7 +1518,7 @@ function renderForm(){
   applyDefaults(t);follow(t);const fb=full(t);FL=[...parse(fb)];FI=new Map(FL.map(([n],i)=>[n,i]));autoPer(t);R=[];DEFM=new Map(FL.map(([n,f])=>[n,f.def]));FINDF=new Set();CARDF=new Map();build(t,false);
   let h=`<div class="ph"><div class="meta">${esc(label(t.cat+'|'+t.folder))}</div><h2>${esc(t.title)}</h2>
   <div class="acts"><button class="ib fav" id="fav" aria-pressed="${t.fav}">${t.fav?'★ Favorit':'☆ Favorit'}</button><button class="ib" id="var">Lav variant</button><button class="ib" id="edit">Rediger tekst</button><button class="ib eo${editOpts?' on':''}" id="eo">${editOpts?'✓ Færdig':'✎ Ret valg'}</button></div></div>`;
-  h+=editOpts?'<div class="editbar"><b>Ret valg:</b> ✎ omdøber og × sletter et valg. Vælg et valg for at give det undervalg. Felter med fælles valgliste ændres i alle skabeloner, der bruger listen.</div>'
+  h+=editOpts?'<div class="editbar"><b>Ret valg:</b> ✎ omdøber og × sletter et valg. Sortér A–Å ordner rækken alfabetisk. Vælg et valg for at give det undervalg. Felter med fælles valgliste ændres i alle skabeloner, der bruger listen.</div>'
     :'<p class="tip"><span class="dot"></span><span>Standardfund står allerede i notatet. Klik kun det, der afviger. Vælg under <i>Undersøgt</i>, om det er begge øjne eller kun ét. Klik på et gult ord i notatet for at udfylde det.</span></p>';
   const root={html:'',box:null},st=[root],top=()=>st[st.length-1],close=c=>{if(c.box){c.html+='</div>';c.box=null}};
   const its=layout(fb),done=new Set(),eu=eyeUse(t);let eyd=!eu;
@@ -1592,7 +1606,7 @@ async function copy(){
 function commitAdd(inp){
   if(!adding)return;const t=cur(),{n,p}=adding;adding=null;const x=cleanO(inp.value);
   if(x){const v=V(n),a=v.s[p]||[],multi=multiAt(t,n,p),o=optsAt(t,n,p);
-    if(!o.includes(x))writeOpts(t,n,p,[...o,x]);if(p===''&&cleanO(v.t)===x)v.t='';
+    if(!o.includes(x))writeOpts(t,n,p,put(o,x));if(p===''&&cleanO(v.t)===x)v.t='';
     if(!a.includes(x)){
       /* a new choice follows the chip rules: in findings it replaces the preset normal value, elsewhere choices add up and "ingen" excludes the rest */
       const def=p===''?defsOf(n):[],fnd=p===''&&FINDF.has(n),na=!multi?[x]:fnd?(def.includes(x)||same(a,def)?[x]:[...a.filter(y=>!def.includes(y)),x]):/^ingen\b/i.test(x)?[x]:[...a.filter(y=>!/^ingen\b/i.test(y)),x];
@@ -1611,6 +1625,7 @@ $('cats').onclick=e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c
 $('q').oninput=e=>{q=e.target.value;renderList();if(order.length&&!order.includes(sel))pick(order[0])};
 $('form').onclick=async e=>{
   const t=cur(),g=e.target;let b;
+  if(b=g.closest('[data-az]')){const {n,p,o}=R[b.dataset.az];writeOpts(t,n,p,[...o].sort(coll));renderForm();toast('Valgene er sorteret alfabetisk');return}
   if(b=g.closest('[data-dr]')){const {n,p,o}=R[b.dataset.dr],x=o[b.dataset.k],kp=p?p+SEP+x:x;
     writeOpts(t,n,p,o.filter(y=>y!==x));remapSubs(t,n,kp,null);const v=vals[n];if(v){v.s[p]=(v.s[p]||[]).filter(y=>y!==x);clearDesc(v,kp)}
     renderForm();toast(`“${x}” slettet`);return}
@@ -1639,7 +1654,7 @@ $('form').onclick=async e=>{
   if(b=g.closest('[data-dq]')){const [i,d]=b.dataset.dq.split('|'),n=FL[i][0];if(d){V(n).d=d;V(n).t='';txOpen.delete(n)}else if(vals[n])delete vals[n].d;renderForm();return}
   if(b=g.closest('[data-rxa]')){const n=FL[b.dataset.rxa][0];rxOpen=rxOpen===n?null:n;renderForm();return}
   if(b=g.closest('[data-rxd],[data-rxnew]')){const i=b.dataset.rxd?b.dataset.rxd.split('|')[0]:b.dataset.rxnew,[n,f]=FL[i],P=lst(f.rx);let d;
-    if(b.dataset.rxnew!==undefined){d=cleanO(await ask({title:'Nyt præparat',lab:'Navn, styrke og form – fx “Dexamethason 0,1% øjendråber”'})??'');if(!d)return;if(!P.o.includes(d)){P.o.push(d);saveL()}}
+    if(b.dataset.rxnew!==undefined){d=cleanO(await ask({title:'Nyt præparat',lab:'Navn, styrke og form – fx “Dexamethason 0,1% øjendråber”'})??'');if(!d)return;if(!P.o.includes(d)){P.o=put(P.o,d);saveL()}}
     else d=P.o[b.dataset.rxd.split('|')[1]];
     const eye=(vals['Øje']?.s['']||[]).find(x=>EYES.includes(x))||'',v=V(n);(v.rx??=[]).push({d,e:eye,f:(P.sub[d]||[])[0]||'',v:'',x:''});rxOpen=null;rxE=n+'#'+(v.rx.length-1)+'#0';renderForm();return}
   if(b=g.closest('[data-rxe]')){const [i,j,e]=b.dataset.rxe.split('|'),r=vals[FL[i][0]].rx[j];r.e=r.e===e?'':e;renderForm();return}
@@ -1696,6 +1711,7 @@ function chipMenu(r,k,x,y){const t=cur(),{n,p,o}=R[r],v=o[k],kp=p?p+SEP+v:v,src_
   menu(x,y,[
     {l:`Omdøb “${v}”`,f:()=>{renaming={n,p,x:v};adding=null;renderForm()}},
     {l:'Tilføj undervalg',f:()=>{const s=V(n),a=s.s[p]||[];if(!a.includes(v)){if(!multiAt(t,n,p)){a.forEach(y=>clearDesc(s,p?p+SEP+y:y));s.s[p]=[v]}else s.s[p]=[...a,v]}adding={n,p:kp};renaming=null;renderForm()}},
+    ...(o.length>1?[{l:'Sortér alfabetisk',f:()=>{writeOpts(t,n,p,[...o].sort(coll));renderForm();toast('Valgene er sorteret alfabetisk')}}]:[]),
     {l:'Nyt valg i samme række',f:()=>{adding={n,p};renaming=null;renderForm()}},
     ...(p===''?[info(t,n).def.includes(v)?{l:'Fjern som standardvalg',f:()=>{setDefault(t,n,v,false);renderForm()}}:{l:'Sæt som standardvalg (forudvalgt)',f:()=>{setDefault(t,n,v,true);renderForm();toast(`“${v}” er nu forudvalgt`)}}]:[]),
     ...(k>0?[{l:'Flyt til venstre',f:()=>mv(-1)}]:[]),...(k<o.length-1?[{l:'Flyt til højre',f:()=>mv(1)}]:[]),
@@ -1762,7 +1778,7 @@ $('lTree').addEventListener('change',e=>{const g=e.target,l=L[LS];
   if(!y||y===x){g.value=x;return}if(a.includes(y)){toast('Valget findes allerede');g.value=x;return}
   a[g.dataset.k]=y;lRemap(l,p?p+SEP+x:x,p?p+SEP+y:y);if(p===''){RN={[x]:y};fixDefs(LS);RN=null;save()}saveL();renderLists();refresh();});
 $('lTree').addEventListener('keydown',e=>{const g=e.target;if(e.key!=='Enter')return;e.preventDefault();
-  if(g.dataset.la!==undefined){const l=L[LS],p=LR[g.dataset.la],y=cleanO(g.value);if(!y)return;const a=lItems(l,p);if(!a.includes(y))a.push(y);saveL();renderLists();refresh();
+  if(g.dataset.la!==undefined){const l=L[LS],p=LR[g.dataset.la],y=cleanO(g.value);if(!y)return;const a=lItems(l,p);if(!a.includes(y)){const z=put(a,y);a.splice(0,a.length,...z)}saveL();renderLists();refresh();
     [...$('lTree').querySelectorAll('.ladd')].find(x=>LR[x.dataset.la]===p)?.focus()}
   else g.blur()});
 $('lTree').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const l=L[LS],d=b.dataset,r=d.lu??d.ld??d.lc??d.lx;if(r===undefined)return;
@@ -2052,6 +2068,10 @@ if(!fresh&&+ls(VKEY,0)<34){const o=T.find(t=>t.id==='o31');if(o&&!o.body.include
 if(!fresh&&+ls(VKEY,0)<35){for(const t of T)if(eyeCat(t.cat))t.body=disDef(t.id,pairEye(t.body));save()}
 if(!fresh&&+ls(VKEY,0)<36){for(const t of T)if(t.id==='o8'||t.base==='o8')t.body=disDef('o8',t.body);save()}
 if(+ls(VKEY,0)<37){const P=L['Præparater'],n='Neutral øjensalve';if(P&&ls(LKEY,null)&&!P.o.includes(n)){const k=P.o.reduce((a,o,i)=>/øjensalve/i.test(o)?i:a,-1);P.o.splice(k<0?P.o.length:k+1,0,n);P.sub??={};P.sub[n]??=['til natten'];saveL()}}
+if(+ls(VKEY,0)<38){const has=!!ls(LKEY,null),P=L['Præparater'],n='Ultracortenol øjensalve (prednisolonpivalat 0,5%)';
+  if(has&&P&&!P.o.some(o=>/ultracortenol/i.test(o))){P.o.push(n);P.sub??={};P.sub[n]??=['3 gange dagligt','2 gange dagligt']}
+  for(const k of AZ)if(L[k])L[k].o=[...L[k].o].sort(coll);if(has)saveL();
+  if(!fresh){for(const t of T)if(t.body.includes('{{Indsugning')){t.body=t.body.includes(CXLO)?t.body.replace(CXLO,CXLP):t.body.replace(/ i \{\{Indsugning:([^}]*)\}\}/,' dryppet på cornea i {{Riboflavin, virketid:$1}} før bestråling')}save()}}
 try{localStorage.setItem(VKEY,VER)}catch(e){}
 
 {const v=document.querySelector('meta[name=makro-build]')?.content;if(v&&$('bver')){$('bver').textContent='Version '+v+'. ';if(window.makroCheck){const b=document.createElement('button');b.className='lnk';b.textContent='Søg efter opdatering';b.onclick=()=>makroCheck(true);$('bver').append(b)}}}
