@@ -6,7 +6,7 @@
 <title>Makro</title>
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1f28" media="(prefers-color-scheme: dark)">
-<meta name="makro-build" content="2026-12-22.7">
+<meta name="makro-build" content="2026-12-22.8">
 <script>/* installable app: only on the GitHub Pages copy, where manifest.webmanifest, sw.js and icons/ sit beside this page */
 if(/\.github\.io$/.test(location.hostname)){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png'],['icon','icons/icon-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}
   for(const [n,c] of [['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-title','Makro'],['apple-mobile-web-app-status-bar-style','default']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}
@@ -1316,7 +1316,9 @@ function rxStep(x){x=x.trim();if(!x)return null;let v='',m;const l=x.toLowerCase
 function rxReg(x){const a=x.replace(/, ?(?=(?:højst|maks|max)\b)/gi,' ').split(/\s*(?:[,;>→]|\b(?:derefter|herefter)\b)\s*/i).filter(Boolean).map(rxStep);return a.length&&a.every(Boolean)?a:null}
 const rxS=r=>{if(!Array.isArray(r.s)||!r.s.length){r.s=rxReg([r.f,r.v].filter(Boolean).join(' '))||[{f:r.f||'',v:r.v||''}]}return r.s};
 const rxTxt=r=>rxC(r,rxS(r).filter(z=>z.f||z.v).map((z,i)=>{const p=rxP(z.f);return (i===0&&p&&p.k!=='s'&&p.c===1?'1 dråbe ':'')+[z.f,z.v].filter(Boolean).join(' ')}).join(', derefter '));
-const rxLine=r=>[r.d,r.e,rxTxt(r)].filter(Boolean).join(' ')+(r.x?.trim()?', '+r.x.trim():'')+'.';
+/* with both eyes the highest number a day is stated per eye, so that it is not read as the total */
+const rxEye=r=>r.e==='OU'?rxTxt(r).replace(/(højst \d+ (?:dråber?|dosering(?:er)?) per døgn)(?! i hvert øje)/g,'$1 i hvert øje'):rxTxt(r);
+const rxLine=r=>[r.d,r.e,rxEye(r)].filter(Boolean).join(' ')+(r.x?.trim()?', '+r.x.trim():'')+'.';
 const rxDays=v=>{const m=(v||'').match(/^i (\d+) (dag|uge|måned)/);return m?m[1]*{dag:1,uge:7,'måned':30}[m[2]]:0};
 /* tapering: one time a day less for each step. From hourly drops the interval is lengthened first */
 const rxDown=p=>p.k==='h'?(p.n<1?{...p,n:1}:p.n<2?{...p,n:2}:{k:'x',n:p.n<3?6:p.n<4?5:4,c:p.c}):p.k==='x'&&p.n>1?{k:'x',n:p.n-1,c:p.c}:null;
