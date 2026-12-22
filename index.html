@@ -6,7 +6,7 @@
 <title>Makro</title>
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1f28" media="(prefers-color-scheme: dark)">
-<meta name="makro-build" content="2026-12-22.6">
+<meta name="makro-build" content="2026-12-22.7">
 <script>/* installable app: only on the GitHub Pages copy, where manifest.webmanifest, sw.js and icons/ sit beside this page */
 if(/\.github\.io$/.test(location.hostname)){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png'],['icon','icons/icon-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}
   for(const [n,c] of [['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-title','Makro'],['apple-mobile-web-app-status-bar-style','default']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}
@@ -294,7 +294,7 @@ dialog{border-radius:24px}.dh{background:none;color:var(--ink);font-size:24px;pa
 .rxs{border-top:1px solid var(--line);margin-top:8px}.rxs+.rxs{margin-top:0}.rxsh{display:flex;align-items:center}.rxst{flex:1;display:flex;gap:8px;align-items:center;border:0;background:none;text-align:left;min-height:42px;font-weight:600;font-size:14.5px;padding:4px 0}
 .rxst i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:var(--accs);color:var(--acc);display:grid;place-items:center;font-size:12px}.rxst em{font-style:normal;color:var(--mut);font-weight:500}
 .rxb{padding:0 0 12px}.rxk{grid-template-columns:92px minmax(0,1fr)}.rxr .seg.nm{max-width:100%;flex-wrap:wrap}.rxr .seg.nm button{min-width:38px;padding:5px 8px}
-.rxdu{display:inline-flex;gap:6px;align-items:center}.fc .rxdu input{width:58px;margin:0;text-align:center;padding:5px 6px;min-height:36px;border-radius:14px}
+.rxdu{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}.fc .rxdu input{width:58px;margin:0;text-align:center;padding:5px 6px;min-height:36px;border-radius:14px}
 .rxft{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;border-top:1px solid var(--line);padding-top:9px}.rxtp{display:inline-flex;gap:5px;align-items:center;font-size:13px;color:var(--mut)}.rxtot{font-size:12.5px;color:var(--mut);margin-top:7px}
 @media(max-width:680px){.rxk{grid-template-columns:minmax(0,1fr)}.rxl{padding-top:4px}}
 </style>
@@ -1289,12 +1289,13 @@ const SALVE=d=>/salve|\bgel\b/i.test(d||'');
 const salv=x=>x.replace(/^1 dråbe /,'').replace(/\b1 dråbe\b/g,'1 dosering').replace(/\b(\d+) dråber\b/g,'$1 doseringer');
 const rxC=(r,x)=>x&&SALVE(r.d)?salv(x):x;
 /* a regimen is one or more steps {f: how often, v: how long}. The text of a step is what is stored; rxP reads it, and also reads shorthand:
-   "4x", "h2" (hver 2. time), "h1 vågen", "nat", "pn", each with a duration such as 1u, 3d or 2m; steps are divided by a comma */
+   "4x", "h2" (hver 2. time), "h1 vågen", "nat", "pn", "pn max 6" (at most 6 drops in 24 hours), each with a duration such as 1u, 3d or 2m; steps are divided by a comma */
 const NUMW={en:1,anden:2,andet:2,tredje:3,fjerde:4,halve:.5};
 function rxP(x){x=x.trim().toLowerCase().replace(/\s+/g,' ');let c=1,m,w='',nt=false;
   if(m=x.match(/^(\d+) (?:dråber?|dosering(?:er)?) (?=\D|\d+ ?(?:x|g))/)){c=+m[1];x=x.slice(m[0].length)}
   if(/^(seponeres|seponer|sep|stop|ophør)$/.test(x))return {k:'s',c};
-  if(/^(pn|p\.n\.|ved behov|efter behov|behov)$/.test(x))return {k:'p',c};
+  if(m=x.match(/^(pn|p\.n\.|ved behov|efter behov|behov)(?:,? ?(?:højst|maks(?:imalt|\.)?|max\.?) ?(\d{1,2}) ?(dråber?|dosering(?:er)?|gange?|x)?(?: ?(?:\/|per|pr\.?|i|om) ?(?:døgnet|døgn|dagen|dag)| dagligt)?)?$/)){
+    const mx=m[2]?+m[2]*(/^(g|x)/.test(m[3]||'')?c:1):0;return m[2]&&(mx<1||mx>99)?null:{k:'p',c,mx}}
   if(/^(nat|til natten|aften|til nat)$/.test(x))return {k:'n',c};
   if(m=x.match(/^(.+?) ?(?:\+|og) ?(?:til )?nat(?:ten)?$/)){nt=true;x=m[1]}
   if(m=x.match(/^(.+?) ?(i vågen tid|vågen|vt|døgnet rundt|døgn|dr)$/)){w=/^(døgn|dr)/.test(m[2])?'døgnet rundt':'i vågen tid';x=m[1]}
@@ -1303,7 +1304,7 @@ function rxP(x){x=x.trim().toLowerCase().replace(/\s+/g,' ');let c=1,m,w='',nt=f
   if(m=x.match(/^(?:q|h|hver) ?(?:(\d+)\.? ?|(anden|andet|tredje|fjerde|halve) ?)?(?:t|h|time|timer)?$/)){const n=m[1]?+m[1]:m[2]?NUMW[m[2]]:1;return n>0&&n<=12?{k:'h',n,w,nt,c}:null}
   if((m=x.match(/^(\d{1,2})\.? ?(?:t|time|timer)$/))&&+m[1]>0&&+m[1]<=12)return {k:'h',n:+m[1],w,nt,c};
   return null}
-const rxF=m=>(m.c>1?m.c+' dråber ':'')+({x:()=>`${m.n} ${m.n===1?'gang':'gange'} dagligt`,h:()=>`hver ${m.n===.5?'halve ':m.n===1?'':m.n+'. '}time${m.w?' '+m.w:''}`,d:()=>`hver ${m.n}. dag`,n:()=>'til natten',p:()=>'efter behov',s:()=>'seponeres'}[m.k]())+(m.nt?' og til natten':'');
+const rxF=m=>(m.c>1?m.c+' dråber ':'')+({x:()=>`${m.n} ${m.n===1?'gang':'gange'} dagligt`,h:()=>`hver ${m.n===.5?'halve ':m.n===1?'':m.n+'. '}time${m.w?' '+m.w:''}`,d:()=>`hver ${m.n}. dag`,n:()=>'til natten',p:()=>'efter behov'+(m.mx?`, højst ${m.mx} ${m.mx===1?'dråbe':'dråber'} per døgn`:''),s:()=>'seponeres'}[m.k]())+(m.nt?' og til natten':'');
 const DUR={d:['dag','dage'],u:['uge','uger'],m:['måned','måneder']},DURX='(?:i |x ?)?(\\d{1,3}) ?(d|dage?|u|uger?|m|mdr?\\.?|måned(?:er)?)';
 const durF=(n,u)=>`i ${n} ${DUR[u][+n===1?0:1]}`;
 function rxStep(x){x=x.trim();if(!x)return null;let v='',m;const l=x.toLowerCase();
@@ -1312,7 +1313,7 @@ function rxStep(x){x=x.trim();if(!x)return null;let v='',m;const l=x.toLowerCase
   else if(m=l.match(/^(.*?) ?(som fast behandling|fast)$/))v='som fast behandling';
   else for(const o of lst('Varighed').o)if(l.endsWith(' '+o.toLowerCase())){m=[l,l.slice(0,-o.length-1)];v=o;break}
   const f=(m?m[1]:l).trim(),p=f?rxP(f):null;return p?{f:rxF(p),v}:!f&&v?{f:'',v}:null}
-function rxReg(x){const a=x.split(/\s*(?:[,;>→]|\b(?:derefter|herefter)\b)\s*/i).filter(Boolean).map(rxStep);return a.length&&a.every(Boolean)?a:null}
+function rxReg(x){const a=x.replace(/, ?(?=(?:højst|maks|max)\b)/gi,' ').split(/\s*(?:[,;>→]|\b(?:derefter|herefter)\b)\s*/i).filter(Boolean).map(rxStep);return a.length&&a.every(Boolean)?a:null}
 const rxS=r=>{if(!Array.isArray(r.s)||!r.s.length){r.s=rxReg([r.f,r.v].filter(Boolean).join(' '))||[{f:r.f||'',v:r.v||''}]}return r.s};
 const rxTxt=r=>rxC(r,rxS(r).filter(z=>z.f||z.v).map((z,i)=>{const p=rxP(z.f);return (i===0&&p&&p.k!=='s'&&p.c===1?'1 dråbe ':'')+[z.f,z.v].filter(Boolean).join(' ')}).join(', derefter '));
 const rxLine=r=>[r.d,r.e,rxTxt(r)].filter(Boolean).join(' ')+(r.x?.trim()?', '+r.x.trim():'')+'.';
@@ -1447,6 +1448,7 @@ function rxHtml(t,n,i,f){
         h+=`<div class="rxb"><div class="rxk"><span class="rxl">Gange dagligt</span><div><span class="seg nm">${[1,2,3,4,5,6,8].map(v=>b(v,p?.k==='x'&&p.n===v,s,'x',v)).join('')}</span></div></div>
         <div class="rxk"><span class="rxl">Hver … time</span><div class="chips"><span class="seg nm">${[[.5,'½'],[1,'1'],[2,'2'],[3,'3'],[4,'4']].map(([v,l])=>b(l,p?.k==='h'&&p.n===v,s,'h',v,v===.5?'Hver halve time':v===1?'Hver time':`Hver ${v}. time`)).join('')}</span>${p?.k==='h'?['i vågen tid','døgnet rundt'].map(w=>pill(w,p.w===w,s,'w',w)).join(''):''}</div></div>
         <div class="rxk"><span class="rxl">Andet</span><div class="chips">${pill(p&&'xhd'.includes(p.k)?'og til natten':'til natten',p?.k==='n'||!!p?.nt,s,'n',1)}${pill('hver 2. dag',p?.k==='d'&&p.n===2,s,'d',2)}${pill('efter behov',p?.k==='p',s,'p',1)}${sv?'':pill('2 dråber ad gangen',p?.c===2,s,'c',2)}${s?pill('seponeres',p?.k==='s',s,'s',1):''}${cu.map(([x,q])=>`<button class="chip${x===z.f?' on':''}" data-rxc="${a}|f|${q}|${s}" aria-pressed="${x===z.f}">${esc(x)}</button>`).join('')}<button class="chip add sm" data-rxn="${a}|f|${s}">+ valg</button></div></div>
+        ${p?.k==='p'?`<div class="rxk"><span class="rxl">Højst antal ${sv?'doseringer':'dråber'} per døgn</span><div class="chips"><span class="rxdu"><span class="seg nm">${[2,3,4,6,8,10,12].map(v=>b(v,p.mx===v,s,'mx',v,`Højst ${v} ${sv?'doseringer':'dråber'} per døgn`)).join('')}</span><input type="number" min="1" max="99" inputmode="numeric" data-rxmx="${a}|${s}" value="${p.mx||''}" aria-label="Højst antal ${sv?'doseringer':'dråber'} per døgn" placeholder="–"></span></div></div>`:''}
         ${p?.k==='s'?'':`<div class="rxk"><span class="rxl">Varighed</span><div class="chips"><span class="rxdu"><input type="number" min="1" max="99" inputmode="numeric" data-rxdn="${a}|${s}" value="${d?d[1]:''}" aria-label="Antal" placeholder="–"><span class="seg">${[['d','dage'],['u','uger'],['m','mdr.']].map(([k,l])=>b(l,!!d&&d[2][0]===k,s,'u',k)).join('')}</span></span>${VA.map((x,q)=>[x,q]).filter(([x])=>!/^i \d+ (dag|uge|måned)/.test(x)&&(x===z.v||preo(x))).map(([x,q])=>`<button class="chip${x===z.v?' on':''}" data-rxc="${a}|v|${q}|${s}" aria-pressed="${x===z.v}">${esc(x)}</button>`).join('')}<button class="chip add sm" data-rxn="${a}|v|${s}">+ valg</button></div></div>`}</div>`}
       h+='</div>'});
     const la=rxP(st[st.length-1].f),dn=la&&rxDown(la),days=st.reduce((q,z)=>q+rxDays(z.v),0),all=st.every((z,k)=>rxDays(z.v)||rxP(z.f)?.k==='s'),en=new Date();en.setDate(en.getDate()+days-1);
@@ -1678,7 +1680,7 @@ $('form').onclick=async e=>{
     if(k==='u'){const d=(z.v||'').match(/^i (\d+) (dag|uge|måned)/);z.v=d&&d[2][0]===v?'':durF(d?d[1]:1,v);if(!d)focusT=null;renderForm();return}
     const c=p?.c||1,nt=p&&'xhd'.includes(p.k)?!!p.nt:false;
     if(k==='x'||k==='h'||k==='d')m=p?.k===k&&p.n===+v?null:{k,n:+v,w:k==='h'&&p?.k==='h'?p.w:'',nt,c};
-    else if(k==='w')m={...p,w:p.w===v?'':v};else if(k==='c')m=p&&p.k!=='s'?{...p,c:c===2?1:2}:p;
+    else if(k==='w')m={...p,w:p.w===v?'':v};else if(k==='mx')m={...p,mx:p.mx===+v?0:+v};else if(k==='c')m=p&&p.k!=='s'?{...p,c:c===2?1:2}:p;
     else if(k==='n')m=p&&'xhd'.includes(p.k)?{...p,nt:!p.nt}:p?.k==='n'?null:{k,c};else m=p?.k===k?null:{k,c:k==='s'?1:c};
     if(k==='s'&&m)z.v='';z.f=m?rxF(m):k==='c'?z.f:'';renderForm();return}
   if(b=g.closest('[data-rxg]')){const [i,j,q]=b.dataset.rxg.split('|'),[n,f]=FL[i],r=vals[n].rx[j];r.f=lst(f.rx).sub[r.d][q];r.v='';delete r.s;rxE=null;renderForm();return}
@@ -1746,6 +1748,8 @@ $('form').addEventListener('change',e=>{const x=e.target.dataset.rf;if(x===undef
 $('form').addEventListener('input',e=>{const k=e.target.dataset.rxq;if(k===undefined)return;const [i,j]=k.split('|'),r=vals[FL[i][0]].rx[j],x=e.target.value.trim(),a=x?rxReg(x):null;e.target._s??=structuredClone(rxS(r));
   r.s=a||(x?[{f:cleanO(x),v:''}]:e.target._s);$('rh'+i+'_'+j).textContent=!x?'':a?rxTxt(r):'Skrives som fri tekst: '+cleanO(x);renderPrev()});
 $('form').addEventListener('keydown',e=>{const k=e.target.dataset.rxq;if(k===undefined||e.key!=='Enter'||e.ctrlKey||e.metaKey)return;e.preventDefault();rxE=null;focusT='rq'+k.replace('|','_');renderForm()});
+$('form').addEventListener('change',e=>{const k=e.target.dataset.rxmx;if(k===undefined)return;const [i,j,q]=k.split('|'),z=rxS(vals[FL[i][0]].rx[j])[q],p=z&&rxP(z.f);if(p?.k!=='p')return;
+  const mx=Math.max(0,Math.min(99,parseInt(e.target.value)||0));z.f=rxF({...p,mx});e.target.value=mx||'';e.target.closest('.rxdu').querySelectorAll('.seg button').forEach(b=>{const on=mx>0&&b.dataset.rq.endsWith('|mx|'+mx);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});renderPrev()});
 $('form').addEventListener('change',e=>{const k=e.target.dataset.rxdn;if(k===undefined)return;const [i,j,q]=k.split('|'),z=rxS(vals[FL[i][0]].rx[j])[q],d=(z?.v||'').match(/^i \d+ (dag|uge|måned)/),c=Math.min(99,parseInt(e.target.value)||0);if(!z)return;z.v=c>0?durF(c,d?d[1][0]:'u'):'';e.target.closest('.rxdu').querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',c>0&&b.dataset.rq.endsWith('|'+(d?d[1][0]:'u'))));renderPrev()});
 $('form').addEventListener('input',e=>{const x=e.target.dataset.rxt;if(x===undefined)return;const [i,j]=x.split('|');vals[FL[i][0]].rx[j].x=e.target.value;renderPrev()});
 const defsOf=n=>{const f=FL[FI.get(n)]?.[1];if(!f)return[];const ok=f.list?(L[f.list]?.o||[]):f.o,d=f.def.filter(x=>ok.includes(x));return f.multi?d:d.slice(0,1)};
