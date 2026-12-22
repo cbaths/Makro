@@ -6,7 +6,7 @@
 <title>Makro</title>
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1f28" media="(prefers-color-scheme: dark)">
-<meta name="makro-build" content="2026-12-22.4">
+<meta name="makro-build" content="2026-12-22.5">
 <script>/* installable app: only on the GitHub Pages copy, where manifest.webmanifest, sw.js and icons/ sit beside this page */
 if(/\.github\.io$/.test(location.hostname)){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png'],['icon','icons/icon-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}
   for(const [n,c] of [['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-title','Makro'],['apple-mobile-web-app-status-bar-style','default']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}
@@ -342,8 +342,15 @@ En linje der starter med <code>?[Rygning]</code> er et afsnit, du slår til og f
 <script>
 {
 const CATS=['Forundersøgelse','Kontrol','Injektion','Præoperativ','Operation','Postoperativ','Akut','Biopsisvar','Telefon','Administrativt','Byggeklodser','Andet'];
-/* crosslinking: the two protocols of the department; CXLO is the earlier wording, replaced in saved templates */
+/* crosslinking: the two protocols of the department; CXL38 and CXLO are the earlier wordings, replaced in saved templates */
 const CXLP=`Protokol: {{Protokol: Accelereret protokol | Dresden-protokol}}.
+Epitel fjernet i {{Abrasio: 8 mm | 9 mm}} diameter.
+?[Protokol=Accelereret protokol] VibeX Rapid (riboflavin 0,1%) dryppet på cornea i {{Dryppetid, accelereret: 10 min*}} før bestråling.
+?[Protokol=Dresden-protokol] VibeX Rapid (riboflavin 0,1%) dryppet på cornea i {{Dryppetid, Dresden: 10 min | 30 min}} før bestråling.
+?[Pachymetri før bestråling] Pachymetri før bestråling: {{Pachymetri}} µm
+?[Protokol=Accelereret protokol] UVA-bestråling med Avedro KXL {{Bestråling: 9 mW/cm² i 10 min (5,4 J/cm²)* | 18 mW/cm² i 5 min (5,4 J/cm²)}}.
+?[Protokol=Dresden-protokol] UVA-bestråling med Avedro KXL 3 mW/cm² i 30 min (5,4 J/cm²).
+`,CXL38=`Protokol: {{Protokol: Accelereret protokol | Dresden-protokol}}.
 Epitel fjernet i {{Abrasio: 8 mm | 9 mm}} diameter.
 ?[Protokol=Accelereret protokol] Riboflavin {{Riboflavin: 0,1% hypo-osmolær | 0,1% iso-osmolær}} dryppet på cornea i {{Riboflavin, virketid: 10 min | 20 min | 30 min}} før bestråling.
 ?[Protokol=Dresden-protokol] Riboflavin {{Riboflavin}} dryppet på cornea i 30 min før bestråling.
@@ -650,7 +657,7 @@ Forkammer: {{Forkammer: dannet, tæt sår | viskoelastika udskiftet}}
 
 Komplikationer: {{Komplikationer+: ingen* | suprachoroidal blødning | iristraume | linseskade}}
 {{>Plan}}`},
-{id:'o21',cat:'Operation',folder:'Cornea',title:'Crosslinking af cornea',tags:'CXL, keratokonus, riboflavin, UV, Dresden, accelereret',fav:false,uses:0,body:`Operation {{i dag}}: Crosslinking af cornea {{Øje: OD | OS}}
+{id:'o21',cat:'Operation',folder:'Cornea',title:'Crosslinking af cornea',tags:'CXL, keratokonus, riboflavin, VibeX Rapid, Avedro KXL, UV, Dresden, accelereret',fav:false,uses:0,body:`Operation {{i dag}}: Crosslinking af cornea {{Øje: OD | OS}}
 {{=Plan: Kontrol}}
 Indikation: Progredierende keratokonus. Kmax {{Kmax}} D, tyndeste punkt {{Tyndeste punkt}} µm.
 Anæstesi: Topikal.
@@ -658,7 +665,7 @@ Anæstesi: Topikal.
 Operationsbeskrivelse:
 ${CXLP}Bandagekontaktlinse påsat.
 
-Komplikationer: {{Komplikationer+: ingen* | for tynd cornea – hypo-osmolær riboflavin anvendt}}
+Komplikationer: {{Komplikationer+: ingen* | for tynd cornea}}
 {{>Plan}}`},
 {id:'o22',cat:'Kontrol',folder:'Cornea',title:'Keratoplastik – kontrol',tags:'graft, afstødning, DMEK, DSAEK, PK, DALK, suturer',fav:true,uses:0,body:`Kontrol efter keratoplastik {{i dag}}
 Indledning: {{Indledning: Planlagt kontrol | Ekstra kontrol}} efter {{Type: DMEK | DSAEK | perforerende keratoplastik | DALK}} {{Øje: OD | OS}}, opereret {{Operationsdato: %siden}}.
@@ -1097,7 +1104,7 @@ const LSEED={
 'Tidligere sygdom':{o:["diabetes type 1", "diabetes type 2", "hypertension", "iskæmisk hjertesygdom", "apopleksi", "atopisk eksem", "astma", "rosacea", "reumatoid artritis", "Sjögrens syndrom", "anden autoimmun sygdom", "dissemineret sklerose", "søvnapnø", "Downs syndrom", "kræftsygdom"],sub:{},subm:{}},
 'OCT-fund':{o:['tør makula','let restvæske','intraretinal væske','subretinal væske','pigmentepitelløsning'],sub:{},subm:{}},
 };
-const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=38,SEP='›';
+const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=39,SEP='›';
 const cleanF=s=>String(s).split('/').map(x=>x.trim()).filter(Boolean).join('/');
 const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
 const obj=(o,f,m)=>Object.fromEntries(Object.entries(isObj(o)?o:{}).filter(([,v])=>f(v)).map(([k,v])=>[k,m(v)]));
@@ -2072,6 +2079,7 @@ if(+ls(VKEY,0)<38){const has=!!ls(LKEY,null),P=L['Præparater'],n='Ultracortenol
   if(has&&P&&!P.o.some(o=>/ultracortenol/i.test(o))){P.o.push(n);P.sub??={};P.sub[n]??=['3 gange dagligt','2 gange dagligt']}
   for(const k of AZ)if(L[k])L[k].o=[...L[k].o].sort(coll);if(has)saveL();
   if(!fresh){for(const t of T)if(t.body.includes('{{Indsugning')){t.body=t.body.includes(CXLO)?t.body.replace(CXLO,CXLP):t.body.replace(/ i \{\{Indsugning:([^}]*)\}\}/,' dryppet på cornea i {{Riboflavin, virketid:$1}} før bestråling')}save()}}
+if(!fresh&&+ls(VKEY,0)<39){for(const t of T)if(t.body.includes('Dresden-protokol')||t.body.includes(CXLP))t.body=t.body.replace(CXL38,CXLP).replace(' | for tynd cornea – hypo-osmolær riboflavin anvendt}}',' | for tynd cornea}}');save()}
 try{localStorage.setItem(VKEY,VER)}catch(e){}
 
 {const v=document.querySelector('meta[name=makro-build]')?.content;if(v&&$('bver')){$('bver').textContent='Version '+v+'. ';if(window.makroCheck){const b=document.createElement('button');b.className='lnk';b.textContent='Søg efter opdatering';b.onclick=()=>makroCheck(true);$('bver').append(b)}}}
