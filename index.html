@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Makro</title>
-<meta name="theme-color" content="#0f3b4c">
-<meta name="makro-build" content="2026-12-22.1">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1f28" media="(prefers-color-scheme: dark)">
+<meta name="makro-build" content="2026-12-22.2">
 <script>/* installable app: only on the GitHub Pages copy, where manifest.webmanifest, sw.js and icons/ sit beside this page */
 if(/\.github\.io$/.test(location.hostname)){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png'],['icon','icons/icon-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}
-  for(const [n,c] of [['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-title','Makro'],['apple-mobile-web-app-status-bar-style','black-translucent']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}
+  for(const [n,c] of [['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-title','Makro'],['apple-mobile-web-app-status-bar-style','default']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}
   if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{const up=()=>r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()})}).catch(()=>{}));
   /* new version: when the app is opened or brought back, compare the build number on GitHub with this one and offer to update (never reload by itself, so a note being written is not lost) */
   const build=()=>document.querySelector('meta[name=makro-build]')?.content||'';
@@ -23,34 +24,36 @@ if(/\.github\.io$/.test(location.hostname)){for(const [r,h] of [['manifest','man
   const check=()=>makroCheck(false);
   addEventListener('load',()=>setTimeout(check,1500));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()})}
 </script>
-<meta name="claude:search" content="Et værktøj til kliniske makrotekster og notatskabeloner til øjenafdelingen, fra forundersøgelser og injektioner til administrative notater. Indeholder skabeloner til bl.a. cornea, keratoplastik og linsekirurgi. Skabeloner ligger i kategorier og mapper, som kan omdøbes og flyttes ved træk eller højreklik. Valg kan have undervalg og fælles valglister, og linjer tilpasser sig valg af øje (OD, OS, OU). Man søger en skabelon frem, udfylder felter og vælger varianter med klik, ser den færdige tekst live og kopierer den med ét tryk til journalsystemet. Ligner en tekstekspander eller snippet-manager med en mørk petrolfarvet topbjælke, kategoriliste, formular og forhåndsvisning.">
+<meta name="claude:search" content="Et værktøj til kliniske makrotekster og notatskabeloner til øjenafdelingen, fra forundersøgelser og injektioner til administrative notater. Indeholder skabeloner til bl.a. cornea, keratoplastik og linsekirurgi. Skabeloner ligger i kategorier og mapper, som kan omdøbes og flyttes ved træk eller højreklik. Valg kan have undervalg og fælles valglister, og linjer tilpasser sig valg af øje (OD, OS, OU). Man søger en skabelon frem, udfylder felter og vælger varianter med klik, ser den færdige tekst live og kopierer den med ét tryk til journalsystemet. Ligner en tekstekspander eller snippet-manager i lys nordisk stil med hvid topbjælke, sandfarvet, kategoriliste, formular og forhåndsvisning.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#f4f6f7,#0c1418);--card:light-dark(#fff,#132028);--ink:light-dark(#10222b,#e6eef1);--mut:light-dark(#5b6d75,#93a7af);
---line:light-dark(#dfe5e8,#22343d);--top:#0f3b4c;--top2:#0b2e3b;--acc:#ff6b4a;--accs:light-dark(#fff0ec,#3a2019);--sel:light-dark(#e3f0f4,#183541);--hl:light-dark(#fff3c4,#4a3d12)}
+--bg:light-dark(#f7f4ee,#08161d);--card:light-dark(#fff,#0d1f28);--ink:light-dark(#10232d,#edf3f4);--mut:light-dark(#5b6b72,#8ba0a8);
+--line:light-dark(#e3e0d8,#1c3440);--line2:light-dark(#d2cdc1,#2a4856);--sand:light-dark(#f4efe6,#132a35);--top:light-dark(#10232d,#edf3f4);--tf:light-dark(#fff,#10232d);--hov:light-dark(#2f6f86,#7db4c8);
+--acc:light-dark(#2f6f86,#7db4c8);--af:light-dark(#fff,#08161d);--red:light-dark(#d6293e,#f0596a);--reds:light-dark(#fbe9eb,#3a1a22);--accs:light-dark(#e9f1f3,#15333f);--sel:light-dark(#e9f1f3,#15333f);--hl:light-dark(#fbedc0,#4a3d12);
+--sh:0 6px 20px -8px light-dark(#10232d29,#0000008c);--head:"Inter Tight",Inter,system-ui,sans-serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;display:flex;flex-direction:column}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);display:flex;flex-direction:column}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-header{background:var(--top);color:#fff;padding:14px max(16px,2vw);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header{background:var(--top);color:var(--tf);padding:14px max(16px,2vw);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 header h1{font-size:22px;margin:0;font-weight:700;letter-spacing:-.01em;line-height:1.05}
 header h1 span{color:var(--acc)}
 .sb{flex:1 1 320px;position:relative}
 #q{width:100%;height:44px;border-radius:10px;border:0;background:var(--top2);color:#fff;padding:0 70px 0 14px;font-size:16px}
 #q::placeholder{color:#8fb0bc}
-.sb kbd{position:absolute;right:10px;top:11px;font:13px Figtree;background:#1d5468;border-radius:6px;padding:1px 7px;color:#cfe2e8}
+.sb kbd{position:absolute;right:10px;top:11px;font:12px var(--sans);background:#1d5468;border-radius:6px;padding:1px 7px;color:#cfe2e8}
 .hb{background:#1d5468;color:#fff;border:0;border-radius:10px;height:44px;padding:0 14px;font-weight:600}
 .hb.p{background:var(--acc)}
 main{flex:1;display:grid;grid-template-columns:270px minmax(0,1fr) minmax(0,1.1fr);min-height:0}
 aside{border-right:1px solid var(--line);overflow:auto;background:var(--card)}
 .cats{display:flex;flex-wrap:wrap;gap:6px;padding:12px}
 .cat{border:1px solid var(--line);background:none;border-radius:99px;padding:6px 12px;font-size:14px;min-height:36px}
-.cat.on{background:var(--top);border-color:var(--top);color:#fff}
+.cat.on{background:var(--top);border-color:var(--top);color:var(--tf)}
 .list{padding:0 8px 16px}
 .it{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:10px;min-height:48px}
 .it:hover{background:var(--sel)}
@@ -71,23 +74,23 @@ aside{border-right:1px solid var(--line);overflow:auto;background:var(--card)}
 .f textarea{min-height:44px;resize:vertical}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;min-height:40px;font-size:15px}
-.chip.on{background:var(--top);border-color:var(--top);color:#fff}
+.chip.on{background:var(--top);border-color:var(--top);color:var(--tf)}
 .opt .chip.on{background:var(--accs);border-color:var(--acc);color:inherit}
 .sec{font-size:13px;color:var(--mut);margin:20px 0 8px;font-weight:600}
 .prev{background:var(--bg)}
-.paper{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;white-space:pre-wrap;font-size:15px;line-height:1.6;box-shadow:0 8px 24px -16px #0f3b4c55}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;white-space:pre-wrap;font-size:15px;line-height:1.6;box-shadow:0 8px 24px -16px #10232d30}
 .paper .pl{position:relative;padding-right:30px;white-space:pre-wrap}.paper .pl.e{min-height:1.6em}.paper .nl{display:none}
 .paper .cpl{position:absolute;right:-6px;top:1px;width:28px;height:26px;display:grid;place-items:center;border:0;border-radius:8px;background:none;color:var(--mut);opacity:0;transition:opacity .15s,background .15s,color .15s;cursor:pointer;padding:0}
 .paper .pl:hover .cpl,.paper .cpl:focus-visible{opacity:.85}.paper .cpl:hover{background:var(--sel);color:var(--top);opacity:1}
-.paper .cpl.ok{opacity:1;color:#fff;background:var(--top)}
+.paper .cpl.ok{opacity:1;color:var(--tf);background:var(--top)}
 .paper .pl:hover{background:linear-gradient(90deg,transparent,var(--sel) 30%,var(--sel));border-radius:6px}
 @media(hover:none){.paper .cpl{opacity:.45}}
 .paper mark{background:var(--hl);color:inherit;border-radius:4px;padding:0 3px}
-.paper .v{color:var(--top);font-weight:600}
-:root[data-theme=dark] .paper .v{color:#7fd0e6}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .paper .v{color:#7fd0e6}}
+.paper .v{color:var(--acc);font-weight:600}
+:root[data-theme=dark] .paper .v{color:var(--acc)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .paper .v{color:var(--acc)}}
 .cp{position:sticky;top:0;display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;background:var(--bg);padding-bottom:6px;z-index:1}
-.big{flex:1;background:var(--acc);color:#fff;border:0;border-radius:12px;min-height:52px;font-size:17px;font-weight:700}
+.big{flex:1;background:var(--acc);color:var(--af);border:0;border-radius:12px;min-height:52px;font-size:17px;font-weight:700}
 .note{color:var(--mut);font-size:13px;margin-top:12px}
 .empty{color:var(--mut);padding:30px 10px;text-align:center}
 button.lnk{background:none;border:0;padding:0;color:var(--acc);text-decoration:underline;font-size:inherit;cursor:pointer}
@@ -96,8 +99,8 @@ button.lnk{background:none;border:0;padding:0;color:var(--acc);text-decoration:u
 .mok{font-size:13px;font-weight:600;color:light-dark(#1f7a55,#7fd6ae);padding:5px 4px}
 .ckw{border:0;border-left:3px solid var(--acc);background:var(--accs);border-radius:4px 10px 10px 4px;padding:7px 12px;font-size:13.5px;text-align:left}
 .paper mark{cursor:pointer}.paper mark:hover{outline:2px solid var(--acc)}
-.ib.hot{background:var(--top);color:#fff;border-color:var(--top)}
-#toast.act{pointer-events:auto;padding-right:10px}#toast button{margin-left:14px;border:0;border-radius:8px;background:#fff;color:#0f3b4c;font-weight:700;padding:6px 12px}
+.ib.hot{background:var(--top);color:var(--tf);border-color:var(--top)}
+#toast.act{pointer-events:auto;padding-right:10px}#toast button{margin-left:14px;border:0;border-radius:8px;background:var(--tf);color:var(--top);font-weight:700;padding:6px 12px}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pe{display:flex;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:40px;overflow:hidden}
 .pe:focus-within{border-color:var(--acc);box-shadow:0 0 0 2px var(--accs)}.pe b{font-size:12.5px;color:var(--mut);padding:0 2px 0 11px}
 .f .pair .pe input{border:0;background:none;margin:0;padding:8px 6px;outline:0;flex:1;width:100%;min-width:0;border-radius:0}
@@ -105,12 +108,12 @@ button.lnk{background:none;border:0;padding:0;color:var(--acc);text-decoration:u
 .pe.omt{border-style:dashed;background:none;font-size:13px;color:var(--mut);gap:6px;padding-right:8px}.pe.omt b{text-decoration:line-through}.pe.omt span{flex:1}
 .eyr .fc{padding-top:2px}.seg.sm button{padding:3px 9px;min-height:32px;font-size:12.5px}.st.mis{background:var(--hl)}
 .fr.hit{animation:hit 1.4s}@keyframes hit{0%,60%{background:var(--hl)}100%{background:transparent}}@media(prefers-reduced-motion:reduce){.fr.hit{animation:none;background:var(--hl)}}
-#upd{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:60;background:var(--acc);color:#fff;border:0;border-radius:12px;padding:12px 20px;font-weight:600;font-size:15px;box-shadow:0 8px 24px -8px #0006;cursor:pointer}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--top);color:#fff;padding:12px 20px;border-radius:12px;opacity:0;transition:.2s;pointer-events:none;font-weight:600}
+#upd{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:60;background:var(--acc);color:var(--af);border:0;border-radius:12px;padding:12px 20px;font-weight:600;font-size:15px;box-shadow:0 8px 24px -8px #0006;cursor:pointer}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--top);color:var(--tf);padding:12px 20px;border-radius:12px;opacity:0;transition:.2s;pointer-events:none;font-weight:600}
 #toast.on{opacity:1;transform:translateX(-50%)}
 dialog{border:0;border-radius:16px;padding:0;width:min(760px,94vw);background:var(--card);color:var(--ink)}
-dialog::backdrop{background:#0b2e3bb0}
-.dh{background:var(--top);color:#fff;padding:14px 20px;font-weight:700;font-size:18px}
+dialog::backdrop{background:#10232d8c}
+.dh{background:var(--top);color:var(--tf);padding:14px 20px;font-weight:700;font-size:18px}
 .db{padding:18px 20px}
 .row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}
 .f select{width:100%;height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 10px;font-size:16px}
@@ -119,7 +122,7 @@ dialog::backdrop{background:#0b2e3bb0}
 .help code{color:var(--ink);background:var(--card);padding:1px 5px;border-radius:5px}
 .df{display:flex;gap:8px;justify-content:flex-end;padding:0 20px 18px;flex-wrap:wrap}
 .df .l{margin-right:auto}
-.del{color:#c0392b}
+.del{color:var(--red)}
 @media(max-width:1000px){main{grid-template-columns:240px minmax(0,1fr)}.prev{grid-column:2}.form{border-right:0}main{overflow:auto;display:grid}.pane,aside{overflow:visible}}
 @media(max-width:680px){main{grid-template-columns:minmax(0,1fr)}.prev{grid-column:1}aside{border-right:0;border-bottom:1px solid var(--line)}.list{max-height:240px;overflow:auto}.row{grid-template-columns:minmax(0,1fr)}header h1{font-size:20px}}
 .ch{font-size:13px;font-weight:700;color:var(--mut);padding:14px 10px 4px}
@@ -132,7 +135,7 @@ dialog::backdrop{background:#0b2e3bb0}
 .list .it{padding-left:calc(10px + var(--d)*18px)}
 .ph .acts{display:flex;gap:8px;flex-wrap:wrap;width:100%}
 .ph .meta{order:-1}
-.ib.on{background:var(--top);border-color:var(--top);color:#fff}
+.ib.on{background:var(--top);border-color:var(--top);color:var(--tf)}
 .editbar{background:var(--accs);border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:6px}
 .fl{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:5px}.f .fl label{margin:0}
 .hint{font-size:13px;color:var(--mut)}
@@ -152,11 +155,11 @@ dialog::backdrop{background:#0b2e3bb0}
 .ch{display:flex;align-items:center;justify-content:space-between;border-radius:10px}
 .drop{outline:2px dashed var(--acc);outline-offset:-2px;background:var(--accs)!important}
 [draggable=true]{cursor:grab}
-#menu{position:fixed;z-index:50;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px -8px #0b2e3b66;padding:6px;min-width:220px;display:none}
+#menu{position:fixed;z-index:50;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px -8px #10232d47;padding:6px;min-width:220px;display:none}
 #menu.on{display:block}
 #menu button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:10px 12px;font-size:15px;min-height:40px}
 #menu button:hover,#menu button:focus-visible{background:var(--sel);outline:0}
-#menu .d{color:#c0392b}
+#menu .d{color:var(--red)}
 #menu hr{border:0;border-top:1px solid var(--line);margin:4px}
 .secb{display:flex;align-items:center;gap:8px;width:100%;border:1px dashed var(--line);background:none;border-radius:10px;padding:10px 12px;margin:2px 0 12px;font-weight:600;text-align:left;min-height:44px}
 .secb.on{border:1px solid var(--acc);background:var(--accs);margin-bottom:8px}
@@ -173,15 +176,15 @@ dialog::backdrop{background:#0b2e3bb0}
 .li-m{padding-left:calc(var(--d)*22px);margin:0 0 4px;color:var(--mut)}
 .lsub{border-left:2px solid var(--line);margin-left:calc(var(--d,0)*22px + 8px)}
 .eb{border:1px solid var(--line);background:var(--card);border-radius:8px;min-width:36px;height:36px;font-size:15px;padding:0 6px;flex:none}
-.eb.wide{color:#c0392b;border-color:#c0392b}
+.eb.wide{color:var(--red);border-color:var(--red)}
 .cw .eb{position:static;margin-left:3px;height:40px;min-width:32px;border-radius:10px}
-.cw .eb.x{color:#c0392b}
+.cw .eb.x{color:var(--red)}
 .lk{border:0;background:var(--sel);color:inherit;border-radius:99px;padding:2px 10px;font-size:13px;min-height:26px}
 .fx{display:flex;gap:10px;align-items:center;margin-left:auto;flex-wrap:wrap}
 .chips.dense .chip{padding:5px 9px;min-height:34px;font-size:14px}
-.ib.eo{border-color:var(--acc);color:var(--acc);font-weight:600}.ib.eo.on{background:var(--acc);color:#fff}
+.ib.eo{border-color:var(--acc);color:var(--acc);font-weight:600}.ib.eo.on{background:var(--acc);color:var(--af)}
 .fe{margin-left:auto;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:3px 12px;font-size:13px;min-height:30px;color:var(--mut)}
-.fe:hover{color:var(--acc);border-color:var(--acc)}.fe.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.fe:hover{color:var(--acc);border-color:var(--acc)}.fe.on{background:var(--acc);border-color:var(--acc);color:var(--af)}
 .fhint{font-size:13px;color:var(--mut);background:var(--accs);border-radius:8px;padding:6px 10px;margin:0 0 6px}
 .tip{font-size:13px;color:var(--mut);margin:0 0 14px}
 .chip.on.def::before{background:#fff}
@@ -208,18 +211,18 @@ dialog::backdrop{background:#0b2e3bb0}
 .secb{display:inline-flex;width:auto;margin:8px 6px 4px 0;min-height:38px;padding:6px 14px;border-radius:99px;font-size:14px}
 .secb.on{margin-bottom:4px}
 .secbox{border-left:3px solid var(--acc);padding-left:12px;margin:4px 0 10px}
-.card{border:1px solid var(--line);border-radius:14px;background:var(--card);margin:12px 0;box-shadow:0 6px 18px -14px #0f3b4c66}
-.card.open{border-color:light-dark(#c9d8de,#2a4450)}
+.card{border:1px solid var(--line);border-radius:14px;background:var(--card);margin:12px 0;box-shadow:0 1px 2px #10232d0d}
+.card.open{border-color:var(--line2)}
 .chd{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:4px 10px 4px 4px}
 .cht{flex:1 1 240px;display:flex;align-items:center;gap:10px;border:0;background:none;text-align:left;min-height:48px;padding:0 8px;font-size:16px;border-radius:10px}
 .cht:hover{background:var(--sel)}
 .st{font-size:13px;border-radius:99px;padding:3px 10px;font-weight:600}
-.st.ok{background:var(--sel);color:light-dark(#0f3b4c,#9fd3e3)}.st.dev{background:var(--accs);color:light-dark(#c2410c,#ffb39f)}
+.st.ok{background:var(--sel);color:var(--acc)}.st.dev{background:var(--reds);color:light-dark(#b01e31,#ff9aa6)}
 .tgs{display:flex;gap:6px;flex-wrap:wrap}
-.pill{border:1px dashed light-dark(#b7c6cc,#3a535e);background:none;border-radius:99px;padding:4px 12px;font-size:13px;min-height:34px}
+.pill{border:1px dashed var(--line2);background:none;border-radius:99px;padding:4px 12px;font-size:13px;min-height:34px}
 .pill.on{border:1px solid var(--acc);background:var(--accs)}
 .pill.omc{border-style:solid;color:var(--mut)}.pill.omc.on{color:inherit}
-.st.omx{background:light-dark(#eceff1,#2b3439);color:var(--mut)}
+.st.omx{background:var(--sand);color:var(--mut)}
 .fr .fl .om{display:inline-block;margin-top:4px;border:0;background:none;color:var(--mut);font-size:12px;padding:2px 0;min-height:24px;text-decoration:underline dotted;cursor:pointer}
 .fr .fl .om:hover{color:var(--acc)}.fr.rxf .fl .om{margin:0 0 0 auto}
 .fr.omd{opacity:.65}.fr.omd .fl label{text-decoration:line-through}
@@ -236,14 +239,14 @@ dialog::backdrop{background:#0b2e3bb0}
 .rf{display:inline-flex;align-items:center;gap:3px}.rf input::placeholder{font-size:13px}.rf input{border:1px solid var(--line);background:var(--card);color:inherit;border-radius:10px;padding:7px 7px;font-size:15px;min-height:38px;font-family:inherit;text-align:right}
 .rf span,.dt .x{font-size:13px;color:var(--mut)}
 .rg{display:inline-flex;align-items:center;gap:6px;flex-wrap:nowrap}
-.card.plan{border-color:light-dark(#cfdde2,#2c4550)}
-.st.sel{background:var(--sel);color:light-dark(#0f3b4c,#9fd3e3)}
+.card.plan{border-color:var(--line)}
+.st.sel{background:var(--sel);color:var(--acc)}
 .rx{display:flex;flex-direction:column;gap:10px}
-.rxr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:light-dark(#fbfdfd,#16252c)}
+.rxr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:light-dark(#fbf9f5,#10252f)}
 .rxh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}.rxh b{flex:1;min-width:180px;font-size:15px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .seg button{border:0;background:none;padding:6px 12px;min-height:34px;font-size:14px;font-weight:600;color:var(--mut)}
-.seg button+button{border-left:1px solid var(--line)}.seg button.on{background:var(--top);color:#fff}
+.seg button+button{border-left:1px solid var(--line)}.seg button.on{background:var(--top);color:var(--tf)}
 .rxx{border:0;background:none;width:32px;height:32px;border-radius:8px;font-size:18px;color:var(--mut)}.rxx:hover{background:var(--accs);color:var(--acc)}
 .rxk{display:grid;grid-template-columns:74px minmax(0,1fr);gap:8px;align-items:start;margin-top:6px}
 .rxl{font-size:12.5px;color:var(--mut);padding-top:9px}
@@ -258,11 +261,40 @@ dialog::backdrop{background:#0b2e3bb0}
 .rxph{display:flex;align-items:center;gap:10px;margin-bottom:8px}.rxph b{flex:1}
 .rxp .chip{background:var(--card)}
 @media(max-width:680px){.rxk{grid-template-columns:1fr}.rxl{padding-top:0}}
+/* ---- shared look with the calendar and baths.dk: sand, ink, sea blue and a sparing Danish red */
+body{-webkit-font-smoothing:antialiased;font-size:15.5px}
+h1,h2,.dh{font-family:var(--head);letter-spacing:-.022em;font-weight:600!important}
+header{background:var(--card);color:var(--ink);border-bottom:1px solid var(--line);padding:11px max(16px,1.6vw);gap:10px}
+header h1{display:flex;align-items:center;gap:10px;font-size:21px;margin-right:clamp(0px,7vw,122px)}header h1 svg{width:34px;height:34px;border-radius:9px;flex:none}
+#q{background:var(--sand);color:var(--ink);border-radius:999px;padding-left:20px}#q::placeholder{color:var(--mut)}
+#q:focus{outline:0;box-shadow:0 0 0 2px var(--acc)}
+.sb kbd{background:var(--card);color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:1px 9px;right:14px;top:11px}
+.hb{background:var(--card);color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:0 18px;font-size:14.5px;transition:background .15s}
+.hb:hover{background:var(--sand)}.hb.p,.big{background:var(--top);color:var(--tf);border:0;border-radius:999px}.hb.p:hover,.big:hover{background:var(--hov);color:var(--af)}
+.big{font-size:16px;font-weight:600;min-height:50px;transition:background .15s}#copy.done{background:var(--acc);color:var(--af)}
+aside{background:var(--bg)}.form{background:var(--card)}
+.ch{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.cat{font-size:13.5px;min-height:34px;padding:5px 12px;background:var(--card)}.it b{font-weight:500;font-size:14.5px}.row.on .it b{font-weight:600}.fb{font-size:14.5px}
+.row.on,.it.on{box-shadow:none;background:light-dark(#ebe5d9,#1a3542)}.row,.it{border-radius:12px}.it .st,.ib.fav{color:var(--red)}.it .st{font-size:15px;padding:0}
+.ph h2{font-size:28px}.ib{border-radius:999px;padding:0 15px}.ib:hover:not(:disabled):not(.on):not(.hot){background:var(--sand)}
+.chip,.pe,.addin,.rxin,.dtx,.rxr,.rxp,.dxs,.rxadd{border-radius:14px}.chip{border-radius:18px;padding-inline:13px;transition:background .12s,border-color .12s}.chip:hover:not(.on){border-color:var(--acc)}
+.f input:not([type=checkbox]),.f textarea,.f select,.lbar select{border-radius:14px}.f .pair .pe input{border-radius:0}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--acc)!important;box-shadow:0 0 0 3px light-dark(#2f6f8626,#7db4c833)}.pe input:focus,#q:focus{box-shadow:none}#q:focus{box-shadow:0 0 0 2px var(--acc)}
+.tip{border-radius:14px;padding:10px 14px}.tip .dot,.chip.def::before{background:var(--red)}.chip.on.def::before{background:var(--tf);opacity:.75}
+.card{border-radius:20px}.chd{padding:6px 12px 6px 6px}.cht b{font-family:var(--head);font-size:17px;font-weight:600;letter-spacing:-.02em}
+.chd .tgs:last-of-type{padding-left:6px}
+.seg{border:0;background:var(--sand);border-radius:999px;padding:3px;gap:2px}.seg button{border-radius:999px;font-weight:500;color:var(--ink)}.seg button+button{border-left:0}
+.seg button.on{background:light-dark(#fff,#2a4856);color:var(--ink);font-weight:600;box-shadow:0 1px 3px #10232d2e}
+.paper{border-radius:22px;box-shadow:var(--sh);padding:24px 26px}.ckw{border-left-color:var(--red);background:var(--reds);border-radius:4px 14px 14px 4px}
+dialog{border-radius:24px}.dh{background:none;color:var(--ink);font-size:24px;padding:22px 24px 4px}.db{padding:16px 24px}.df{padding:0 24px 22px}
+#menu{border-radius:16px}#toast{border-radius:999px;padding:12px 22px}#toast.act{padding-right:8px}#toast button{border-radius:999px;padding:7px 16px}#upd{border-radius:999px;background:var(--red);color:#fff}
+.help{border-radius:14px}:focus-visible{outline-width:2px}
+@media(max-width:680px){header h1{margin-right:0;flex:1 1 100%}.sb{flex-basis:100%}header{gap:8px}.hb{flex:1 1 auto;padding:0 8px;font-size:13px;white-space:nowrap}.sb kbd{display:none}}
 </style>
 </head>
 <body>
 <header>
-  <h1>Makro</h1>
+  <h1><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#10232d"/><clipPath id="mk"><rect x="126" y="92" width="260" height="328" rx="48"/></clipPath><g clip-path="url(#mk)"><rect x="126" y="92" width="260" height="328" fill="#f4efe6"/><rect x="126" y="92" width="260" height="92" fill="#d6293e"/><rect x="204" y="92" width="26" height="92" fill="#fff"/><rect x="126" y="125" width="260" height="26" fill="#fff"/></g><path d="M176 240h160M176 296h160M176 352h92" stroke="#10232d" stroke-width="28" stroke-linecap="round"/></svg>Makro</h1>
   <div class="sb"><input id="q" type="search" placeholder="Søg skabelon, sygdom, kategori…" autocomplete="off" aria-label="Søg skabelon"><kbd>Ctrl K</kbd></div>
   <button class="hb p" id="new">Ny skabelon</button>
   <button class="hb" id="listsBtn">Valglister</button>
@@ -289,7 +321,7 @@ dialog::backdrop{background:#0b2e3bb0}
     <div class="f"><label for="eTags">Søgeord (sygdom, organ, procedure)</label><input id="eTags" placeholder="fx AMD, glaukom, katarakt"></div>
     <div class="f"><label for="eBody">Tekst</label><textarea id="eBody"></textarea></div>
     <div class="help"><code>{{Fund}}</code> fritekstfelt · <code>{{Øje: OD | OS | OU}}</code> valgknapper · <code>{{Gener+: blænding | sløret syn}}</code> flere valg · <code>{{IOL: @IOL-linser}}</code> bruger en fælles valgliste · <code>{{i dag}}</code> dagens dato · <code>klar*</code> stjerne = forudvalgt standardvalg, fx <code>{{Cornea: @Cornea | klar*}}</code>. <code>{{Operationsdato: %dato}}</code> giver en kalender, og <code>{{Refraktion OD: %refraktion}}</code> giver felter til sfære, cylinder, akse og addition, og <code>{{Keratometri OD: %keratometri}}</code> til K1 og K2 med akser. <code>{{Diagnosekode: %diagnose}}</code> giver søgning i SKS-diagnosekoder med side (TUL1 højre, TUL2 venstre, TUL3 begge sider); linjen udelades, til der er valgt en kode. <code>%siden</code> skriver også hvor længe siden, fx “12.12.2026 (for 4 dage siden)”. En linje med <code>{{=Plan: Kontrol}}</code> giver skabelonen sit eget standardvalg – også i en byggeklods.<br>En linje med kun <code>{{>Spaltelampe}}</code> indsætter byggeklodsen “Spaltelampe” fra kategorien Byggeklodser.<br>
-En linje der starter med <code>?[Rygning]</code> er et afsnit, du slår til og fra. <code>?[!Rygning]</code> vises kun når afsnittet er slået fra. <code>?[Øje=OU]</code> vises kun når OU er valgt, og <code>?[Øje!=OU]</code> når OU ikke er valgt. De kan kombineres: <code>?[Biometri]?[Øje!=OS]</code>. Samme feltnavn flere steder udfyldes ét sted. Kald felterne fx <code>Tryk OD</code> og <code>Tryk OS</code>, så virker valget af undersøgt øje. <code>{{=Undersøgt: ~Øje}}</code> lader det følge feltet Øje.<br>Valglister: <span id="eLists"></span></div>
+En linje der starter med <code>?[Rygning]</code> er et afsnit, du slår til og fra. <code>?[!Rygning]</code> vises kun når afsnittet er slået fra. <code>?[Øje=OU]</code> vises kun når OU er valgt, og <code>?[Øje!=OU]</code> når OU ikke er valgt. De kan kombineres: <code>?[Biometri]?[Øje!=OS]</code>. Samme feltnavn flere steder udfyldes ét sted. Kald felterne fx <code>Tryk OD</code> og <code>Tryk OS</code>, så virker valget af undersøgt øje. <code>{{=Til: Oftalmoskopi§Dilateret}}</code> slår et afsnit til fra start. <code>{{=Undersøgt: ~Øje}}</code> lader det følge feltet Øje.<br>Valglister: <span id="eLists"></span></div>
   </div>
   <div class="df"><button class="ib del l" id="eDel">Slet</button><button class="ib" id="eDup">Lav variant</button><button class="ib" id="eCan">Annuller</button><button class="hb p" id="eSave">Gem</button></div>
 </dialog>
@@ -1016,7 +1048,8 @@ function pairEye(b){const b0=b;
   if(b!==b0&&!b.includes('{{=Undersøgt')){const i=b.indexOf('\n');b=b.slice(0,i)+'\n'+EYDIR+b.slice(i)}
   return b}
 /* a disease template must not claim a normal finding that contradicts the disease */
-const NOCLR='{{=Cornea: }}{{=Cornea OD: }}{{=Cornea OS: }}',DISDEF={o1:'{{=Lens: med katarakt}}',o39:'{{=Cornea: med guttae}}',o35:NOCLR,o36:NOCLR,o43:NOCLR,o44:NOCLR};
+const NOCLR='{{=Cornea: }}{{=Cornea OD: }}{{=Cornea OS: }}',DISDEF={o1:'{{=Lens: med katarakt}}',o39:'{{=Cornea: med guttae}}',o35:NOCLR,o36:NOCLR,o43:NOCLR,o44:NOCLR,
+  o8:'{{=Til: Oftalmoskopi§Dilateret | Oftalmoskopi§Periferi undersøgt}}{{=Periferi: }}{{=Periferi OD: }}{{=Periferi OS: }}'};
 const disDef=(id,b)=>{const d=DISDEF[id];if(!d||b.includes(d.slice(0,d.indexOf(':'))))return b;const i=b.indexOf('\n');return b.slice(0,i)+'\n'+d+b.slice(i)};
 const eyeCat=c=>c!=='Operation'&&c!=='Byggeklodser';
 for(const x of SEED){if(x.cat!=='Byggeklodser'){x.body=addDx(x.body);x.body=addSup(x.body)}if(KERIDS.includes(x.id))x.body=addKer(x.body);if(PLANIDS.includes(x.id))x.body=planify(x.body);if(RXIDS.includes(x.id))x.body=addRx(x.body);if(x.cat!=='Byggeklodser')x.body=addRef(x.body);if(eyeCat(x.cat))x.body=disDef(x.id,pairEye(x.body))}
@@ -1048,7 +1081,7 @@ const LSEED={
 'Tidligere sygdom':{o:["diabetes type 1", "diabetes type 2", "hypertension", "iskæmisk hjertesygdom", "apopleksi", "atopisk eksem", "astma", "rosacea", "reumatoid artritis", "Sjögrens syndrom", "anden autoimmun sygdom", "dissemineret sklerose", "søvnapnø", "Downs syndrom", "kræftsygdom"],sub:{},subm:{}},
 'OCT-fund':{o:['tør makula','let restvæske','intraretinal væske','subretinal væske','pigmentepitelløsning'],sub:{},subm:{}},
 };
-const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=35,SEP='›';
+const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=36,SEP='›';
 const cleanF=s=>String(s).split('/').map(x=>x.trim()).filter(Boolean).join('/');
 const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
 const obj=(o,f,m)=>Object.fromEntries(Object.entries(isObj(o)?o:{}).filter(([,v])=>f(v)).map(([k,v])=>[k,m(v)]));
@@ -1196,8 +1229,24 @@ function dropSeg(ln,omit,soft){let ph=[],p=ln.replace(RX,m=>{ph.push(m);return '
 function follow(t){for(const [n,f] of parse(full(t))){if(!f.follow||tch.has(n))continue;const ok=f.list?(L[f.list]?.o||[]):f.o,a=(vals[f.follow]?.s['']||[]).filter(x=>ok.includes(x));
   if(a.length)V(n).s['']=f.multi?a:[a[0]];else if(vals[n])vals[n].s['']=[]}}
 function applyDefaults(t){if(defFor===t.id)return;defFor=t.id;
+  for(const m of t.body.matchAll(/\{\{=\s*Til\s*:([^}]*)\}\}/g))for(const k of m[1].split('|'))if(k.trim())setO(k.trim(),true);
   for(const [n,f] of parse(full(t))){const ok=f.list?(L[f.list]?.o||[]):f.o,d=f.def.filter(x=>ok.includes(x));
     if(d.length&&!(vals[n]?.s['']||[]).length&&!vals[n]?.t)V(n).s['']=f.multi?d:[d[0]]}}
+
+/* sections switched on by the template ({{=Til: Afsnit | Blok§Afsnit}}) or by a finding; otch holds those the user has clicked, which are never changed again */
+let otch=new Set(),AP=new Set(),PC=false;
+const setO=(k,on)=>{if(otch.has(k)||(!on&&!AP.has(k)))return;if(on){if(!opts[k]){opts[k]=true;AP.add(k)}}else{delete opts[k];AP.delete(k)}};
+/* disease of the peripheral retina: the periphery is part of the examination, in mydriasis. The normal finding is then not filled in beforehand */
+const PDX=/^(DH33(0|1$|1E|2A|3|4|5)|DH35(1|2$|4|5E)|DH360J|DH431)/;
+const PFX=x=>/netløsning|netrift|vitrektomi|(^|\s)PDR|svær NPDR|^rift/i.test(x);
+function autoPer(t){const b=full(t),K='Oftalmoskopi§';if(!b.includes('['+K+'Periferi undersøgt]'))return;
+  const til=(t.body.match(/\{\{=\s*Til\s*:([^}]*)\}\}/)||['',''])[1].split('|').map(x=>x.trim());
+  const per=FL.some(([n,f])=>f.dx?(vals[n]?.dx||[]).some(x=>PDX.test(x.split(' ')[0])):/^(Fund|Konklusion|Indgreb|Retinopati O[DS])$/.test(n)&&(vals[n]?.s['']||[]).some(PFX)),
+    dil=per||!!vals['Dilatation']?.s['']?.length;
+  if(!til.includes(K+'Dilateret'))setO(K+'Dilateret',dil);
+  if(til.includes(K+'Periferi undersøgt'))return;
+  setO(K+'Periferi undersøgt',per);if(b.includes('?[Oftalmoskopi]'))setO('Oftalmoskopi',per);
+  if(per!==PC){PC=per;for(const [n,f] of FL)if(/^Periferi( O[DS])?$/.test(n)&&!vals[n]?.t){const a=vals[n]?.s['']||[];if(per?same(a,f.def):!a.length)V(n).s['']=per?[]:f.def.slice()}}}
 
 const V=n=>vals[n]??={s:{},t:''};
 function txt(n,p,o){const kp=p?p+SEP+o:o,ch=vals[n]?.s[kp]||[];if(!ch.length)return o;const a=ch.map(c=>txt(n,kp,c));return o+(a.length>1?` (${a.join(', ')})`:' '+a[0])}
@@ -1234,12 +1283,13 @@ const ABBR=/(?:^|[\s(])(?:pga|vedr|fx|f\.eks|evt|ca|inkl|ekskl|dvs|bl\.a|mht|jf|
 function build(t,html){
   const out=[],cards=[],ee=eyeEff(t);follow(t);OMX=new Set();EYX=new Set();MISS=[];SKP=0;
   DEFM=new Map([...parse(full(t))].map(([n,f])=>[n,f.def]));DATEM=new Map([...parse(full(t))].filter(([,f])=>f.date).map(([n,f])=>[n,f.date]));REFM=new Map([...parse(full(t))].filter(([,f])=>f.ref).map(([n,f])=>[n,f.ref]));
-  let prevOk=false;
+  let prevOk=false,first=-1,both=false;const box=[],bx=[];
   for(let ln of full(t).split('\n')){const wasOk=prevOk;prevOk=false;
-    if(ln[0]==='\u0001'){if(ln[1]==='G')cards.push(ln.slice(2));else if(ln[1]==='E')cards.pop();continue}if(DIRL.test(ln))continue;
+    if(ln[0]==='\u0001'){if(ln[1]==='G'){cards.push(ln.slice(2));bx.push(out.length)}else if(ln[1]==='E'){const g=cards.pop(),k=bx.pop();if(out.length>k&&out.slice(k).every(x=>/:\s*$/.test(x))){out.length=k;prevOk=false}if(out.length>k)box.push([g,CEY[g]||ee,out.length])}continue}if(DIRL.test(ln))continue;
     const h=head(ln),cg=cards[cards.length-1]??h?.parts.find(p=>p.s?.includes('§'))?.s.split('§')[0],ev=ee==='OU'&&!CEY[cg]?'OU':CEY[cg]||ee;if(h){if(!lineOn(h)){prevOk=wasOk;continue}ln=ln.slice(h.len)}
     let cont=false;if(ln.startsWith('+ ')){cont=true;ln=ln.slice(2)}
-    if(ev!=='OU'){const r=eyeLine(ln,ev);if(r===null){prevOk=wasOk;continue}ln=r}
+    if(ev!=='OU'){const r=eyeLine(ln,ev);if(r===null){prevOk=wasOk;continue}if(first<0)first=out.length;ln=r}
+    if(ev!==ee&&cards.length)both=true;
     if(omit.size&&[...ln.matchAll(RX)].some(x=>omit.has(pf(x[1]).name))){const r=dropSeg(ln,omit);r.gone.forEach(n=>OMX.add(n));if(r.ln===null)continue;ln=r.ln}
     const rxs=[...ln.matchAll(RX)].map(x=>pf(x[1])).filter(f=>f.rx||f.dx);
     if(rxs.length&&rxs.every(f=>!vals[f.name]?.rx?.length&&!vals[f.name]?.dx?.length))continue;
@@ -1258,6 +1308,11 @@ function build(t,html){
     const res=s+(html?esc(ln.slice(last)):ln.slice(last));
     if(cont&&wasOk)out[out.length-1]+=' '+res;else out.push(res);prevOk=true;
   }
+  /* an eye that was deselected by hand is named: once for the whole examination, or per card when the other eye was partly examined.
+     An eye that only follows Øje is left out without a word, since nobody has said that it was not examined */
+  const ot=e=>e==='OD'?'OS':'OD';
+  if(EY&&ee!=='OU'&&!both){const o=out.findIndex(x=>/^Objektivt:\s*$/.test(x)),i=o>=0?o+1:first;if(i>=0)out.splice(i,0,ot(ee)+' ikke undersøgt.')}
+  else for(const [g,e,i] of box.reverse())if(e!=='OU'&&(EY||CEY[g]))out.splice(i,0,`${html?esc(g):g} ${ot(e)}: Ikke undersøgt.`);
   return out.join('\n').replace(/\n{3,}/g,'\n\n').trim();
 }
 const clearDesc=(v,kp)=>{for(const k of Object.keys(v.s))if(k===kp||k.startsWith(kp+SEP))delete v.s[k]};
@@ -1396,7 +1451,7 @@ function deviates(n){if(vals[n]?.dx)return vals[n].dx.length>0;if(vals[n]?.d||va
 function renderForm(){
   const t=cur();
   if(!t){$('form').innerHTML='<div class="empty">Vælg eller opret en skabelon</div>';$('paper').textContent='';return}
-  applyDefaults(t);follow(t);const fb=full(t);FL=[...parse(fb)];FI=new Map(FL.map(([n],i)=>[n,i]));R=[];DEFM=new Map(FL.map(([n,f])=>[n,f.def]));FINDF=new Set();CARDF=new Map();build(t,false);
+  applyDefaults(t);follow(t);const fb=full(t);FL=[...parse(fb)];FI=new Map(FL.map(([n],i)=>[n,i]));autoPer(t);R=[];DEFM=new Map(FL.map(([n,f])=>[n,f.def]));FINDF=new Set();CARDF=new Map();build(t,false);
   let h=`<div class="ph"><div class="meta">${esc(label(t.cat+'|'+t.folder))}</div><h2>${esc(t.title)}</h2>
   <div class="acts"><button class="ib fav" id="fav" aria-pressed="${t.fav}">${t.fav?'★ Favorit':'☆ Favorit'}</button><button class="ib" id="var">Lav variant</button><button class="ib" id="edit">Rediger tekst</button><button class="ib eo${editOpts?' on':''}" id="eo">${editOpts?'✓ Færdig':'✎ Ret valg'}</button></div></div>`;
   h+=editOpts?'<div class="editbar"><b>Ret valg:</b> ✎ omdøber og × sletter et valg. Vælg et valg for at give det undervalg. Felter med fælles valgliste ændres i alle skabeloner, der bruger listen.</div>'
@@ -1445,7 +1500,7 @@ function renderPrev(){const t=cur();if(!t){$('paper').innerHTML='';PL=[];return}
   $('paper').innerHTML=h.map((x,k)=>x.trim()?`<div class="pl">${x}<button class="cpl" data-cl="${k}" title="Kopier teksten uden overskrift" aria-label="Kopier linjen uden overskrift">${CPI}</button><span class="nl">\n</span></div>`:'<div class="pl e"><span class="nl">\n</span></div>').join('')}
 /* a single line is copied without its heading ("Anamnese: …" gives only the text); earlier illness keeps its heading.
    A note in brackets in the heading, fx Oftalmoskopi OU (dilateret), is kept as a short first sentence */
-function noHead(x){if(/^Tidligere (øjen)?sygdom:/i.test(x))return x;const m=x.match(/^([^:.!?]{1,60}?):\s+(\S[\s\S]*)$/);if(!m)return x;
+function noHead(x){if(/^Tidligere (øjen)?sygdom:|: Ikke undersøgt\.$/i.test(x))return x;const m=x.match(/^([^:.!?]{1,60}?):\s+(\S[\s\S]*)$/);if(!m)return x;
   const par=m[1].match(/\(([^)]+)\)\s*$/);return (par?uc(par[1].trim())+'. ':'')+uc(m[2])}
 $('paper').addEventListener('click',async e=>{const b=e.target.closest('[data-cl]');if(!b)return;const x=noHead((PL[b.dataset.cl]||'').trim());if(!x)return;
   try{await navigator.clipboard.writeText(x);b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),1200);toast('Linje kopieret')}catch(err){toast('Kopiering blev afvist – markér teksten og kopier manuelt')}});
@@ -1460,6 +1515,7 @@ function checks(t){const r=[],vis=new Set(layout(full(t)).filter(x=>x.vis&&!OMX.
     if(f.dx&&one(oj))(v?.dx||[]).forEach((x,j)=>{const e=dxSide(n,j);if(one(e)&&e!==oj)r.push([n,`${x.split(' ')[0]} er sat til ${e}, men Øje er ${oj}`])});
     if(f.date==='siden'&&v?.d&&v.d>isoD(new Date()))r.push([n,`${n} ligger i fremtiden`])}
   const op=(vals['Operationsøje']?.s['']||[])[0];if(vis.has('Operationsøje')&&one(oj)&&op&&op!==oj)r.push(['Operationsøje',`Operationsøje er ${op}, men Øje er ${oj}`]);
+  if(one(oj)&&vis.has('Periferi')&&ee==='OU'&&!CEY.Oftalmoskopi&&/rift|netløsning|gitter/i.test(val('Periferi').replace(/uden huller eller rifter/,'')))r.push(['Periferi',`Fundet i perifere retina står for begge øjne (OU), men Øje er ${oj}. Brug “Forskellige fund OD/OS”`]);
   for(const e of ['',' OD',' OS']){const c='Cornea'+e;if(!vis.has(c)||!(vals[c]?.s['']||[]).includes('klar'))continue;
     for(const k of ['Makulering','Infiltrat','Guttae','Ødem','Epiteldefekt','Form']){const n=vis.has(k+e)?k+e:e?'':k,x=n&&vis.has(n)?val(n):'';if(x&&!/^(ingen|intet|intakt|lukket|normal)/i.test(x)){r.push([c,`Cornea${e} står som klar, men der er angivet ${lc(x)}${/^(Guttae|Ødem|Infiltrat|Epiteldefekt)$/.test(k)&&!lc(x).includes(k.toLowerCase())?' '+k.toLowerCase():''}`]);break}}}
   return r}
@@ -1470,10 +1526,10 @@ function renderChk(t){const m=MISS.length;CK=checks(t);
 document.querySelector('.prev').addEventListener('click',e=>{const g=e.target.closest('[data-go],[data-mn]');if(g){goField(g.dataset.go??g.dataset.mn);return}
   if(e.target.closest('#skipe')){SKIPE=!SKIPE;try{localStorage.setItem('makro.skip',SKIPE?'1':'0')}catch(x){}renderForm()}});
 /* a cleared or left note can be brought back for a few seconds */
-const snap=()=>({sel,vals:structuredClone(vals),opts:{...opts},omit:new Set(omit),EY,CEY:{...CEY},tch:new Set(tch),txOpen:new Set(txOpen),defFor});
-const dirty=()=>!!cur()&&(omit.size>0||!!EY||Object.values(opts).some(Boolean)||FL.some(([n])=>deviates(n)));
-const clearNote=()=>{vals={};opts={};omit=new Set();EY=null;CEY={};dxQ={};defFor=null;tch=new Set();rxX.clear();rxOpen=null;adding=renaming=editField=null;txOpen=new Set();$('reset').textContent='Nulstil';$('reset').classList.remove('hot')};
-function undoToast(m,s){toast(m);const e=$('toast'),b=document.createElement('button');b.textContent='Fortryd';b.onclick=()=>{clearNote();({sel,vals,opts,omit,EY,CEY,tch,txOpen,defFor}=s);e.classList.remove('on','act');renderList();renderForm()};e.append(b);e.classList.add('act');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on','act'),7000)}
+const snap=()=>({sel,vals:structuredClone(vals),opts:{...opts},omit:new Set(omit),EY,CEY:{...CEY},tch:new Set(tch),txOpen:new Set(txOpen),defFor,otch:new Set(otch),AP:new Set(AP),PC});
+const dirty=()=>!!cur()&&(omit.size>0||!!EY||Object.keys(opts).some(k=>opts[k]&&!AP.has(k))||otch.size>0||FL.some(([n])=>deviates(n)));
+const clearNote=()=>{vals={};opts={};otch=new Set();AP=new Set();PC=false;omit=new Set();EY=null;CEY={};dxQ={};defFor=null;tch=new Set();rxX.clear();rxOpen=null;adding=renaming=editField=null;txOpen=new Set();$('reset').textContent='Nulstil';$('reset').classList.remove('hot')};
+function undoToast(m,s){toast(m);const e=$('toast'),b=document.createElement('button');b.textContent='Fortryd';b.onclick=()=>{clearNote();({sel,vals,opts,omit,EY,CEY,tch,txOpen,defFor,otch,AP,PC}=s);e.classList.remove('on','act');renderList();renderForm()};e.append(b);e.classList.add('act');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on','act'),7000)}
 function renderAll(){renderCats();renderList();renderForm()}
 function pick(id){let s=null;if(id!==sel){if(dirty()&&!copied)s=snap();clearNote();sel=id;copied=false}renderList();renderForm();if(s)undoToast('Notatet blev ryddet',s)}
 let copied=false;
@@ -1547,7 +1603,7 @@ $('form').onclick=async e=>{
   if(b=g.closest('[data-tx]')){const n=FL[b.dataset.tx][0];txOpen.add(n);focusT='f'+b.dataset.tx;renderForm();return}
   if(b=g.closest('[data-g]')){const k=b.dataset.g,S=b.dataset.fnd?exp:col;S.has(k)?S.delete(k):S.add(k);renderForm();return}
   if(b=g.closest('[data-ar]')){const {n,p}=R[b.dataset.ar];adding={n,p};renaming=null;renderForm();return}
-  if(b=g.closest('[data-o]')){const vis0=new Set(layout(full(t)).filter(x=>x.vis).map(x=>x.n)),on=opts[b.dataset.o]=!opts[b.dataset.o];if(on&&b.dataset.gp){exp.add(b.dataset.gp);col.delete(b.dataset.gp)}
+  if(b=g.closest('[data-o]')){const vis0=new Set(layout(full(t)).filter(x=>x.vis).map(x=>x.n)),on=opts[b.dataset.o]=!opts[b.dataset.o];otch.add(b.dataset.o);AP.delete(b.dataset.o);if(on&&b.dataset.gp){exp.add(b.dataset.gp);col.delete(b.dataset.gp)}
     if(on)for(const it of layout(full(t))){const n=it.n,m=n?.match(/^(.*) (OD|OS)$/);if(m&&it.vis&&!vis0.has(n)&&vals[m[1]])vals[n]=structuredClone(vals[m[1]])}
     renderForm();return}
   if(b=g.closest('[data-ol]')){openLists(b.dataset.ol);return}
@@ -1710,7 +1766,7 @@ $('menu').onclick=e=>{const b=e.target.closest('[data-mi]');if(!b)return;const i
 addEventListener('pointerdown',e=>{if(!e.target.closest('#menu'))closeMenu()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 $('list').addEventListener('scroll',closeMenu);
-function delT(t){T=T.filter(x=>x!==t);if(sel===t.id){sel=null;vals={};opts={}}save();renderList();sel??=order[0]??null;renderAll();toast('Skabelon slettet')}
+function delT(t){T=T.filter(x=>x!==t);if(sel===t.id){sel=null;vals={};opts={};otch=new Set();AP=new Set();PC=false}save();renderList();sel??=order[0]??null;renderAll();toast('Skabelon slettet')}
 function tMenu(t,x,y){menu(x,y,[
   {l:'Åbn',f:()=>pick(t.id)},{l:'Lav variant',f:()=>variant(t)},
   {l:'Omdøb',f:async()=>{const n=(await ask({title:'Omdøb skabelon',lab:'Titel',value:t.title}))?.trim();if(n){t.title=n;save();renderAll()}}},
@@ -1760,12 +1816,12 @@ function openEd(t,d={}){
   $('eLists').textContent=Object.keys(L).sort(coll).map(n=>'@'+n).join('  ')||'ingen endnu';
   fillFl();$('eDel').hidden=$('eDup').hidden=!t;$('eDel').textContent='Slet';$('ed').showModal();$('eTitle').focus();
 }
-function variant(src){const t={...structuredClone(src),id:'t'+Date.now(),title:src.title+' – variant',base:src.base||src.id,uses:0,fav:false};T.push(t);sel=t.id;vals={};opts={};defFor=null;save();renderAll();openEd(t)}
+function variant(src){const t={...structuredClone(src),id:'t'+Date.now(),title:src.title+' – variant',base:src.base||src.id,uses:0,fav:false};T.push(t);sel=t.id;vals={};opts={};otch=new Set();AP=new Set();PC=false;defFor=null;save();renderAll();openEd(t)}
 $('new').onclick=()=>openEd(null);
 $('eCan').onclick=()=>$('ed').close();
 $('eSave').onclick=()=>{
   const d={title:$('eTitle').value.trim()||'Uden titel',cat:$('eCat').value,folder:cleanF($('eFold').value),tags:$('eTags').value.trim(),body:$('eBody').value};
-  if(editing)Object.assign(editing,d);else{const t=fix({id:'t'+Date.now(),...d});T.push(t);sel=t.id;vals={};opts={}}
+  if(editing)Object.assign(editing,d);else{const t=fix({id:'t'+Date.now(),...d});T.push(t);sel=t.id;vals={};opts={};otch=new Set();AP=new Set();PC=false}
   for(const f of parse(d.body).values())if(f.list&&!L[f.list])L[f.list]=fixL({});saveL();
   save();$('ed').close();renderAll();toast('Skabelon gemt');
 };
@@ -1781,7 +1837,7 @@ $('ioImp').onclick=()=>{
   try{const d=JSON.parse($('io').value),ts=Array.isArray(d)?d:d?.templates;if(!Array.isArray(ts)||!ts.every(t=>t&&typeof t.body==='string'))throw 0;
     T=ts.map((t,i)=>fix({id:t.id??'i'+i,...t}));FD=new Set(Array.isArray(d?.folders)?d.folders.map(String):[]);
     if(isObj(d?.lists))L=Object.fromEntries(Object.entries(d.lists).map(([k,v])=>[cleanN(k),fixL(v)]));
-    sel=null;vals={};opts={};save();saveL();saveFD();$('iod').close();renderList();sel=order[0]??null;renderAll();toast(`${T.length} skabeloner importeret`)}
+    sel=null;vals={};opts={};otch=new Set();AP=new Set();PC=false;save();saveL();saveFD();$('iod').close();renderList();sel=order[0]??null;renderAll();toast(`${T.length} skabeloner importeret`)}
   catch(e){toast('Teksten kunne ikke læses som skabeloner')}
 };
 
@@ -1925,15 +1981,16 @@ if(!fresh&&+ls(VKEY,0)<32){const P=L['Præparater'],v=LSEED['Præparater'];if(P)
 if(!fresh&&+ls(VKEY,0)<33){const o=T.find(t=>t.id==='o33');if(o&&o.body.includes('Indledning: {{Indledning: Planlagt kontrol | Ekstra kontrol | Kontrol efter behandling}} af {{Årsag}} {{Øje: OD | OS | OU}}.\n'))o.body=o.body.replace('Indledning: {{Indledning: Planlagt kontrol | Ekstra kontrol | Kontrol efter behandling}} af {{Årsag}} {{Øje: OD | OS | OU}}.\n','?[Indledning!=Kontrol efter operation] Indledning: {{Indledning: Planlagt kontrol | Ekstra kontrol | Kontrol efter behandling | Kontrol efter operation}} af {{Årsag}} {{Øje: OD | OS | OU}}.\n?[Indledning=Kontrol efter operation] Indledning: {{Indledning}} med {{Operation: @Operationer}} {{Øje}} {{Operationsdato: %siden}}.\n');save()}
 if(!fresh&&+ls(VKEY,0)<34){const o=T.find(t=>t.id==='o31');if(o&&!o.body.includes('?[Dilateret]'))for(const [a,b] of [['?[!Forskellige fund OD/OS] Oftalmoskopi OU ({{Pupil: @Pupil | dilateret*}}): ','?[!Forskellige fund OD/OS]?[Dilateret] Oftalmoskopi OU (dilateret):\n?[!Forskellige fund OD/OS]?[!Dilateret] Oftalmoskopi OU (ikke-dilateret):\n?[!Forskellige fund OD/OS] + '],['?[Forskellige fund OD/OS] Oftalmoskopi OD ({{Pupil}}): ','?[Forskellige fund OD/OS]?[Dilateret] Oftalmoskopi OD (dilateret):\n?[Forskellige fund OD/OS]?[!Dilateret] Oftalmoskopi OD (ikke-dilateret):\n?[Forskellige fund OD/OS] + '],['?[Forskellige fund OD/OS] Oftalmoskopi OS ({{Pupil}}): ','?[Forskellige fund OD/OS]?[Dilateret] Oftalmoskopi OS (dilateret):\n?[Forskellige fund OD/OS]?[!Dilateret] Oftalmoskopi OS (ikke-dilateret):\n?[Forskellige fund OD/OS] + ']])o.body=o.body.split(a).join(b);save()}
 if(!fresh&&+ls(VKEY,0)<35){for(const t of T)if(eyeCat(t.cat))t.body=disDef(t.id,pairEye(t.body));save()}
+if(!fresh&&+ls(VKEY,0)<36){for(const t of T)if(t.id==='o8'||t.base==='o8')t.body=disDef('o8',t.body);save()}
 try{localStorage.setItem(VKEY,VER)}catch(e){}
 
 {const v=document.querySelector('meta[name=makro-build]')?.content;if(v&&$('bver')){$('bver').textContent='Version '+v+'. ';if(window.makroCheck){const b=document.createElement('button');b.className='lnk';b.textContent='Søg efter opdatering';b.onclick=()=>makroCheck(true);$('bver').append(b)}}}
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({sel,vals,opts,cat,q,dv:1,exp:[...exp],col:[...col],om:[...omit],ey:EY,cey:CEY}));
+hot?.snapshot?.(()=>({sel,vals,opts,cat,q,dv:1,exp:[...exp],col:[...col],om:[...omit],ey:EY,cey:CEY,ot:[...otch],ap:[...AP],pc:PC}));
 const start=d=>{
   if(d&&d.sel&&T.some(t=>t.id===d.sel)){sel=d.sel;opts=d.opts||{};cat=d.cat||'Alle';q=d.q||'';$('q').value=q;
     for(const [k,v] of Object.entries(d.vals||{}))if(v&&isObj(v.s)){vals[k]={s:obj(v.s,Array.isArray,a=>a.map(String)),t:String(v.t??'')};if(isObj(v.r))vals[k].r=obj(v.r,z=>typeof z==='string',String);if(Array.isArray(v.dx))vals[k].dx=v.dx.map(String);if(Array.isArray(v.dxe))vals[k].dxe=v.dxe.map(x=>x==null?undefined:String(x));if(typeof v.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(v.d))vals[k].d=v.d;if(Array.isArray(v.rx))vals[k].rx=v.rx.filter(isObj).map(r=>({d:String(r.d??''),e:String(r.e??''),f:String(r.f??''),v:String(r.v??''),x:String(r.x??'')}))}}
-  if(d&&d.sel===sel&&d.dv===1)defFor=sel;if(Array.isArray(d?.exp))exp=new Set(d.exp.map(String));if(Array.isArray(d?.col))col=new Set(d.col.map(String));if(d&&d.sel===sel&&Array.isArray(d.om))omit=new Set(d.om.map(String));if(d&&d.sel===sel){if(EYES.includes(d.ey))EY=d.ey;for(const [k,v] of Object.entries(isObj(d.cey)?d.cey:{}))if(EYES.includes(v))CEY[k]=v}renderCats();renderList();if(!sel)sel=order[0]??null;renderForm();
+  if(d&&d.sel===sel&&d.dv===1)defFor=sel;if(d&&d.sel===sel){if(Array.isArray(d.ot))otch=new Set(d.ot.map(String));if(Array.isArray(d.ap))AP=new Set(d.ap.map(String));PC=!!d.pc}if(Array.isArray(d?.exp))exp=new Set(d.exp.map(String));if(Array.isArray(d?.col))col=new Set(d.col.map(String));if(d&&d.sel===sel&&Array.isArray(d.om))omit=new Set(d.om.map(String));if(d&&d.sel===sel){if(EYES.includes(d.ey))EY=d.ey;for(const [k,v] of Object.entries(isObj(d.cey)?d.cey:{}))if(EYES.includes(v))CEY[k]=v}renderCats();renderList();if(!sel)sel=order[0]??null;renderForm();
 };
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
