@@ -6,7 +6,7 @@
 <title>Makro</title>
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1f28" media="(prefers-color-scheme: dark)">
-<meta name="makro-build" content="2026-12-22.2">
+<meta name="makro-build" content="2026-12-22.3">
 <script>/* installable app: only on the GitHub Pages copy, where manifest.webmanifest, sw.js and icons/ sit beside this page */
 if(/\.github\.io$/.test(location.hostname)){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png'],['icon','icons/icon-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}
   for(const [n,c] of [['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-title','Makro'],['apple-mobile-web-app-status-bar-style','default']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}
@@ -290,6 +290,13 @@ dialog{border-radius:24px}.dh{background:none;color:var(--ink);font-size:24px;pa
 #menu{border-radius:16px}#toast{border-radius:999px;padding:12px 22px}#toast.act{padding-right:8px}#toast button{border-radius:999px;padding:7px 16px}#upd{border-radius:999px;background:var(--red);color:#fff}
 .help{border-radius:14px}:focus-visible{outline-width:2px}
 @media(max-width:680px){header h1{margin-right:0;flex:1 1 100%}.sb{flex-basis:100%}header{gap:8px}.hb{flex:1 1 auto;padding:0 8px;font-size:13px;white-space:nowrap}.sb kbd{display:none}}
+.rxr{border-radius:18px;padding:12px 14px}.rxqk{margin-top:2px;background:var(--card)}.rxhint{font-size:13px;color:var(--acc);font-weight:500;padding:5px 12px 0}.rxhint:empty{display:none}
+.rxs{border-top:1px solid var(--line);margin-top:8px}.rxs+.rxs{margin-top:0}.rxsh{display:flex;align-items:center}.rxst{flex:1;display:flex;gap:8px;align-items:center;border:0;background:none;text-align:left;min-height:42px;font-weight:600;font-size:14.5px;padding:4px 0}
+.rxst i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:var(--accs);color:var(--acc);display:grid;place-items:center;font-size:12px}.rxst em{font-style:normal;color:var(--mut);font-weight:500}
+.rxb{padding:0 0 12px}.rxk{grid-template-columns:92px minmax(0,1fr)}.rxr .seg.nm{max-width:100%;flex-wrap:wrap}.rxr .seg.nm button{min-width:38px;padding:5px 8px}
+.rxdu{display:inline-flex;gap:6px;align-items:center}.fc .rxdu input{width:58px;margin:0;text-align:center;padding:5px 6px;min-height:36px;border-radius:14px}
+.rxft{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;border-top:1px solid var(--line);padding-top:9px}.rxtp{display:inline-flex;gap:5px;align-items:center;font-size:13px;color:var(--mut)}.rxtot{font-size:12.5px;color:var(--mut);margin-top:7px}
+@media(max-width:680px){.rxk{grid-template-columns:minmax(0,1fr)}.rxl{padding-top:4px}}
 </style>
 </head>
 <body>
@@ -1073,15 +1080,15 @@ const LSEED={
 'Periferi':{o:['overalt tilliggende uden huller eller rifter','med rift','med gitterdegeneration','med netløsning'],sub:{},subm:{}},
 'Plan':{o:['Dråber efter afdelingens standard','Kontrol','Kontrol hos praktiserende øjenlæge','Næste injektion','Observation','Behandling','Opskrives til operation','Operation som planlagt','Henvises til','Ses akut i dag','Ambulant tid bestilles','Afsluttes','Genhenvisning ved forværring','Patienten er informeret og indforstået med planen'],sub:{'Næste injektion':['om 4 uger','om 6 uger','om 8 uger','om 10 uger','om 12 uger','om 16 uger'],'Henvises til':['vitreoretinal kirurgi','plastikkirurgisk afdeling','Mohs-kirurgi','pakkeforløb','anden afdeling'],'Kontrol':['i morgen','dag 1','om 2–3 dage','om 1 uge', 'om 2 uger', 'om 4 uger', 'om 3 måneder', 'om 6 måneder', 'om 1 år'],'Kontrol hos praktiserende øjenlæge':['om 1 uge','om 2–4 uger', 'om 2 uger', 'om 4 uger', 'om 3 måneder', 'om 6 måneder', 'om 1 år'],'Observation':['uden behandling','med uændret behandling'],'Behandling':['fortsætter uændret','intensiveres','nedtrappes','opstartes'],'Afsluttes':['til praktiserende øjenlæge','til egen læge']},subm:{}},
 'Operationer':{o:['fakoemulsifikation med IOL-implantation','fakoemulsifikation med torisk IOL-implantation','DMEK','DMEK kombineret med kataraktoperation','DSAEK','perforerende keratoplastik','DALK','crosslinking','sekundær IOL-implantation','IOL-udskiftning','YAG-kapsulotomi','pterygiumexcision med konjunktivaltransplantat','amnionmembrantransplantation','ny luftinjektion (rebubbling)','stromal punktur','fototerapeutisk keratektomi','epiteldebridement','amnionmembran på cornea'],sub:{},subm:{}},
-'Præparater':{o:['Maxidex øjendråber (dexamethason 0,1%)','Pred Forte øjendråber (prednisolonacetat 1%)','FML Liquifilm øjendråber (fluorometholon 0,1%)','Lotemax øjendråber (loteprednol 0,5%)','Tobradex øjendråber (dexamethason og tobramycin)','Kloramfenikol DAK øjendråber (kloramfenikol 0,5%)','Vigamox øjendråber (moxifloxacin 0,5%)','Nevanac øjendråber (nepafenac 0,1%)','Acular øjendråber (ketorolac 0,5%)','Minims Cyclopentolat øjendråber (cyclopentolat 1%)','Minims Atropin øjendråber (atropin 1%)','Natriumklorid 5% øjendråber','Natriumklorid 5% øjensalve','Zovirax øjensalve (aciclovir 3%)','Ciloxan øjensalve (ciprofloxacin 0,3%)','Kloramfenikol DAK øjensalve (kloramfenikol 1%)','Gentamicin øjensalve (gentamicin 0,3%)','Ikervis øjendråber (ciclosporin 0,1%)','Timosan øjendråber (timolol 0,5%)','Xalatan øjendråber (latanoprost 0,005%)','Yellox øjendråber (bromfenac 0,09%)','Mydriacyl øjendråber (tropicamid 1%)','Minims Phenylephrin øjendråber (phenylephrin 10%)','PHMB 0,02% øjendråber (sygehusapotek)','Klorhexidin 0,02% øjendråber (sygehusapotek)','Fugtende øjendråber uden konserveringsmiddel'],
-  sub:{'Maxidex øjendråber (dexamethason 0,1%)':['1 dråbe 4 gange dagligt'],'Pred Forte øjendråber (prednisolonacetat 1%)':['1 dråbe 4 gange dagligt'],'FML Liquifilm øjendråber (fluorometholon 0,1%)':['1 dråbe 2 gange dagligt'],'Lotemax øjendråber (loteprednol 0,5%)':['1 dråbe 4 gange dagligt'],'Tobradex øjendråber (dexamethason og tobramycin)':['1 dråbe 4 gange dagligt'],'Kloramfenikol DAK øjendråber (kloramfenikol 0,5%)':['1 dråbe 4 gange dagligt'],'Vigamox øjendråber (moxifloxacin 0,5%)':['1 dråbe 3 gange dagligt'],'Nevanac øjendråber (nepafenac 0,1%)':['1 dråbe 3 gange dagligt'],'Acular øjendråber (ketorolac 0,5%)':['1 dråbe 3 gange dagligt'],'Minims Cyclopentolat øjendråber (cyclopentolat 1%)':['1 dråbe 2 gange dagligt'],'Minims Atropin øjendråber (atropin 1%)':['1 dråbe 1 gang dagligt'],'Natriumklorid 5% øjendråber':['1 dråbe 4 gange dagligt'],'Natriumklorid 5% øjensalve':['til natten'],'Zovirax øjensalve (aciclovir 3%)':['5 gange dagligt'],'Ciloxan øjensalve (ciprofloxacin 0,3%)':['3 gange dagligt'],'Kloramfenikol DAK øjensalve (kloramfenikol 1%)':['3 gange dagligt','til natten'],'Gentamicin øjensalve (gentamicin 0,3%)':['3 gange dagligt'],'Ikervis øjendråber (ciclosporin 0,1%)':['1 dråbe til natten'],'Timosan øjendråber (timolol 0,5%)':['1 dråbe 2 gange dagligt'],'Xalatan øjendråber (latanoprost 0,005%)':['1 dråbe til natten'],'Yellox øjendråber (bromfenac 0,09%)':['1 dråbe 2 gange dagligt'],'Mydriacyl øjendråber (tropicamid 1%)':['1 dråbe 3 gange med 10 minutters interval før operationen'],'Minims Phenylephrin øjendråber (phenylephrin 10%)':['1 dråbe 3 gange med 10 minutters interval før operationen'],'Fugtende øjendråber uden konserveringsmiddel':['1 dråbe efter behov']},subm:{}},
+'Præparater':{o:['Maxidex øjendråber (dexamethason 0,1%)','Pred Forte øjendråber (prednisolonacetat 1%)','FML Liquifilm øjendråber (fluorometholon 0,1%)','Lotemax øjendråber (loteprednol 0,5%)','Tobradex øjendråber (dexamethason og tobramycin)','Kloramfenikol DAK øjendråber (kloramfenikol 0,5%)','Vigamox øjendråber (moxifloxacin 0,5%)','Nevanac øjendråber (nepafenac 0,1%)','Acular øjendråber (ketorolac 0,5%)','Minims Cyclopentolat øjendråber (cyclopentolat 1%)','Minims Atropin øjendråber (atropin 1%)','Natriumklorid 5% øjendråber','Natriumklorid 5% øjensalve','Zovirax øjensalve (aciclovir 3%)','Ciloxan øjensalve (ciprofloxacin 0,3%)','Kloramfenikol DAK øjensalve (kloramfenikol 1%)','Gentamicin øjensalve (gentamicin 0,3%)','Neutral øjensalve','Ikervis øjendråber (ciclosporin 0,1%)','Timosan øjendråber (timolol 0,5%)','Xalatan øjendråber (latanoprost 0,005%)','Yellox øjendråber (bromfenac 0,09%)','Mydriacyl øjendråber (tropicamid 1%)','Minims Phenylephrin øjendråber (phenylephrin 10%)','PHMB 0,02% øjendråber (sygehusapotek)','Klorhexidin 0,02% øjendråber (sygehusapotek)','Fugtende øjendråber uden konserveringsmiddel'],
+  sub:{'Maxidex øjendråber (dexamethason 0,1%)':['1 dråbe 4 gange dagligt'],'Pred Forte øjendråber (prednisolonacetat 1%)':['1 dråbe 4 gange dagligt'],'FML Liquifilm øjendråber (fluorometholon 0,1%)':['1 dråbe 2 gange dagligt'],'Lotemax øjendråber (loteprednol 0,5%)':['1 dråbe 4 gange dagligt'],'Tobradex øjendråber (dexamethason og tobramycin)':['1 dråbe 4 gange dagligt'],'Kloramfenikol DAK øjendråber (kloramfenikol 0,5%)':['1 dråbe 4 gange dagligt'],'Vigamox øjendråber (moxifloxacin 0,5%)':['1 dråbe 3 gange dagligt'],'Nevanac øjendråber (nepafenac 0,1%)':['1 dråbe 3 gange dagligt'],'Acular øjendråber (ketorolac 0,5%)':['1 dråbe 3 gange dagligt'],'Minims Cyclopentolat øjendråber (cyclopentolat 1%)':['1 dråbe 2 gange dagligt'],'Minims Atropin øjendråber (atropin 1%)':['1 dråbe 1 gang dagligt'],'Natriumklorid 5% øjendråber':['1 dråbe 4 gange dagligt'],'Natriumklorid 5% øjensalve':['til natten'],'Zovirax øjensalve (aciclovir 3%)':['5 gange dagligt'],'Ciloxan øjensalve (ciprofloxacin 0,3%)':['3 gange dagligt'],'Kloramfenikol DAK øjensalve (kloramfenikol 1%)':['3 gange dagligt','til natten'],'Gentamicin øjensalve (gentamicin 0,3%)':['3 gange dagligt'],'Neutral øjensalve':['til natten'],'Ikervis øjendråber (ciclosporin 0,1%)':['1 dråbe til natten'],'Timosan øjendråber (timolol 0,5%)':['1 dråbe 2 gange dagligt'],'Xalatan øjendråber (latanoprost 0,005%)':['1 dråbe til natten'],'Yellox øjendråber (bromfenac 0,09%)':['1 dråbe 2 gange dagligt'],'Mydriacyl øjendråber (tropicamid 1%)':['1 dråbe 3 gange med 10 minutters interval før operationen'],'Minims Phenylephrin øjendråber (phenylephrin 10%)':['1 dråbe 3 gange med 10 minutters interval før operationen'],'Fugtende øjendråber uden konserveringsmiddel':['1 dråbe efter behov']},subm:{}},
 'Dosering':{o:['1 dråbe 1 gang dagligt','1 dråbe 2 gange dagligt','1 dråbe 3 gange dagligt','1 dråbe 4 gange dagligt','1 dråbe 6 gange dagligt','1 dråbe hver 2. time i vågen tid','1 dråbe hver time i vågen tid','1 dråbe til natten','1 dråbe efter behov','1 dråbe 3 gange med 10 minutters interval før operationen','5 gange dagligt','til natten'],sub:{},subm:{}},
 'Varighed':{o:['på operationsdagen','fra 3 dage før operationen','i 1 uge','i 2 uger','i 3 uger','i 4 uger','i 6 uger','i 3 måneder','indtil næste kontrol','som fast behandling','herefter nedtrapning med 1 dråbe hver uge','pauseres','seponeres'],sub:{},subm:{}},
 'Diagnosekoder':{o:[],sub:{},subm:{}},
 'Tidligere sygdom':{o:["diabetes type 1", "diabetes type 2", "hypertension", "iskæmisk hjertesygdom", "apopleksi", "atopisk eksem", "astma", "rosacea", "reumatoid artritis", "Sjögrens syndrom", "anden autoimmun sygdom", "dissemineret sklerose", "søvnapnø", "Downs syndrom", "kræftsygdom"],sub:{},subm:{}},
 'OCT-fund':{o:['tør makula','let restvæske','intraretinal væske','subretinal væske','pigmentepitelløsning'],sub:{},subm:{}},
 };
-const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=36,SEP='›';
+const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=37,SEP='›';
 const cleanF=s=>String(s).split('/').map(x=>x.trim()).filter(Boolean).join('/');
 const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
 const obj=(o,f,m)=>Object.fromEntries(Object.entries(isObj(o)?o:{}).filter(([,v])=>f(v)).map(([k,v])=>[k,m(v)]));
@@ -1255,7 +1262,37 @@ let DEFM=new Map(),exp=new Set(),txOpen=new Set(),focusT=null;
 const SALVE=d=>/salve|\bgel\b/i.test(d||'');
 const salv=x=>x.replace(/^1 dråbe /,'').replace(/\b1 dråbe\b/g,'1 dosering').replace(/\b(\d+) dråber\b/g,'$1 doseringer');
 const rxC=(r,x)=>x&&SALVE(r.d)?salv(x):x;
-const rxLine=r=>[r.d,r.e,rxC(r,r.f),rxC(r,r.v)].filter(Boolean).join(' ')+(r.x?.trim()?', '+r.x.trim():'')+'.';
+/* a regimen is one or more steps {f: how often, v: how long}. The text of a step is what is stored; rxP reads it, and also reads shorthand:
+   "4x", "h2" (hver 2. time), "h1 vågen", "nat", "pn", each with a duration such as 1u, 3d or 2m; steps are divided by a comma */
+const NUMW={en:1,anden:2,andet:2,tredje:3,fjerde:4,halve:.5};
+function rxP(x){x=x.trim().toLowerCase().replace(/\s+/g,' ');let c=1,m,w='',nt=false;
+  if(m=x.match(/^(\d+) (?:dråber?|dosering(?:er)?) (?=\D|\d+ ?(?:x|g))/)){c=+m[1];x=x.slice(m[0].length)}
+  if(/^(seponeres|seponer|sep|stop|ophør)$/.test(x))return {k:'s',c};
+  if(/^(pn|p\.n\.|ved behov|efter behov|behov)$/.test(x))return {k:'p',c};
+  if(/^(nat|til natten|aften|til nat)$/.test(x))return {k:'n',c};
+  if(m=x.match(/^(.+?) ?(?:\+|og) ?(?:til )?nat(?:ten)?$/)){nt=true;x=m[1]}
+  if(m=x.match(/^(.+?) ?(i vågen tid|vågen|vt|døgnet rundt|døgn|dr)$/)){w=/^(døgn|dr)/.test(m[2])?'døgnet rundt':'i vågen tid';x=m[1]}
+  if((m=x.match(/^(\d{1,2}) ?(?:x|gange?|g)?(?: ?(?:dagligt|dagl\.?|d))?$/))&&!w&&+m[1]>0&&+m[1]<=24)return {k:'x',n:+m[1],nt,c};
+  if((m=x.match(/^hver (?:(\d+)\.?|(anden|andet|tredje|fjerde)) dag$/))&&!w)return {k:'d',n:+m[1]||NUMW[m[2]],nt,c};
+  if(m=x.match(/^(?:q|h|hver) ?(?:(\d+)\.? ?|(anden|andet|tredje|fjerde|halve) ?)?(?:t|h|time|timer)?$/)){const n=m[1]?+m[1]:m[2]?NUMW[m[2]]:1;return n>0&&n<=12?{k:'h',n,w,nt,c}:null}
+  if((m=x.match(/^(\d{1,2})\.? ?(?:t|time|timer)$/))&&+m[1]>0&&+m[1]<=12)return {k:'h',n:+m[1],w,nt,c};
+  return null}
+const rxF=m=>(m.c>1?m.c+' dråber ':'')+({x:()=>`${m.n} ${m.n===1?'gang':'gange'} dagligt`,h:()=>`hver ${m.n===.5?'halve ':m.n===1?'':m.n+'. '}time${m.w?' '+m.w:''}`,d:()=>`hver ${m.n}. dag`,n:()=>'til natten',p:()=>'efter behov',s:()=>'seponeres'}[m.k]())+(m.nt?' og til natten':'');
+const DUR={d:['dag','dage'],u:['uge','uger'],m:['måned','måneder']},DURX='(?:i |x ?)?(\\d{1,3}) ?(d|dage?|u|uger?|m|mdr?\\.?|måned(?:er)?)';
+const durF=(n,u)=>`i ${n} ${DUR[u][+n===1?0:1]}`;
+function rxStep(x){x=x.trim();if(!x)return null;let v='',m;const l=x.toLowerCase();
+  if(m=l.match(new RegExp('^(.*?)(?:^| )'+DURX+'$')))v=durF(+m[2],m[3][0]);
+  else if(m=l.match(/^(.*?) ?(indtil næste kontrol|til næste kontrol|til kontrol)$/))v='indtil næste kontrol';
+  else if(m=l.match(/^(.*?) ?(som fast behandling|fast)$/))v='som fast behandling';
+  else for(const o of lst('Varighed').o)if(l.endsWith(' '+o.toLowerCase())){m=[l,l.slice(0,-o.length-1)];v=o;break}
+  const f=(m?m[1]:l).trim(),p=f?rxP(f):null;return p?{f:rxF(p),v}:!f&&v?{f:'',v}:null}
+function rxReg(x){const a=x.split(/\s*(?:[,;>→]|\b(?:derefter|herefter)\b)\s*/i).filter(Boolean).map(rxStep);return a.length&&a.every(Boolean)?a:null}
+const rxS=r=>{if(!Array.isArray(r.s)||!r.s.length){r.s=rxReg([r.f,r.v].filter(Boolean).join(' '))||[{f:r.f||'',v:r.v||''}]}return r.s};
+const rxTxt=r=>rxC(r,rxS(r).filter(z=>z.f||z.v).map((z,i)=>{const p=rxP(z.f);return (i===0&&p&&p.k!=='s'&&p.c===1?'1 dråbe ':'')+[z.f,z.v].filter(Boolean).join(' ')}).join(', derefter '));
+const rxLine=r=>[r.d,r.e,rxTxt(r)].filter(Boolean).join(' ')+(r.x?.trim()?', '+r.x.trim():'')+'.';
+const rxDays=v=>{const m=(v||'').match(/^i (\d+) (dag|uge|måned)/);return m?m[1]*{dag:1,uge:7,'måned':30}[m[2]]:0};
+/* tapering: one time a day less for each step. From hourly drops the interval is lengthened first */
+const rxDown=p=>p.k==='h'?(p.n<1?{...p,n:1}:p.n<2?{...p,n:2}:{k:'x',n:p.n<3?6:p.n<4?5:4,c:p.c}):p.k==='x'&&p.n>1?{k:'x',n:p.n-1,c:p.c}:null;
 let DATEM=new Map();
 const isoD=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 function ago(iso){const [y,m,d]=iso.split('-').map(Number),t=new Date(),a=Date.UTC(y,m-1,d),b=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()),n=Math.round((b-a)/864e5);
@@ -1370,19 +1407,32 @@ function rowHtml(t,n,p,extra=''){
 const EYES=['OD','OS','OU'];
 const lst=k=>L[k]??=fixL({});
 function rxHtml(t,n,i,f){
-  const rows=vals[n]?.rx||[],P=lst(f.rx),D=lst('Dosering').o,VA=lst('Varighed').o;
-  let h='<div class="rx">';
-  rows.forEach((r,j)=>{const own=(P.sub[r.d]||[]).map(x=>rxC(r,x)),ds=rxOpts(f,r,'f'),VA=rxOpts(f,r,'v');
-    const ch=(arr,cur,k,dfl=[])=>(cur&&!rxX.has(n+'#'+j+'#'+k)?[cur]:arr).map(x=>[x,arr.indexOf(x)]).filter(([,q])=>q>=0).map(([x,q])=>`<button class="chip${x===cur?' on':''}${dfl.includes(x)?' def':''}"${dfl.includes(x)?` title="Standarddosering for ${esc(r.d)}"`:''} data-rxc="${i}|${j}|${k}|${q}" aria-pressed="${x===cur}">${esc(x)}</button>`).join('');
-    h+=`<div class="rxr"><div class="rxh"><b>${esc(r.d)}</b><span class="seg" role="group" aria-label="Øje">${EYES.map(e=>`<button class="${r.e===e?'on':''}" data-rxe="${i}|${j}|${e}" aria-pressed="${r.e===e}">${e}</button>`).join('')}</span><button class="rxx" data-rxx="${i}|${j}" title="Fjern præparat" aria-label="Fjern ${esc(r.d)}">×</button></div>
-    <div class="rxk"><span class="rxl">Dosering</span><div class="chips">${ch(ds,r.f,'f',own)}${r.f&&!rxX.has(n+'#'+j+'#f')?`<button class="chip add sm" data-rxs="${i}|${j}|f">Skift</button>`:`<button class="chip add sm" data-rxn="${i}|${j}|f">+ valg</button>`}</div></div>
-    <div class="rxk"><span class="rxl">Varighed</span><div class="chips">${ch(VA,r.v,'v')}${r.v&&!rxX.has(n+'#'+j+'#v')?`<button class="chip add sm" data-rxs="${i}|${j}|v">Skift</button>`:`<button class="chip add sm" data-rxn="${i}|${j}|v">+ valg</button>`}${r.x!==undefined&&(r.x||txOpen.has(n+'#'+j))?'':`<button class="chip add sm" data-rxb="${i}|${j}">+ bemærkning</button>`}</div></div>
-    ${r.x||txOpen.has(n+'#'+j)?`<input class="rxin" id="rx${i}_${j}" data-rxt="${i}|${j}" value="${esc(r.x||'')}" placeholder="Bemærkning, fx herefter nedtrapning">`:''}</div>`});
+  const rows=vals[n]?.rx||[],P=lst(f.rx);const preo=x=>/præoperativ/i.test(n)||!/før operation/i.test(x);let h='<div class="rx">';
+  rows.forEach((r,j)=>{const st=rxS(r),sv=SALVE(r.d),own=P.sub[r.d]||[],txt=rxTxt(r),std=own.length&&rxC(r,rxTxt({d:r.d,f:own[0]}))===txt,a=`${i}|${j}`;
+    const b=(l,on,s,k,v,t='')=>`<button class="${on?'on':''}" data-rq="${a}|${s}|${k}|${v}" aria-pressed="${on}"${t?` title="${t}"`:''}>${l}</button>`,pill=(l,on,s,k,v)=>`<button class="chip${on?' on':''}" data-rq="${a}|${s}|${k}|${v}" aria-pressed="${on}">${esc(l)}</button>`;
+    h+=`<div class="rxr"><div class="rxh"><b>${esc(r.d)}</b><span class="seg" role="group" aria-label="Øje">${EYES.map(e=>`<button class="${r.e===e?'on':''}" data-rxe="${a}|${e}" aria-pressed="${r.e===e}">${e}</button>`).join('')}</span><button class="rxx" data-rxx="${a}" title="Fjern præparat" aria-label="Fjern ${esc(r.d)}">×</button></div>
+    <input class="rxin rxqk" id="rq${i}_${j}" data-rxq="${a}" autocomplete="off" aria-label="Skriv regime for ${esc(r.d)}" placeholder="Skriv fx h2 3d, 6x 1u, 4x 2u"><div class="rxhint" id="rh${i}_${j}" aria-live="polite"></div>`;
+    const saved=own.map((o,q)=>[rxTxt({d:r.d,f:o}),q]).filter(([o])=>o&&o!==txt);
+    if(saved.length)h+=`<div class="rxk"><span class="rxl">Gemt</span><div class="chips">${saved.map(([o,q])=>`<button class="chip" data-rxg="${a}|${q}">${esc(o)}</button>`).join('')}</div></div>`;
+    st.forEach((z,s)=>{const p=rxP(z.f),op=rxE===n+'#'+j+'#'+s,lab=rxC(r,[z.f,z.v].filter(Boolean).join(' '));
+      h+=`<div class="rxs${op?' op':''}"><div class="rxsh"><button class="rxst" data-rxo="${a}|${s}" aria-expanded="${op}"><span class="ar">${op?'▾':'▸'}</span>${st.length>1?`<i>${s+1}</i>`:''}<span>${lab?esc(lab):'<em>Vælg drypning</em>'}</span></button>${st.length>1?`<button class="rxx" data-rxsd="${a}|${s}" aria-label="Fjern trin ${s+1}" title="Fjern trin">×</button>`:''}</div>`;
+      if(op){const cu=rxOpts(f,r,'f').map((x,q)=>[x,q]).filter(([x])=>!rxP(x)&&!rxReg(x)&&(x===z.f||preo(x))),VA=rxOpts(f,r,'v'),d=(z.v||'').match(/^i (\d+) (dag|uge|måned)/);
+        h+=`<div class="rxb"><div class="rxk"><span class="rxl">Gange dagligt</span><div><span class="seg nm">${[1,2,3,4,5,6,8].map(v=>b(v,p?.k==='x'&&p.n===v,s,'x',v)).join('')}</span></div></div>
+        <div class="rxk"><span class="rxl">Hver … time</span><div class="chips"><span class="seg nm">${[[.5,'½'],[1,'1'],[2,'2'],[3,'3'],[4,'4']].map(([v,l])=>b(l,p?.k==='h'&&p.n===v,s,'h',v,v===.5?'Hver halve time':v===1?'Hver time':`Hver ${v}. time`)).join('')}</span>${p?.k==='h'?['i vågen tid','døgnet rundt'].map(w=>pill(w,p.w===w,s,'w',w)).join(''):''}</div></div>
+        <div class="rxk"><span class="rxl">Andet</span><div class="chips">${pill(p&&'xhd'.includes(p.k)?'og til natten':'til natten',p?.k==='n'||!!p?.nt,s,'n',1)}${pill('hver 2. dag',p?.k==='d'&&p.n===2,s,'d',2)}${pill('efter behov',p?.k==='p',s,'p',1)}${sv?'':pill('2 dråber ad gangen',p?.c===2,s,'c',2)}${s?pill('seponeres',p?.k==='s',s,'s',1):''}${cu.map(([x,q])=>`<button class="chip${x===z.f?' on':''}" data-rxc="${a}|f|${q}|${s}" aria-pressed="${x===z.f}">${esc(x)}</button>`).join('')}<button class="chip add sm" data-rxn="${a}|f|${s}">+ valg</button></div></div>
+        ${p?.k==='s'?'':`<div class="rxk"><span class="rxl">Varighed</span><div class="chips"><span class="rxdu"><input type="number" min="1" max="99" inputmode="numeric" data-rxdn="${a}|${s}" value="${d?d[1]:''}" aria-label="Antal" placeholder="–"><span class="seg">${[['d','dage'],['u','uger'],['m','mdr.']].map(([k,l])=>b(l,!!d&&d[2][0]===k,s,'u',k)).join('')}</span></span>${VA.map((x,q)=>[x,q]).filter(([x])=>!/^i \d+ (dag|uge|måned)/.test(x)&&(x===z.v||preo(x))).map(([x,q])=>`<button class="chip${x===z.v?' on':''}" data-rxc="${a}|v|${q}|${s}" aria-pressed="${x===z.v}">${esc(x)}</button>`).join('')}<button class="chip add sm" data-rxn="${a}|v|${s}">+ valg</button></div></div>`}</div>`}
+      h+='</div>'});
+    const la=rxP(st[st.length-1].f),dn=la&&rxDown(la),days=st.reduce((q,z)=>q+rxDays(z.v),0),all=st.every((z,k)=>rxDays(z.v)||rxP(z.f)?.k==='s'),en=new Date();en.setDate(en.getDate()+days-1);
+    h+=`<div class="rxft">${la?.k==='s'?'':`<button class="chip add sm" data-rxsa="${a}">+ trin</button>`}${dn?`<span class="rxtp"><span>Trap ned hver</span>${[['1u','uge'],['2u','2. uge'],['4u','4. uge']].map(([k,l])=>`<button class="chip add sm" data-rxtp="${a}|${k}">${l}</button>`).join('')}</span>`:''}${txt&&!std?`<button class="chip add sm" data-rxsv="${a}" title="Bruges automatisk næste gang, du vælger præparatet">☆ Gem som standard</button>`:''}${r.x!==undefined&&(r.x||txOpen.has(n+'#'+j))?'':`<button class="chip add sm" data-rxb="${a}">+ bemærkning</button>`}</div>
+    ${days&&all?`<div class="rxtot">I alt ${days} dage. Ved start i dag er sidste dag ${fmtD(isoD(en))}.</div>`:''}
+    ${r.x||txOpen.has(n+'#'+j)?`<input class="rxin" id="rx${i}_${j}" data-rxt="${a}" value="${esc(r.x||'')}" placeholder="Bemærkning, fx rystes før brug">`:''}</div>`});
   if(rxOpen===n)h+=`<div class="rxp"><div class="rxph"><b>Vælg præparat</b><button class="lk" data-ol="${esc(f.rx)}">≡ Rediger præparatliste</button><button class="rxx" data-rxa="${i}" aria-label="Luk">×</button></div><div class="chips">${P.o.map((x,k)=>`<button class="chip" data-rxd="${i}|${k}">${esc(x)}</button>`).join('')}<button class="chip add sm" data-rxnew="${i}">+ nyt præparat</button></div></div>`;
   else h+=`<button class="rxadd" data-rxa="${i}">+ Tilføj præparat</button>`;
   return h+'</div>';
 }
-let rxOpen=null,rxX=new Set();
+/* rxE: the step that is open for editing, "field#row#step" */
+let rxE=null;
+let rxOpen=null;
 /* diagnosis search: codes live in the shared list Diagnosekoder ("DH160 Hornhindesår"); search by code, text or everyday words */
 let dxQ={};
 const dxAll=()=>[...Object.entries(SKS).map(([c,t])=>c+' '+t),...lst('Diagnosekoder').o];
@@ -1528,7 +1578,7 @@ document.querySelector('.prev').addEventListener('click',e=>{const g=e.target.cl
 /* a cleared or left note can be brought back for a few seconds */
 const snap=()=>({sel,vals:structuredClone(vals),opts:{...opts},omit:new Set(omit),EY,CEY:{...CEY},tch:new Set(tch),txOpen:new Set(txOpen),defFor,otch:new Set(otch),AP:new Set(AP),PC});
 const dirty=()=>!!cur()&&(omit.size>0||!!EY||Object.keys(opts).some(k=>opts[k]&&!AP.has(k))||otch.size>0||FL.some(([n])=>deviates(n)));
-const clearNote=()=>{vals={};opts={};otch=new Set();AP=new Set();PC=false;omit=new Set();EY=null;CEY={};dxQ={};defFor=null;tch=new Set();rxX.clear();rxOpen=null;adding=renaming=editField=null;txOpen=new Set();$('reset').textContent='Nulstil';$('reset').classList.remove('hot')};
+const clearNote=()=>{vals={};opts={};otch=new Set();AP=new Set();PC=false;omit=new Set();EY=null;CEY={};dxQ={};defFor=null;tch=new Set();rxOpen=null;adding=renaming=editField=null;txOpen=new Set();$('reset').textContent='Nulstil';$('reset').classList.remove('hot')};
 function undoToast(m,s){toast(m);const e=$('toast'),b=document.createElement('button');b.textContent='Fortryd';b.onclick=()=>{clearNote();({sel,vals,opts,omit,EY,CEY,tch,txOpen,defFor,otch,AP,PC}=s);e.classList.remove('on','act');renderList();renderForm()};e.append(b);e.classList.add('act');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on','act'),7000)}
 function renderAll(){renderCats();renderList();renderForm()}
 function pick(id){let s=null;if(id!==sel){if(dirty()&&!copied)s=snap();clearNote();sel=id;copied=false}renderList();renderForm();if(s)undoToast('Notatet blev ryddet',s)}
@@ -1591,15 +1641,28 @@ $('form').onclick=async e=>{
   if(b=g.closest('[data-rxd],[data-rxnew]')){const i=b.dataset.rxd?b.dataset.rxd.split('|')[0]:b.dataset.rxnew,[n,f]=FL[i],P=lst(f.rx);let d;
     if(b.dataset.rxnew!==undefined){d=cleanO(await ask({title:'Nyt præparat',lab:'Navn, styrke og form – fx “Dexamethason 0,1% øjendråber”'})??'');if(!d)return;if(!P.o.includes(d)){P.o.push(d);saveL()}}
     else d=P.o[b.dataset.rxd.split('|')[1]];
-    const eye=(vals['Øje']?.s['']||[]).find(x=>EYES.includes(x))||'',v=V(n);(v.rx??=[]).push({d,e:eye,f:rxC({d},(P.sub[d]||[])[0]||''),v:'',x:''});rxOpen=null;renderForm();return}
+    const eye=(vals['Øje']?.s['']||[]).find(x=>EYES.includes(x))||'',v=V(n);(v.rx??=[]).push({d,e:eye,f:(P.sub[d]||[])[0]||'',v:'',x:''});rxOpen=null;rxE=n+'#'+(v.rx.length-1)+'#0';renderForm();return}
   if(b=g.closest('[data-rxe]')){const [i,j,e]=b.dataset.rxe.split('|'),r=vals[FL[i][0]].rx[j];r.e=r.e===e?'':e;renderForm();return}
-  if(b=g.closest('[data-rxx]')){const [i,j]=b.dataset.rxx.split('|'),n=FL[i][0];vals[n].rx.splice(j,1);rxX.clear();renderForm();return}
+  if(b=g.closest('[data-rxx]')){const [i,j]=b.dataset.rxx.split('|'),n=FL[i][0];vals[n].rx.splice(j,1);rxE=null;[...txOpen].forEach(k=>k.startsWith(n+'#')&&txOpen.delete(k));renderForm();return}
   if(b=g.closest('[data-rxb]')){const [i,j]=b.dataset.rxb.split('|');txOpen.add(FL[i][0]+'#'+j);focusT=`rx${i}_${j}`;renderForm();return}
-  if(b=g.closest('[data-rxc]')){const [i,j,k,q]=b.dataset.rxc.split('|'),n=FL[i][0],r=vals[n].rx[j],a=rxOpts(FL[i][1],r,k),x=a[q],key=n+'#'+j+'#'+k;if(r[k]===x&&!rxX.has(key))rxX.add(key);else{r[k]=r[k]===x?'':x;rxX.delete(key)}renderForm();return}
-  if(b=g.closest('[data-rxs]')){const [i,j,k]=b.dataset.rxs.split('|');rxX.add(FL[i][0]+'#'+j+'#'+k);renderForm();return}
-  if(b=g.closest('[data-rxn]')){const [i,j,k]=b.dataset.rxn.split('|'),n=FL[i][0],r=vals[n].rx[j],ln=k==='f'?'Dosering':'Varighed';
-    const x=cleanO(await ask({title:k==='f'?'Ny dosering':'Ny varighed',lab:k==='f'?(SALVE(r.d)?'Fx “5 gange dagligt” – gemmes i listen Dosering':'Fx “1 dråbe 5 gange dagligt” – gemmes i listen Dosering'):'Fx “i 6 uger” – gemmes i listen Varighed'})??'');if(!x)return;
-    const l=lst(ln);if(!l.o.includes(x)){l.o.push(x);saveL()}r[k]=x;rxX.delete(n+'#'+j+'#'+k);renderForm();return}
+  if(b=g.closest('[data-rxo]')){const [i,j,q]=b.dataset.rxo.split('|'),k=FL[i][0]+'#'+j+'#'+q;rxE=rxE===k?null:k;renderForm();return}
+  if(b=g.closest('[data-rq]')){const [i,j,q,k,v]=b.dataset.rq.split('|'),n=FL[i][0],z=rxS(vals[n].rx[j])[q];if(!z){renderForm();return}rxE=n+'#'+j+'#'+q;const p=rxP(z.f)||null;let m;
+    if(k==='u'){const d=(z.v||'').match(/^i (\d+) (dag|uge|måned)/);z.v=d&&d[2][0]===v?'':durF(d?d[1]:1,v);if(!d)focusT=null;renderForm();return}
+    const c=p?.c||1,nt=p&&'xhd'.includes(p.k)?!!p.nt:false;
+    if(k==='x'||k==='h'||k==='d')m=p?.k===k&&p.n===+v?null:{k,n:+v,w:k==='h'&&p?.k==='h'?p.w:'',nt,c};
+    else if(k==='w')m={...p,w:p.w===v?'':v};else if(k==='c')m=p&&p.k!=='s'?{...p,c:c===2?1:2}:p;
+    else if(k==='n')m=p&&'xhd'.includes(p.k)?{...p,nt:!p.nt}:p?.k==='n'?null:{k,c};else m=p?.k===k?null:{k,c:k==='s'?1:c};
+    if(k==='s'&&m)z.v='';z.f=m?rxF(m):k==='c'?z.f:'';renderForm();return}
+  if(b=g.closest('[data-rxg]')){const [i,j,q]=b.dataset.rxg.split('|'),[n,f]=FL[i],r=vals[n].rx[j];r.f=lst(f.rx).sub[r.d][q];r.v='';delete r.s;rxE=null;renderForm();return}
+  if(b=g.closest('[data-rxsa]')){const [i,j]=b.dataset.rxsa.split('|'),n=FL[i][0],a=rxS(vals[n].rx[j]);a.push({f:'',v:''});rxE=n+'#'+j+'#'+(a.length-1);renderForm();return}
+  if(b=g.closest('[data-rxsd]')){const [i,j,q]=b.dataset.rxsd.split('|'),a=rxS(vals[FL[i][0]].rx[j]);a.splice(q,1);rxE=null;renderForm();return}
+  if(b=g.closest('[data-rxtp]')){const [i,j,k]=b.dataset.rxtp.split('|'),a=rxS(vals[FL[i][0]].rx[j]),z=a[a.length-1],v=durF(+k[0],k[1]);if(!rxDays(z.v))z.v=v;let p=rxDown({...rxP(z.f),nt:false});while(p){a.push({f:rxF(p),v});p=rxDown(p)}rxE=null;renderForm();return}
+  if(b=g.closest('[data-rxsv]')){const [i,j]=b.dataset.rxsv.split('|'),[n,f]=FL[i],r=vals[n].rx[j],P=lst(f.rx),x=rxTxt(r);P.sub[r.d]=[x,...(P.sub[r.d]||[]).filter(o=>rxTxt({d:r.d,f:o})!==x)];saveL();renderForm();toast(`Standard gemt for ${r.d.split(' (')[0]}`);return}
+  if(b=g.closest('[data-rxc]')){const [i,j,k,q,s_]=b.dataset.rxc.split('|'),n=FL[i][0],r=vals[n].rx[j],z=rxS(r)[s_],x=rxOpts(FL[i][1],r,k)[q];if(z)z[k]=z[k]===x?'':x;renderForm();return}
+  if(b=g.closest('[data-rxn]')){const [i,j,k,s_]=b.dataset.rxn.split('|'),n=FL[i][0],r=vals[n].rx[j],ln=k==='f'?'Dosering':'Varighed';
+    const x=cleanO(await ask({title:k==='f'?'Ny dosering':'Ny varighed',lab:k==='f'?'Fx “7 gange dagligt” – andet end tal gemmes i listen Dosering':'Fx “til suturfjernelse” – gemmes i listen Varighed'})??'');if(!x)return;
+    const z=rxS(r)[s_],p=k==='f'?rxP(x):null,dv=k==='v'?rxStep(x):null;if(!z)return;
+    if(p)z.f=rxF(p);else if(dv&&!dv.f)z.v=dv.v;else{const l=lst(ln);if(!l.o.includes(x)){l.o.push(x);saveL()}z[k]=rxC(r,x)}renderForm();return}
   if(b=g.closest('[data-tx]')){const n=FL[b.dataset.tx][0];txOpen.add(n);focusT='f'+b.dataset.tx;renderForm();return}
   if(b=g.closest('[data-g]')){const k=b.dataset.g,S=b.dataset.fnd?exp:col;S.has(k)?S.delete(k):S.add(k);renderForm();return}
   if(b=g.closest('[data-ar]')){const {n,p}=R[b.dataset.ar];adding={n,p};renaming=null;renderForm();return}
@@ -1622,11 +1685,12 @@ function makeList(t0,n,nm){
   for(const k of Object.keys(t.subm))if(k.startsWith(n+SEP)){l.subm[k.slice(n.length+1)]=true;delete t.subm[k]}
   L[nm]=l;t.body=t.body.replace(RX,(all,raw)=>{if(isInc(raw))return all;const x=pf(raw);return x.name===n&&(x.o.length||x.list)?tag(n,x.multi,[],x.def,nm):x.name===n?all:all});saveL();save();
 }
-$('form').addEventListener('contextmenu',e=>{const z=e.target.closest('[data-rxc]');if(z){e.preventDefault();rxMenu(z.dataset.rxc,e.clientX,e.clientY);return}const c=e.target.closest('[data-r]');if(!c)return;e.preventDefault();chipMenu(+c.dataset.r,+c.dataset.k,e.clientX,e.clientY)});
-function rxMenu(key,x,y){const [i,j,k,q]=key.split('|'),f=FL[i][1],r=vals[FL[i][0]].rx[j],v=rxOpts(f,r,k)[q],P=lst(f.rx),own=(P.sub[r.d]||[]).map(z=>rxC(r,z)),ln=k==='f'?'Dosering':'Varighed';
-  menu(x,y,[...(k==='f'?[own[0]===v?{l:`Fjern som standarddosering for ${r.d}`,f:()=>{P.sub[r.d]=own.filter(z=>z!==v);saveL();renderForm()}}:{l:`Sæt som standarddosering for ${r.d}`,f:()=>{P.sub[r.d]=[v,...own.filter(z=>z!==v)];saveL();renderForm();toast('Standarddosering gemt')}}]:[]),
-    {l:`Åbn listen “${ln}”`,f:()=>openLists(ln)},null,
-    {l:`Slet “${v}” fra listen`,d:1,confirm:'Klik igen for at slette',f:()=>{const l=lst(ln);l.o=l.o.filter(z=>rxC(r,z)!==v);if(k==='f')P.sub[r.d]=own.filter(z=>rxC(r,z)!==v);saveL();renderForm();toast(`“${v}” slettet`)}}])}
+$('form').addEventListener('contextmenu',e=>{const y=e.target.closest('[data-rxg]');if(y){e.preventDefault();rxgMenu(y.dataset.rxg,e.clientX,e.clientY);return}const z=e.target.closest('[data-rxc]');if(z){e.preventDefault();rxMenu(z.dataset.rxc,e.clientX,e.clientY);return}const c=e.target.closest('[data-r]');if(!c)return;e.preventDefault();chipMenu(+c.dataset.r,+c.dataset.k,e.clientX,e.clientY)});
+function rxMenu(key,x,y){const [i,j,k,q]=key.split('|'),f=FL[i][1],r=vals[FL[i][0]].rx[j],v=rxOpts(f,r,k)[q],P=lst(f.rx),ln=k==='f'?'Dosering':'Varighed';
+  menu(x,y,[{l:`Åbn listen “${ln}”`,f:()=>openLists(ln)},null,
+    {l:`Slet “${v}” fra listen`,d:1,confirm:'Klik igen for at slette',f:()=>{const l=lst(ln);l.o=l.o.filter(z=>rxC(r,z)!==v);if(k==='f')P.sub[r.d]=(P.sub[r.d]||[]).filter(z=>rxC(r,z)!==v);saveL();renderForm();toast(`“${v}” slettet`)}}])}
+/* a saved regimen for one drug: right-click removes it */
+function rxgMenu(key,x,y){const [i,j,q]=key.split('|'),f=FL[i][1],r=vals[FL[i][0]].rx[j],P=lst(f.rx);menu(x,y,[{l:'Slet det gemte regime',d:1,confirm:'Klik igen for at slette',f:()=>{P.sub[r.d].splice(q,1);saveL();renderForm()}}])}
 function chipMenu(r,k,x,y){const t=cur(),{n,p,o}=R[r],v=o[k],kp=p?p+SEP+v:v,src_=info(t,n).list;
   const mv=d=>{const a=o.slice();[a[k],a[k+d]]=[a[k+d],a[k]];writeOpts(t,n,p,a);renderForm()};
   menu(x,y,[
@@ -1649,6 +1713,11 @@ $('form').addEventListener('change',e=>{const x=e.target.dataset.rf;if(x===undef
   if(/^a/.test(k))r[k]=String(Math.min(180,Math.max(0,Math.round(z))));else if(/^k/.test(k))r[k]=kd(z);else r[k]=dpt(Math.round(z*4)/4);e.target.value=r[k];
   if(k==='a1'&&!String(r.a2??'').trim()){r.a2=String((+r.a1+90)%180||180);const q=e.target.closest('.dt')?.querySelector('[data-rf$="|a2"]');if(q)q.value=r.a2}
   const o=$('rfo'+i);if(o)o.textContent=fmtR(r,FL[i][1].ref);renderPrev()});
+/* the written regimen goes into the note while it is typed; Enter shows it as steps. Text that is not understood is kept as it was written */
+$('form').addEventListener('input',e=>{const k=e.target.dataset.rxq;if(k===undefined)return;const [i,j]=k.split('|'),r=vals[FL[i][0]].rx[j],x=e.target.value.trim(),a=x?rxReg(x):null;e.target._s??=structuredClone(rxS(r));
+  r.s=a||(x?[{f:cleanO(x),v:''}]:e.target._s);$('rh'+i+'_'+j).textContent=!x?'':a?rxTxt(r):'Skrives som fri tekst: '+cleanO(x);renderPrev()});
+$('form').addEventListener('keydown',e=>{const k=e.target.dataset.rxq;if(k===undefined||e.key!=='Enter'||e.ctrlKey||e.metaKey)return;e.preventDefault();rxE=null;focusT='rq'+k.replace('|','_');renderForm()});
+$('form').addEventListener('change',e=>{const k=e.target.dataset.rxdn;if(k===undefined)return;const [i,j,q]=k.split('|'),z=rxS(vals[FL[i][0]].rx[j])[q],d=(z?.v||'').match(/^i \d+ (dag|uge|måned)/),c=Math.min(99,parseInt(e.target.value)||0);if(!z)return;z.v=c>0?durF(c,d?d[1][0]:'u'):'';e.target.closest('.rxdu').querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',c>0&&b.dataset.rq.endsWith('|'+(d?d[1][0]:'u'))));renderPrev()});
 $('form').addEventListener('input',e=>{const x=e.target.dataset.rxt;if(x===undefined)return;const [i,j]=x.split('|');vals[FL[i][0]].rx[j].x=e.target.value;renderPrev()});
 const defsOf=n=>{const f=FL[FI.get(n)]?.[1];if(!f)return[];const ok=f.list?(L[f.list]?.o||[]):f.o,d=f.def.filter(x=>ok.includes(x));return f.multi?d:d.slice(0,1)};
 $('form').oninput=e=>{const i=e.target.dataset.t;if(i===undefined)return;const n=FL[i][0],v=V(n),d=defsOf(n),s=v.s['']||[];tch.add(n);v.t=e.target.value;
@@ -1982,6 +2051,7 @@ if(!fresh&&+ls(VKEY,0)<33){const o=T.find(t=>t.id==='o33');if(o&&o.body.includes
 if(!fresh&&+ls(VKEY,0)<34){const o=T.find(t=>t.id==='o31');if(o&&!o.body.includes('?[Dilateret]'))for(const [a,b] of [['?[!Forskellige fund OD/OS] Oftalmoskopi OU ({{Pupil: @Pupil | dilateret*}}): ','?[!Forskellige fund OD/OS]?[Dilateret] Oftalmoskopi OU (dilateret):\n?[!Forskellige fund OD/OS]?[!Dilateret] Oftalmoskopi OU (ikke-dilateret):\n?[!Forskellige fund OD/OS] + '],['?[Forskellige fund OD/OS] Oftalmoskopi OD ({{Pupil}}): ','?[Forskellige fund OD/OS]?[Dilateret] Oftalmoskopi OD (dilateret):\n?[Forskellige fund OD/OS]?[!Dilateret] Oftalmoskopi OD (ikke-dilateret):\n?[Forskellige fund OD/OS] + '],['?[Forskellige fund OD/OS] Oftalmoskopi OS ({{Pupil}}): ','?[Forskellige fund OD/OS]?[Dilateret] Oftalmoskopi OS (dilateret):\n?[Forskellige fund OD/OS]?[!Dilateret] Oftalmoskopi OS (ikke-dilateret):\n?[Forskellige fund OD/OS] + ']])o.body=o.body.split(a).join(b);save()}
 if(!fresh&&+ls(VKEY,0)<35){for(const t of T)if(eyeCat(t.cat))t.body=disDef(t.id,pairEye(t.body));save()}
 if(!fresh&&+ls(VKEY,0)<36){for(const t of T)if(t.id==='o8'||t.base==='o8')t.body=disDef('o8',t.body);save()}
+if(+ls(VKEY,0)<37){const P=L['Præparater'],n='Neutral øjensalve';if(P&&ls(LKEY,null)&&!P.o.includes(n)){const k=P.o.reduce((a,o,i)=>/øjensalve/i.test(o)?i:a,-1);P.o.splice(k<0?P.o.length:k+1,0,n);P.sub??={};P.sub[n]??=['til natten'];saveL()}}
 try{localStorage.setItem(VKEY,VER)}catch(e){}
 
 {const v=document.querySelector('meta[name=makro-build]')?.content;if(v&&$('bver')){$('bver').textContent='Version '+v+'. ';if(window.makroCheck){const b=document.createElement('button');b.className='lnk';b.textContent='Søg efter opdatering';b.onclick=()=>makroCheck(true);$('bver').append(b)}}}
@@ -1989,7 +2059,7 @@ const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({sel,vals,opts,cat,q,dv:1,exp:[...exp],col:[...col],om:[...omit],ey:EY,cey:CEY,ot:[...otch],ap:[...AP],pc:PC}));
 const start=d=>{
   if(d&&d.sel&&T.some(t=>t.id===d.sel)){sel=d.sel;opts=d.opts||{};cat=d.cat||'Alle';q=d.q||'';$('q').value=q;
-    for(const [k,v] of Object.entries(d.vals||{}))if(v&&isObj(v.s)){vals[k]={s:obj(v.s,Array.isArray,a=>a.map(String)),t:String(v.t??'')};if(isObj(v.r))vals[k].r=obj(v.r,z=>typeof z==='string',String);if(Array.isArray(v.dx))vals[k].dx=v.dx.map(String);if(Array.isArray(v.dxe))vals[k].dxe=v.dxe.map(x=>x==null?undefined:String(x));if(typeof v.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(v.d))vals[k].d=v.d;if(Array.isArray(v.rx))vals[k].rx=v.rx.filter(isObj).map(r=>({d:String(r.d??''),e:String(r.e??''),f:String(r.f??''),v:String(r.v??''),x:String(r.x??'')}))}}
+    for(const [k,v] of Object.entries(d.vals||{}))if(v&&isObj(v.s)){vals[k]={s:obj(v.s,Array.isArray,a=>a.map(String)),t:String(v.t??'')};if(isObj(v.r))vals[k].r=obj(v.r,z=>typeof z==='string',String);if(Array.isArray(v.dx))vals[k].dx=v.dx.map(String);if(Array.isArray(v.dxe))vals[k].dxe=v.dxe.map(x=>x==null?undefined:String(x));if(typeof v.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(v.d))vals[k].d=v.d;if(Array.isArray(v.rx))vals[k].rx=v.rx.filter(isObj).map(r=>({d:String(r.d??''),e:String(r.e??''),f:String(r.f??''),v:String(r.v??''),x:String(r.x??''),...(Array.isArray(r.s)?{s:r.s.filter(isObj).map(z=>({f:String(z.f??''),v:String(z.v??'')}))}:{})}))}}
   if(d&&d.sel===sel&&d.dv===1)defFor=sel;if(d&&d.sel===sel){if(Array.isArray(d.ot))otch=new Set(d.ot.map(String));if(Array.isArray(d.ap))AP=new Set(d.ap.map(String));PC=!!d.pc}if(Array.isArray(d?.exp))exp=new Set(d.exp.map(String));if(Array.isArray(d?.col))col=new Set(d.col.map(String));if(d&&d.sel===sel&&Array.isArray(d.om))omit=new Set(d.om.map(String));if(d&&d.sel===sel){if(EYES.includes(d.ey))EY=d.ey;for(const [k,v] of Object.entries(isObj(d.cey)?d.cey:{}))if(EYES.includes(v))CEY[k]=v}renderCats();renderList();if(!sel)sel=order[0]??null;renderForm();
 };
 hot?.ready?hot.ready(start):start(hot?.data??{});
