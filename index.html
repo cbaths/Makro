@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Makro</title>
 <meta name="theme-color" content="#0f3b4c">
-<meta name="makro-build" content="2026-12-21.14">
+<meta name="makro-build" content="2026-12-22.1">
 <script>/* installable app: only on the GitHub Pages copy, where manifest.webmanifest, sw.js and icons/ sit beside this page */
 if(/\.github\.io$/.test(location.hostname)){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png'],['icon','icons/icon-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}
   for(const [n,c] of [['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-title','Makro'],['apple-mobile-web-app-status-bar-style','black-translucent']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}
@@ -91,6 +91,20 @@ aside{border-right:1px solid var(--line);overflow:auto;background:var(--card)}
 .note{color:var(--mut);font-size:13px;margin-top:12px}
 .empty{color:var(--mut);padding:30px 10px;text-align:center}
 button.lnk{background:none;border:0;padding:0;color:var(--acc);text-decoration:underline;font-size:inherit;cursor:pointer}
+#chk{flex:1 1 100%;display:flex;flex-direction:column;gap:5px}.mrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.mbt{border:0;background:var(--hl);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:600;min-height:30px}.mbt.sk{background:none;border:1px solid var(--line);font-weight:500;color:var(--mut)}.mbt.sk.on{background:var(--sel);color:var(--ink);border-color:transparent}
+.mok{font-size:13px;font-weight:600;color:light-dark(#1f7a55,#7fd6ae);padding:5px 4px}
+.ckw{border:0;border-left:3px solid var(--acc);background:var(--accs);border-radius:4px 10px 10px 4px;padding:7px 12px;font-size:13.5px;text-align:left}
+.paper mark{cursor:pointer}.paper mark:hover{outline:2px solid var(--acc)}
+.ib.hot{background:var(--top);color:#fff;border-color:var(--top)}
+#toast.act{pointer-events:auto;padding-right:10px}#toast button{margin-left:14px;border:0;border-radius:8px;background:#fff;color:#0f3b4c;font-weight:700;padding:6px 12px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pe{display:flex;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:40px;overflow:hidden}
+.pe:focus-within{border-color:var(--acc);box-shadow:0 0 0 2px var(--accs)}.pe b{font-size:12.5px;color:var(--mut);padding:0 2px 0 11px}
+.f .pair .pe input{border:0;background:none;margin:0;padding:8px 6px;outline:0;flex:1;width:100%;min-width:0;border-radius:0}
+.px{border:0;background:none;color:var(--mut);width:30px;height:38px;font-size:16px;opacity:0}.pe:hover .px,.pe:focus-within .px,.px:focus-visible{opacity:1}@media(hover:none){.px{opacity:.6}}
+.pe.omt{border-style:dashed;background:none;font-size:13px;color:var(--mut);gap:6px;padding-right:8px}.pe.omt b{text-decoration:line-through}.pe.omt span{flex:1}
+.eyr .fc{padding-top:2px}.seg.sm button{padding:3px 9px;min-height:32px;font-size:12.5px}.st.mis{background:var(--hl)}
+.fr.hit{animation:hit 1.4s}@keyframes hit{0%,60%{background:var(--hl)}100%{background:transparent}}@media(prefers-reduced-motion:reduce){.fr.hit{animation:none;background:var(--hl)}}
 #upd{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:60;background:var(--acc);color:#fff;border:0;border-radius:12px;padding:12px 20px;font-weight:600;font-size:15px;box-shadow:0 8px 24px -8px #0006;cursor:pointer}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--top);color:#fff;padding:12px 20px;border-radius:12px;opacity:0;transition:.2s;pointer-events:none;font-weight:600}
 #toast.on{opacity:1;transform:translateX(-50%)}
@@ -257,7 +271,7 @@ dialog::backdrop{background:#0b2e3bb0}
 <main>
   <aside><div class="cats" id="cats"></div><div class="list" id="list"></div></aside>
   <section class="pane form" id="form"></section>
-  <section class="pane prev"><div class="cp"><button class="big" id="copy">Kopier notat</button><button class="ib" id="reset" title="Tilbage til standardfund">Nulstil</button></div><div class="paper" id="paper"></div><p class="note">Skabelonerne er eksempler – ret dem til dine egne. Skabeloner gemmes kun i denne browser; tag en eksport som backup. Indtast ikke CPR-nr. eller andre patientdata, der skal gemmes. Genveje: Ctrl+K søg · ↑↓ vælg · Ctrl+Enter kopier. <span id="bver"></span></p></section>
+  <section class="pane prev"><div class="cp"><button class="big" id="copy">Kopier notat</button><button class="ib" id="reset" title="Tilbage til standardfund">Nulstil</button><div id="chk"></div></div><div class="paper" id="paper"></div><p class="note">Skabelonerne er eksempler – ret dem til dine egne. Skabeloner gemmes kun i denne browser; tag en eksport som backup. Indtast ikke CPR-nr. eller andre patientdata, der skal gemmes. Genveje: Ctrl+K søg · ↑↓ vælg · Ctrl+Enter kopier. <span id="bver"></span></p></section>
 </main>
 <div id="toast"></div>
 <div id="menu" role="menu"></div>
@@ -275,7 +289,7 @@ dialog::backdrop{background:#0b2e3bb0}
     <div class="f"><label for="eTags">Søgeord (sygdom, organ, procedure)</label><input id="eTags" placeholder="fx AMD, glaukom, katarakt"></div>
     <div class="f"><label for="eBody">Tekst</label><textarea id="eBody"></textarea></div>
     <div class="help"><code>{{Fund}}</code> fritekstfelt · <code>{{Øje: OD | OS | OU}}</code> valgknapper · <code>{{Gener+: blænding | sløret syn}}</code> flere valg · <code>{{IOL: @IOL-linser}}</code> bruger en fælles valgliste · <code>{{i dag}}</code> dagens dato · <code>klar*</code> stjerne = forudvalgt standardvalg, fx <code>{{Cornea: @Cornea | klar*}}</code>. <code>{{Operationsdato: %dato}}</code> giver en kalender, og <code>{{Refraktion OD: %refraktion}}</code> giver felter til sfære, cylinder, akse og addition, og <code>{{Keratometri OD: %keratometri}}</code> til K1 og K2 med akser. <code>{{Diagnosekode: %diagnose}}</code> giver søgning i SKS-diagnosekoder med side (TUL1 højre, TUL2 venstre, TUL3 begge sider); linjen udelades, til der er valgt en kode. <code>%siden</code> skriver også hvor længe siden, fx “12.12.2026 (for 4 dage siden)”. En linje med <code>{{=Plan: Kontrol}}</code> giver skabelonen sit eget standardvalg – også i en byggeklods.<br>En linje med kun <code>{{>Spaltelampe}}</code> indsætter byggeklodsen “Spaltelampe” fra kategorien Byggeklodser.<br>
-En linje der starter med <code>?[Rygning]</code> er et afsnit, du slår til og fra. <code>?[!Rygning]</code> vises kun når afsnittet er slået fra. <code>?[Øje=OU]</code> vises kun når OU er valgt, og <code>?[Øje!=OU]</code> når OU ikke er valgt. De kan kombineres: <code>?[Biometri]?[Øje!=OS]</code>. Samme feltnavn flere steder udfyldes ét sted.<br>Valglister: <span id="eLists"></span></div>
+En linje der starter med <code>?[Rygning]</code> er et afsnit, du slår til og fra. <code>?[!Rygning]</code> vises kun når afsnittet er slået fra. <code>?[Øje=OU]</code> vises kun når OU er valgt, og <code>?[Øje!=OU]</code> når OU ikke er valgt. De kan kombineres: <code>?[Biometri]?[Øje!=OS]</code>. Samme feltnavn flere steder udfyldes ét sted. Kald felterne fx <code>Tryk OD</code> og <code>Tryk OS</code>, så virker valget af undersøgt øje. <code>{{=Undersøgt: ~Øje}}</code> lader det følge feltet Øje.<br>Valglister: <span id="eLists"></span></div>
   </div>
   <div class="df"><button class="ib del l" id="eDel">Slet</button><button class="ib" id="eDup">Lav variant</button><button class="ib" id="eCan">Annuller</button><button class="hb p" id="eSave">Gem</button></div>
 </dialog>
@@ -991,7 +1005,21 @@ const DXSUGG={"o1": ["DH251", "DH258", "DH259"], "o2": ["DH401", "DH400", "DH402
 const SUPL='?[Supplerende] Supplerende: {{Supplerende}}';
 function addSup(b){if(b.includes('{{Supplerende')||!/Objektivt|\{\{>Spaltelampe\}\}|\{\{>Oftalmoskopi\}\}/.test(b))return b;const a=b.split('\n');let i=a.findIndex(l=>/^(?:\?\[[^\]]+\]\s*)*Konklusion/.test(l));if(i<0)return b;
   while(i>0&&!a[i-1].trim())i--;a.splice(i,0,SUPL);return a.join('\n')}
-for(const x of SEED){if(x.cat!=='Byggeklodser'){x.body=addDx(x.body);x.body=addSup(x.body)}if(KERIDS.includes(x.id))x.body=addKer(x.body);if(PLANIDS.includes(x.id))x.body=planify(x.body);if(RXIDS.includes(x.id))x.body=addRx(x.body);if(x.cat!=='Byggeklodser')x.body=addRef(x.body)}
+/* measurements are always written per eye. Templates that had one common field (Visus: {{Visus}}) get OD and OS, and {{=Undersøgt: ~Øje}} lets the examined eye follow the field Øje */
+const EYDIR='{{=Undersøgt: ~Øje}}';
+function pairEye(b){const b0=b;
+  if(/^\?\[Øje!=OU\].*\{\{(?:Visus|OCT)\b/m.test(b)&&/^\?\[Øje=OU\].*\{\{Visus OD/m.test(b)){const defs={};
+    b=b.split('\n').filter(l=>{if(!/^\?\[Øje!=OU\].*\{\{(?:Visus|OCT|Refraktion)\b/.test(l))return true;for(const m of l.matchAll(/\{\{([^:}]+): [^}]*\}\}/g))defs[m[1]]=m[0];return false})
+      .map(l=>/^\?\[Øje=OU\].*\{\{(?:Visus|Refraktion) O[DS]/.test(l)?l.replace('?[Øje=OU]','').trimStart():l).join('\n');
+    for(const [k,v] of Object.entries(defs))if(!b.includes(`{{${k}: `))b=b.replace(`{{${k}}}`,()=>v)}
+  b=b.replace(/(Visus|Tryk|Refraktion|Keratometri|Pachymetri|Endotelcelletælling): \{\{(Visus|Tryk|Refraktion|Keratometri|Pachymetri|Endotel)(: [^}]*)?\}\}( µm| celler\/mm²)?/g,(a,h,n,o='',u='')=>b0.includes(`{{${n} OD`)||(n==='Refraktion'&&!o.includes('%refraktion'))?a:`${h}: OD {{${n} OD${o}}}${u}, OS {{${n} OS${o}}}${u}`);
+  if(b!==b0&&!b.includes('{{=Undersøgt')){const i=b.indexOf('\n');b=b.slice(0,i)+'\n'+EYDIR+b.slice(i)}
+  return b}
+/* a disease template must not claim a normal finding that contradicts the disease */
+const NOCLR='{{=Cornea: }}{{=Cornea OD: }}{{=Cornea OS: }}',DISDEF={o1:'{{=Lens: med katarakt}}',o39:'{{=Cornea: med guttae}}',o35:NOCLR,o36:NOCLR,o43:NOCLR,o44:NOCLR};
+const disDef=(id,b)=>{const d=DISDEF[id];if(!d||b.includes(d.slice(0,d.indexOf(':'))))return b;const i=b.indexOf('\n');return b.slice(0,i)+'\n'+d+b.slice(i)};
+const eyeCat=c=>c!=='Operation'&&c!=='Byggeklodser';
+for(const x of SEED){if(x.cat!=='Byggeklodser'){x.body=addDx(x.body);x.body=addSup(x.body)}if(KERIDS.includes(x.id))x.body=addKer(x.body);if(PLANIDS.includes(x.id))x.body=planify(x.body);if(RXIDS.includes(x.id))x.body=addRx(x.body);if(x.cat!=='Byggeklodser')x.body=addRef(x.body);if(eyeCat(x.cat))x.body=disDef(x.id,pairEye(x.body))}
 const LSEED={
 'IOL-linser':{o:['monofokal','torisk','EDOF','multifokal'],sub:{'monofokal':['SN60WF','ZCB00','CT Lucia 611P'],'torisk':['SN6ATx','ZCT'],'EDOF':['Vivity','Symfony'],'multifokal':['PanOptix','Synergy']},subm:{}},
 'IOL-styrke':{o:['+16,0','+17,0','+18,0','+18,5','+19,0','+19,5','+20,0','+20,5','+21,0','+21,5','+22,0','+22,5','+23,0','+23,5','+24,0','+25,0','+26,0'],sub:{},subm:{}},
@@ -1020,7 +1048,7 @@ const LSEED={
 'Tidligere sygdom':{o:["diabetes type 1", "diabetes type 2", "hypertension", "iskæmisk hjertesygdom", "apopleksi", "atopisk eksem", "astma", "rosacea", "reumatoid artritis", "Sjögrens syndrom", "anden autoimmun sygdom", "dissemineret sklerose", "søvnapnø", "Downs syndrom", "kræftsygdom"],sub:{},subm:{}},
 'OCT-fund':{o:['tør makula','let restvæske','intraretinal væske','subretinal væske','pigmentepitelløsning'],sub:{},subm:{}},
 };
-const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=34,SEP='›';
+const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=35,SEP='›';
 const cleanF=s=>String(s).split('/').map(x=>x.trim()).filter(Boolean).join('/');
 const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
 const obj=(o,f,m)=>Object.fromEntries(Object.entries(isObj(o)?o:{}).filter(([,v])=>f(v)).map(([k,v])=>[k,m(v)]));
@@ -1050,7 +1078,7 @@ const split=k=>{const i=k.indexOf('|');return[k.slice(0,i),k.slice(i+1)]};
 const label=k=>{const [c,p]=split(k);return [c,...(p?p.split('/'):[])].join(' › ')};
 const today=()=>{const d=new Date();return `${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`};
 const cur=()=>T.find(t=>t.id===sel);
-const toast=m=>{const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2000)};
+const toast=m=>{const e=$('toast');e.textContent=m;e.classList.remove('act');e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2000)};
 const cleanN=s=>s.replace(/[|{}›\/]/g,' ').replace(/\s+/g,' ').trim();
 const cleanO=s=>s.replace(/[|{}›]/g,' ').replace(/^[@\s]+/,'').replace(/\s+/g,' ').trim();
 const RX=/\{\{([^}]+)\}\}/g;
@@ -1139,14 +1167,26 @@ let defFor=null;
 let tch=new Set();
 /* omitted fields: the sentence holding an omitted field leaves the note; a line that becomes empty leaves too */
 let omit=new Set(),OMX=new Set(),CARDF=new Map();
+/* examined eyes: EY is the choice for the whole examination (null = automatic), CEY a separate choice for one card. EYX holds the fields of an eye that was not examined */
+let EY=null,CEY={},EYX=new Set(),MISS=[],SKP=0,SKIPE=false;try{SKIPE=localStorage.getItem('makro.skip')==='1'}catch(e){}
+const oneEye=()=>{const a=(vals['Øje']?.s['']||[]).filter(x=>EYES.includes(x));return a.length===1?a[0]:a.length?'OU':''};
+const eyeUse=t=>eyeCat(t.cat)&&/\{\{[^{}:]* OS\+?\s*[:}]/.test(full(t));
+const eyeAuto=t=>/\{\{=\s*Undersøgt\s*:\s*~\s*Øje\s*\}\}/.test(t.body);
+const eyeEff=t=>!eyeUse(t)?'OU':EY||(eyeAuto(t)&&oneEye())||'OU';
+function eyeLine(ln,ev){const ot=ev==='OD'?'OS':'OD',W=e=>new RegExp('(^|[^A-ZÆØÅa-zæøå])'+e+'(?![A-ZÆØÅa-zæøå])'),hd=(ln.match(/^[^:{]*:/)||[''])[0],ns=[...ln.matchAll(RX)].map(m=>pf(m[1]).name).filter(n=>!isToday(n)),x=new Set(ns.filter(n=>n.endsWith(' '+ot)));
+  if((W(ot).test(hd)&&!W(ev).test(hd))||(ns.length&&x.size===ns.length)){ns.forEach(n=>EYX.add(n));return null}
+  if(/ OU(?![a-zæøå])/.test(hd))ln=hd.replace(/ OU(?![a-zæøå])/,' '+ev)+ln.slice(hd.length);
+  if(!x.size)return ln;const r=dropSeg(ln,x);if(r.gone.some(n=>!x.has(n)))return ln;x.forEach(n=>EYX.add(n));return r.ln}
 const SENT=/(?<!\b(?:pga|fx|ca|evt|inkl|dvs|bl\.a|kl|nr|i\.a))\.\s+/;
-function dropSeg(ln){let ph=[],p=ln.replace(RX,m=>{ph.push(m);return '\u0002'+(ph.length-1)+'\u0003'}),back=x=>x.replace(/\u0002(\d+)\u0003/g,(_,i)=>ph[i]),
+function dropSeg(ln,omit,soft){let ph=[],p=ln.replace(RX,m=>{ph.push(m);return '\u0002'+(ph.length-1)+'\u0003'}),back=x=>x.replace(/\u0002(\d+)\u0003/g,(_,i)=>ph[i]),
     names=x=>[...back(x).matchAll(RX)].map(m=>pf(m[1]).name),nm=i=>pf(ph[i].slice(2,-2)).name,gone=[];let pre='';
   /* one eye: "OD {{a}} µm, OS {{b}} µm" keeps the other eye's part, with its unit or the shared unit after OS */
-  p=p.replace(/OD (\u0002(\d+)\u0003)([^,\u0002]*), OS (\u0002(\d+)\u0003)(\3)?/g,(m,a,i,u,b,j,u2)=>{const oi=omit.has(nm(i)),oj=omit.has(nm(j));if(oi===oj)return m;
+  p=p.replace(/OD:? (\u0002(\d+)\u0003)([^,;\u0002]*?)(?:[,;]| og| \/)? OS:? (\u0002(\d+)\u0003)(\3)?/g,(m,a,i,u,b,j,u2)=>{const oi=omit.has(nm(i)),oj=omit.has(nm(j));if(oi===oj)return m;
     if(oi){gone.push(nm(i));return 'OS '+b+(u2??'')}gone.push(nm(j));return 'OD '+a+u});
   const seg=p.split(SENT),last=seg.length-1,keep=[];
   seg.forEach((x,i)=>{const ns=names(x);if(!ns.some(n=>omit.has(n))){keep.push(i);return}
+    /* empty fields: only a sentence with nothing filled in leaves; an empty value after a filled one is taken out, anything else stays marked */
+    if(soft&&!ns.every(n=>omit.has(n))){let y=x,m;while((m=y.match(/\u0003(\s+\u0002(\d+)\u0003)(\.?)$/))&&omit.has(nm(m[2]))){gone.push(nm(m[2]));y=y.slice(0,y.length-m[1].length-m[3].length)+m[3]}seg[i]=y;keep.push(i);return}
     const m=i===0&&x.match(/^(.*?:\s+)(?=\u0002)/);if(m&&!names(m[1]).some(n=>omit.has(n))){pre=m[1];gone.push(...names(x.slice(pre.length)))}else gone.push(...ns)});
   if(!keep.length)return {ln:null,gone:names(p)};
   let out=keep.map(i=>seg[i].trim()+(i<last?'.':'')).join(' ');
@@ -1192,16 +1232,18 @@ const lc=x=>/^[A-ZÆØÅ][a-zæøå]/.test(x)&&!PROPER.test(x)?x[0].toLowerCase(
 const uc=x=>x?x[0].toUpperCase()+x.slice(1):x;
 const ABBR=/(?:^|[\s(])(?:pga|vedr|fx|f\.eks|evt|ca|inkl|ekskl|dvs|bl\.a|mht|jf|ift|ifm|iflg|hhv|ang|bla|mv|osv|kl|nr|ved ca)\.\s+$/i;
 function build(t,html){
-  const out=[];follow(t);OMX=new Set();
+  const out=[],cards=[],ee=eyeEff(t);follow(t);OMX=new Set();EYX=new Set();MISS=[];SKP=0;
   DEFM=new Map([...parse(full(t))].map(([n,f])=>[n,f.def]));DATEM=new Map([...parse(full(t))].filter(([,f])=>f.date).map(([n,f])=>[n,f.date]));REFM=new Map([...parse(full(t))].filter(([,f])=>f.ref).map(([n,f])=>[n,f.ref]));
   let prevOk=false;
   for(let ln of full(t).split('\n')){const wasOk=prevOk;prevOk=false;
-    if(ln[0]==='\u0001'||DIRL.test(ln))continue;
-    const h=head(ln);if(h){if(!lineOn(h)){prevOk=wasOk;continue}ln=ln.slice(h.len)}
+    if(ln[0]==='\u0001'){if(ln[1]==='G')cards.push(ln.slice(2));else if(ln[1]==='E')cards.pop();continue}if(DIRL.test(ln))continue;
+    const h=head(ln),cg=cards[cards.length-1]??h?.parts.find(p=>p.s?.includes('§'))?.s.split('§')[0],ev=ee==='OU'&&!CEY[cg]?'OU':CEY[cg]||ee;if(h){if(!lineOn(h)){prevOk=wasOk;continue}ln=ln.slice(h.len)}
     let cont=false;if(ln.startsWith('+ ')){cont=true;ln=ln.slice(2)}
-    if(omit.size&&[...ln.matchAll(RX)].some(x=>omit.has(pf(x[1]).name))){const r=dropSeg(ln);r.gone.forEach(n=>OMX.add(n));if(r.ln===null)continue;ln=r.ln}
+    if(ev!=='OU'){const r=eyeLine(ln,ev);if(r===null){prevOk=wasOk;continue}ln=r}
+    if(omit.size&&[...ln.matchAll(RX)].some(x=>omit.has(pf(x[1]).name))){const r=dropSeg(ln,omit);r.gone.forEach(n=>OMX.add(n));if(r.ln===null)continue;ln=r.ln}
     const rxs=[...ln.matchAll(RX)].map(x=>pf(x[1])).filter(f=>f.rx||f.dx);
     if(rxs.length&&rxs.every(f=>!vals[f.name]?.rx?.length&&!vals[f.name]?.dx?.length))continue;
+    if(SKIPE&&!rxs.length){const em=new Set([...ln.matchAll(RX)].map(x=>pf(x[1]).name).filter(n=>!isToday(n)&&!/^(Operations)?øje$/i.test(n)&&!val(n)));if(em.size){const r=dropSeg(ln,em,true);SKP+=r.gone.length;if(r.ln===null){prevOk=false;continue}ln=r.ln}}
     let s='',last=0;
     for(const x of ln.matchAll(RX)){
       s+=html?esc(ln.slice(last,x.index)):ln.slice(last,x.index);last=x.index+x[0].length;
@@ -1209,7 +1251,8 @@ function build(t,html){
       /* a new sentence starts in upper case, but not after an abbreviation such as pga., vedr. or fx: there the sentence goes on in lower case */
       {const pre=ln.slice(0,x.index);if(ABBR.test(pre))v=lc(v);else if(/(^|[.!?]\s+)$/.test(pre))v=uc(v)}
       if(pp.rx){s=s.replace(/\s+$/,'')+(s.trim()?'\n':'');s+=html?v.split('\n').map(r=>`<span class="v">${esc(r)}</span>`).join('\n'):v;continue}
-      s+=html?(v?`<span class="v">${esc(v)}</span>`:`<mark>${esc(name)}</mark>`):(v||'___');
+      if(!v&&!MISS.includes(name))MISS.push(name);
+      s+=html?(v?`<span class="v">${esc(v)}</span>`:`<mark data-mn="${esc(name)}" title="Gå til feltet">${esc(name)}</mark>`):(v||'___');
       if(v.endsWith('.')&&ln[last]==='.')last++;
     }
     const res=s+(html?esc(ln.slice(last)):ln.slice(last));
@@ -1258,7 +1301,7 @@ const isEdit=n=>editOpts||editField===n;
 const editOptsG=()=>editOpts;
 function rowHtml(t,n,p,extra=''){
   const editOpts=isEdit(n);
-  const o=optsAt(t,n,p),r=R.push({n,p,o})-1,a=vals[n]?.s[p]||[],dfl=p===''?info(t,n).def:[];
+  const o=optsAt(t,n,p),r=R.push({n,p,o})-1,a=vals[n]?.s[p]||[],dfl=p===''?DEFM.get(n)||[]:[];
   let h=`<div class="chips${o.length>12?' dense':''}">`+o.map((x,k)=>{const kp=p?p+SEP+x:x;
     if(renaming&&renaming.n===n&&renaming.p===p&&renaming.x===x)return `<input class="addin" id="renin" value="${esc(x)}" aria-label="Nyt navn for ${esc(x)}">`;
     return `<span class="cw"><button class="chip${a.includes(x)?' on':''}${optsAt(t,n,kp).length?' has':''}${dfl.includes(x)?' def':''}"${dfl.includes(x)?' title="Standardvalg"':''} data-r="${r}" data-k="${k}" aria-pressed="${a.includes(x)}">${esc(x)}</button>${editOpts?`<button class="eb" data-rn="${r}" data-k="${k}" aria-label="Omdøb ${esc(x)}" title="Omdøb">✎</button><button class="eb x" data-dr="${r}" data-k="${k}" aria-label="Slet ${esc(x)}" title="Slet">×</button>`:''}</span>`}).join('');
@@ -1312,7 +1355,17 @@ function dxHtml(t,n,i){const sel=vals[n]?.dx||[];
   <div class="dxb"><input id="dx${i}" data-dxq="${i}" value="${esc(dxQ[n]||'')}" placeholder="Søg kode eller diagnose, fx keratitis, DH16, grå stær" autocomplete="off"><a class="lk" href="https://medinfo.dk/sks/brows.php" target="_blank" rel="noopener">SKS-browser ↗</a></div>
   <div class="chips dxr" id="dxr${i}">${dxRes(t,n,i)}</div></div></div>`}
 
-function fieldHtml(t,n){const i=FI.get(n);
+/* a measurement of both eyes is one row with a small field per eye */
+const pairOk=n=>{const f=FL[FI.get(n)]?.[1];return f&&!f.o.length&&!f.list&&!f.rx&&!f.dx&&!f.date&&!f.ref&&!isEdit(n)&&!(adding&&adding.n===n)};
+function pairHtml(base,ns){const i0=FI.get(ns[0]);
+  return `<div class="f fr pr" data-n="${i0}"><div class="fl"><label for="f${i0}">${esc(base)}</label></div><div class="fc"><div class="pair">${ns.map(n=>{const i=FI.get(n),e=n.slice(-2);
+    return OMX.has(n)?`<div class="pe omt"><b>${e}</b><span>udeladt</span><button class="lk" data-om="${i}">Tag med</button></div>`
+      :`<div class="pe"><b>${e}</b><input id="f${i}" data-t="${i}" value="${esc(vals[n]?.t??'')}" autocomplete="off" aria-label="${esc(base)} ${e}"><button class="px" data-om="${i}" title="Udelad ${e} fra notatet" aria-label="Udelad ${esc(base)} ${e}">×</button></div>`}).join('')}</div></div><button class="fe" data-fe="${i0}" title="Lav klikbare valg" aria-label="Rediger valg for ${esc(base)}">✎</button></div>`}
+const EYT={OU:'Begge øjne',OD:'Kun OD',OS:'Kun OS'};
+const eyeRow=t=>{const e=eyeEff(t),au=!EY&&eyeAuto(t);return `<div class="f fr eyr"><div class="fl"><label>Undersøgt</label><small>${au?'følger Øje':'hele undersøgelsen'}</small></div><div class="fc"><span class="seg" role="group" aria-label="Undersøgte øjne">${EYES3.map(x=>`<button class="${e===x?'on':''}" data-ey="${x}" aria-pressed="${e===x}">${EYT[x]}</button>`).join('')}</span></div></div>`};
+const EYES3=['OU','OD','OS'];
+const fieldHtml=(t,n)=>fieldHtml1(t,n).replace('<div class="f fr',`<div data-n="${FI.get(n)}" class="f fr`);
+function fieldHtml1(t,n){const i=FI.get(n);
   if(OMX.has(n))return `<div class="f fr omd"><div class="fl"><label>${esc(n)}</label><small>udeladt</small></div><div class="fc"><div class="dt"><span class="ago">${omit.has(n)?'Udeladt fra notatet':'Udeladt – står i samme sætning som et udeladt felt'}</span><button class="chip sm" data-om="${i}">Tag med</button></div></div></div>`;
   return fieldHtml0(t,n).replace('</div><div class="fc">',`<button class="om" data-om="${i}" title="Udelad feltet fra notatet, fx hvis det ikke er undersøgt">udelad</button></div><div class="fc">`)}
 function fieldHtml0(t,n){
@@ -1347,18 +1400,21 @@ function renderForm(){
   let h=`<div class="ph"><div class="meta">${esc(label(t.cat+'|'+t.folder))}</div><h2>${esc(t.title)}</h2>
   <div class="acts"><button class="ib fav" id="fav" aria-pressed="${t.fav}">${t.fav?'★ Favorit':'☆ Favorit'}</button><button class="ib" id="var">Lav variant</button><button class="ib" id="edit">Rediger tekst</button><button class="ib eo${editOpts?' on':''}" id="eo">${editOpts?'✓ Færdig':'✎ Ret valg'}</button></div></div>`;
   h+=editOpts?'<div class="editbar"><b>Ret valg:</b> ✎ omdøber og × sletter et valg. Vælg et valg for at give det undervalg. Felter med fælles valgliste ændres i alle skabeloner, der bruger listen.</div>'
-    :'<p class="tip"><span class="dot"></span><span>Standardfund står allerede i notatet. Klik kun det, der afviger. Brug <i>udelad</i> ved et felt, der ikke er undersøgt. Højreklik på et valg for flere muligheder.</span></p>';
+    :'<p class="tip"><span class="dot"></span><span>Standardfund står allerede i notatet. Klik kun det, der afviger. Vælg under <i>Undersøgt</i>, om det er begge øjne eller kun ét. Klik på et gult ord i notatet for at udfylde det.</span></p>';
   const root={html:'',box:null},st=[root],top=()=>st[st.length-1],close=c=>{if(c.box){c.html+='</div>';c.box=null}};
-  for(const it of layout(fb)){
+  const its=layout(fb),done=new Set(),eu=eyeUse(t);let eyd=!eu;
+  for(const it of its){
+    if(!eyd&&((it.g&&/ OS\+?\s*[:}]/.test(blk(it.g)?.body||''))||(it.n&&it.vis&&/ O[DS]$/.test(it.n)))){eyd=true;const c=top();close(c);c.html+=eyeRow(t)}
     if(it.g){st.push({g:it.g,html:'',box:null,tg:[],fs:[]});continue}
     if(it.ge){if(st.length<2)continue;const c=st.pop();close(c);const p=top();close(p);p.html+=cardHtml(c);continue}
     const c=top();
     if(it.s){if(c.g){c.tg.push(it.s);continue}close(c);c.html+=`<button class="secb${opts[it.s]?' on':''}" data-o="${esc(it.s)}" aria-pressed="${!!opts[it.s]}">${opts[it.s]?'✓':'+'} ${esc(secL(it.s))}</button>`;continue}
-    if(!it.vis)continue;
-    if(c.g)c.fs.push(it.n);
+    if(!it.vis||done.has(it.n)||EYX.has(it.n))continue;
+    const bs=it.n.match(/^(.+) O[DS]$/)?.[1],pr=bs&&pairOk(it.n)?its.filter(x=>x.n&&x.vis&&!EYX.has(x.n)&&(x.n===bs+' OD'||x.n===bs+' OS')&&x.sec===it.sec):[];
+    const pair=pr.length&&pr.every(x=>pairOk(x.n))?pr.map(x=>x.n).sort():null;(pair||[it.n]).forEach(n=>{done.add(n);if(c.g)c.fs.push(n)});
     const inBox=it.sec&&!it.plain&&opts[it.sec];
     if(inBox){if(c.box!==it.sec){close(c);c.html+='<div class="secbox">';c.box=it.sec}}else close(c);
-    c.html+=fieldHtml(t,it.n);
+    c.html+=pair?pairHtml(bs,pair):fieldHtml(t,it.n);
   }
   while(st.length>1){const c=st.pop();close(c);top().html+=cardHtml(c)}
   close(root);h+=root.html;
@@ -1375,16 +1431,17 @@ let FINDF=new Set();
 function cardHtml(c){
   if(!c.fs.length)return '';
   const fnd=isFind(c);if(fnd)c.fs.forEach(n=>FINDF.add(n));CARDF.set(c.g,c.fs);const dev=c.fs.filter(n=>!OMX.has(n)&&deviates(n)),open=cardOpen(c),allOm=c.fs.every(n=>OMX.has(n));
-  const tg=[...c.tg].sort((a,b)=>/OD\/OS/.test(secL(a))-/OD\/OS/.test(secL(b)));
-  const badge=allOm?'<span class="st omx">Udeladt fra notatet</span>':fnd?`<span class="st ${dev.length?'dev':'ok'}">${dev.length?'Afviger: '+esc(dev.map(secL).join(', ')):'Normalfund'}</span>`:(!open&&dev.length?`<span class="st sel">${dev.length} valgt</span>`:'');
-  return `<section class="card${open?' open':''}${fnd?'':' plan'}"><div class="chd"><button class="cht" data-g="${esc(c.g)}" data-fnd="${fnd?1:''}" aria-expanded="${open}"><span class="ar">${open?'▾':'▸'}</span><b>${esc(c.g)}</b>${badge}</button>${tg.length?`<div class="tgs">${tg.map(s=>`<button class="pill${opts[s]?' on':''}" data-o="${esc(s)}" data-gp="${esc(c.g)}" aria-pressed="${!!opts[s]}">${opts[s]?'✓':'+'} ${esc(secL(s))}</button>`).join('')}</div>`:''}<button class="pill omc${allOm?' on':''}" data-oc="${esc(c.g)}" title="${allOm?'Tag undersøgelsen med i notatet igen':'Udelad hele '+esc(c.g)+' fra notatet'}">${allOm?'Tag med':'Udelad'}</button></div>${open?`<div class="cb">${c.html}</div>`:''}</section>`;
+  const two=c.tg.some(x=>/OD\/OS/.test(secL(x))),ce=CEY[c.g]||eyeEff(cur()),eyes=two&&eyeUse(cur()),miss=fnd?c.fs.filter(n=>!OMX.has(n)&&!val(n)):[];
+  const tg=c.tg.filter(x=>!(eyes&&ce!=='OU'&&/OD\/OS/.test(secL(x)))).sort((a,b)=>/OD\/OS/.test(secL(a))-/OD\/OS/.test(secL(b)));
+  const badge=allOm?'<span class="st omx">Udeladt fra notatet</span>':miss.length?`<span class="st mis">Mangler: ${esc(miss.map(secL).join(', '))}</span>`:fnd?`<span class="st ${dev.length?'dev':'ok'}">${dev.length?'Afviger: '+esc(dev.map(secL).join(', ')):'Normalfund'}</span>`:(!open&&dev.length?`<span class="st sel">${dev.length} valgt</span>`:'');
+  return `<section class="card${open?' open':''}${fnd?'':' plan'}"><div class="chd"><button class="cht" data-g="${esc(c.g)}" data-fnd="${fnd?1:''}" aria-expanded="${open}"><span class="ar">${open?'▾':'▸'}</span><b>${esc(c.g)}</b>${badge}</button>${eyes&&!allOm?`<span class="seg sm" role="group" aria-label="Undersøgt øje, ${esc(c.g)}">${EYES3.map(x=>`<button class="${ce===x?'on':''}" data-ce="${esc(c.g)}|${x}" aria-pressed="${ce===x}" title="${EYT[x]}">${x}</button>`).join('')}</span>`:''}${tg.length?`<div class="tgs">${tg.map(s=>`<button class="pill${opts[s]?' on':''}" data-o="${esc(s)}" data-gp="${esc(c.g)}" aria-pressed="${!!opts[s]}">${opts[s]?'✓':'+'} ${esc(secL(s))}</button>`).join('')}</div>`:''}<button class="pill omc${allOm?' on':''}" data-oc="${esc(c.g)}" title="${allOm?'Tag undersøgelsen med i notatet igen':'Udelad hele '+esc(c.g)+' fra notatet'}">${allOm?'Tag med':'Udelad'}</button></div>${open?`<div class="cb">${c.html}</div>`:''}</section>`;
 }
 function grow(e){e.style.height='auto';e.style.height=e.scrollHeight+2+'px'}
 /* each line of the note has a small copy button, so one entry (fx Spaltelampe) can be copied on its own */
 let PL=[];
 const CPI='<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6.5A1.5 1.5 0 0 1 6.5 5H15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 function renderPrev(){const t=cur();if(!t){$('paper').innerHTML='';PL=[];return}
-  const h=build(t,true).split('\n');PL=build(t,false).split('\n');
+  const h=build(t,true).split('\n');PL=build(t,false).split('\n');renderChk(t);
   $('paper').innerHTML=h.map((x,k)=>x.trim()?`<div class="pl">${x}<button class="cpl" data-cl="${k}" title="Kopier teksten uden overskrift" aria-label="Kopier linjen uden overskrift">${CPI}</button><span class="nl">\n</span></div>`:'<div class="pl e"><span class="nl">\n</span></div>').join('')}
 /* a single line is copied without its heading ("Anamnese: …" gives only the text); earlier illness keeps its heading.
    A note in brackets in the heading, fx Oftalmoskopi OU (dilateret), is kept as a short first sentence */
@@ -1392,12 +1449,38 @@ function noHead(x){if(/^Tidligere (øjen)?sygdom:/i.test(x))return x;const m=x.m
   const par=m[1].match(/\(([^)]+)\)\s*$/);return (par?uc(par[1].trim())+'. ':'')+uc(m[2])}
 $('paper').addEventListener('click',async e=>{const b=e.target.closest('[data-cl]');if(!b)return;const x=noHead((PL[b.dataset.cl]||'').trim());if(!x)return;
   try{await navigator.clipboard.writeText(x);b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),1200);toast('Linje kopieret')}catch(err){toast('Kopiering blev afvist – markér teksten og kopier manuelt')}});
+/* jump to a field, opening its card if it is folded */
+function goField(n){const i=FI.get(n);if(i===undefined)return;for(const [g,fs] of CARDF)if(fs.includes(n)&&!document.querySelector(`#form [data-n="${i}"]`)){exp.add(g);col.delete(g);renderForm()}
+  const inp=$('f'+i),el=inp?.closest('.fr')||document.querySelector(`#form [data-n="${i}"]`);if(!el)return;el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),1400);(inp||el.querySelector('.chip,input,button'))?.focus({preventScroll:true})}
+/* quiet consistency checks: they never change the note, they only point at two statements that do not agree */
+function checks(t){const r=[],vis=new Set(layout(full(t)).filter(x=>x.vis&&!OMX.has(x.n)&&!EYX.has(x.n)).map(x=>x.n)),oj=vis.has('Øje')?oneEye():'',ee=eyeEff(t),one=x=>x==='OD'||x==='OS';
+  if(oj&&one(ee)&&oj!==ee)r.push(['Øje',`Øje er ${oj}, men kun ${ee} er undersøgt`]);
+  for(const [n,f] of FL){if(!vis.has(n))continue;const v=vals[n];
+    if(f.rx&&one(oj))for(const x of v?.rx||[])if(one(x.e)&&x.e!==oj)r.push([n,`${x.d.split(' (')[0]} er sat til ${x.e}, men Øje er ${oj}`]);
+    if(f.dx&&one(oj))(v?.dx||[]).forEach((x,j)=>{const e=dxSide(n,j);if(one(e)&&e!==oj)r.push([n,`${x.split(' ')[0]} er sat til ${e}, men Øje er ${oj}`])});
+    if(f.date==='siden'&&v?.d&&v.d>isoD(new Date()))r.push([n,`${n} ligger i fremtiden`])}
+  const op=(vals['Operationsøje']?.s['']||[])[0];if(vis.has('Operationsøje')&&one(oj)&&op&&op!==oj)r.push(['Operationsøje',`Operationsøje er ${op}, men Øje er ${oj}`]);
+  for(const e of ['',' OD',' OS']){const c='Cornea'+e;if(!vis.has(c)||!(vals[c]?.s['']||[]).includes('klar'))continue;
+    for(const k of ['Makulering','Infiltrat','Guttae','Ødem','Epiteldefekt','Form']){const n=vis.has(k+e)?k+e:e?'':k,x=n&&vis.has(n)?val(n):'';if(x&&!/^(ingen|intet|intakt|lukket|normal)/i.test(x)){r.push([c,`Cornea${e} står som klar, men der er angivet ${lc(x)}${/^(Guttae|Ødem|Infiltrat|Epiteldefekt)$/.test(k)&&!lc(x).includes(k.toLowerCase())?' '+k.toLowerCase():''}`]);break}}}
+  return r}
+let CK=[];
+function renderChk(t){const m=MISS.length;CK=checks(t);
+  $('chk').innerHTML=`<div class="mrow">${m?`<button class="mbt" data-go="${esc(MISS[0])}" title="Gå til det første tomme felt">${m} ${m===1?'felt':'felter'} mangler ›</button>`:'<span class="mok">✓ Alle felter er udfyldt</span>'}<button class="mbt sk${SKIPE?' on':''}" id="skipe" aria-pressed="${SKIPE}" title="Sætninger uden indtastning kommer ikke med i notatet">${SKIPE?'✓ Tomme felter udelades'+(SKP?` (${SKP})`:''):'Udelad tomme felter'}</button></div>`
+    +CK.map(([n,x])=>`<button class="ckw" data-go="${esc(n)}">${esc(x)}</button>`).join('')}
+document.querySelector('.prev').addEventListener('click',e=>{const g=e.target.closest('[data-go],[data-mn]');if(g){goField(g.dataset.go??g.dataset.mn);return}
+  if(e.target.closest('#skipe')){SKIPE=!SKIPE;try{localStorage.setItem('makro.skip',SKIPE?'1':'0')}catch(x){}renderForm()}});
+/* a cleared or left note can be brought back for a few seconds */
+const snap=()=>({sel,vals:structuredClone(vals),opts:{...opts},omit:new Set(omit),EY,CEY:{...CEY},tch:new Set(tch),txOpen:new Set(txOpen),defFor});
+const dirty=()=>!!cur()&&(omit.size>0||!!EY||Object.values(opts).some(Boolean)||FL.some(([n])=>deviates(n)));
+const clearNote=()=>{vals={};opts={};omit=new Set();EY=null;CEY={};dxQ={};defFor=null;tch=new Set();rxX.clear();rxOpen=null;adding=renaming=editField=null;txOpen=new Set();$('reset').textContent='Nulstil';$('reset').classList.remove('hot')};
+function undoToast(m,s){toast(m);const e=$('toast'),b=document.createElement('button');b.textContent='Fortryd';b.onclick=()=>{clearNote();({sel,vals,opts,omit,EY,CEY,tch,txOpen,defFor}=s);e.classList.remove('on','act');renderList();renderForm()};e.append(b);e.classList.add('act');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on','act'),7000)}
 function renderAll(){renderCats();renderList();renderForm()}
-function pick(id){if(id!==sel){sel=id;vals={};opts={};omit.clear();dxQ={};defFor=null;tch.clear();rxX.clear();rxOpen=null;adding=renaming=editField=null;txOpen=new Set()}renderList();renderForm()}
+function pick(id){let s=null;if(id!==sel){if(dirty()&&!copied)s=snap();clearNote();sel=id;copied=false}renderList();renderForm();if(s)undoToast('Notatet blev ryddet',s)}
+let copied=false;
 
 async function copy(){
   const t=cur();if(!t)return;
-  try{await navigator.clipboard.writeText(build(t,false));t.uses++;save();renderList();toast('Notat kopieret');const c=$('copy');c.textContent='✓ Kopieret';c.classList.add('done');clearTimeout(copy.t);copy.t=setTimeout(()=>{c.textContent='Kopier notat';c.classList.remove('done')},1600)}
+  try{await navigator.clipboard.writeText(build(t,false));t.uses++;save();renderList();copied=true;$('reset').textContent='Nyt notat';$('reset').classList.add('hot');toast(MISS.length?`Notat kopieret – ${MISS.length} ${MISS.length===1?'felt':'felter'} mangler`:'Notat kopieret');const c=$('copy');c.textContent='✓ Kopieret';c.classList.add('done');clearTimeout(copy.t);copy.t=setTimeout(()=>{c.textContent='Kopier notat';c.classList.remove('done')},1600)}
   catch(e){toast('Kopiering blev afvist – markér teksten og kopier manuelt')}
 }
 function commitAdd(inp){
@@ -1434,6 +1517,10 @@ $('form').onclick=async e=>{
     else if(!multi||none(x))na=[x];else if(fnd)na=def.includes(x)?[x]:[...a.filter(y=>!def.includes(y)),x];else na=[...a.filter(y=>!none(y)),x];
     for(const y of a)if(!na.includes(y))clearDesc(v,p?p+SEP+y:y);
     v.s[p]=na;renderForm();return}
+  if(b=g.closest('[data-ey]')){const pv=EY,f=FL[FI.get('Øje')]?.[1],a=vals['Øje']?.s['']||[];EY=b.dataset.ey;CEY={};
+    /* an empty Øje is filled in from the examined eye, and follows it until Øje is chosen by hand */
+    if(f&&!vals['Øje']?.t&&!tch.has('Øje')&&(!a.length||a[0]===pv))V('Øje').s['']=EY!=='OU'&&f.o.includes(EY)?[EY]:[];renderForm();return}
+  if(b=g.closest('[data-ce]')){const [k,e]=b.dataset.ce.split('|');if(e===eyeEff(t))delete CEY[k];else CEY[k]=e;renderForm();return}
   if(b=g.closest('[data-om]')){const n=FL[b.dataset.om][0];
     if(OMX.has(n)){if(omit.has(n))omit.delete(n);else for(const ln of full(t).split('\n'))if([...ln.matchAll(RX)].some(x=>pf(x[1]).name===n))for(const x of ln.matchAll(RX))omit.delete(pf(x[1]).name)}
     else omit.add(n);renderForm();return}
@@ -1514,12 +1601,13 @@ $('form').oninput=e=>{const i=e.target.dataset.t;if(i===undefined)return;const n
   if(d.length&&v.t.trim()&&s.length&&same(s,d)){s.forEach(y=>clearDesc(v,y));v.s['']=[];const r=e.target.closest('.fr');r.querySelectorAll('.chips .chip.on').forEach(c=>{c.classList.remove('on');c.setAttribute('aria-pressed','false')});r.querySelectorAll('.sub').forEach(x=>x.remove())}
   else if(d.length&&!v.t.trim()&&!s.length){v.s['']=d.slice();const id=e.target.id;renderForm();const a=$(id);if(a){a.focus();a.setSelectionRange?.(a.value.length,a.value.length)}return}
   renderPrev()};
+$('form').addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.closest('.pair'))return;e.preventDefault();const a=[...$('form').querySelectorAll('.pair input')],x=a[a.indexOf(e.target)+1];x?.focus();x?.select()});
 $('form').addEventListener('keydown',e=>{const id=e.target.id;if(id!=='addin'&&id!=='renin')return;
   if(e.key==='Enter'){e.preventDefault();id==='addin'?commitAdd(e.target):commitRename(e.target)}
   else if(e.key==='Escape'){e.preventDefault();adding=renaming=null;renderForm()}});
 $('form').addEventListener('focusout',e=>{const g=e.target;if(g.id==='addin'||g.id==='renin')setTimeout(()=>{if(g.isConnected)g.id==='addin'?commitAdd(g):commitRename(g)},150)});
 $('copy').onclick=copy;
-$('reset').onclick=()=>{vals={};opts={};omit.clear();dxQ={};defFor=null;tch.clear();txOpen=new Set();renderForm();toast('Felterne er nulstillet til standard')};
+$('reset').onclick=()=>{const s=dirty()?snap():null;clearNote();copied=false;renderForm();$('form').scrollTop=0;s?undoToast('Klar til nyt notat',s):toast('Felterne er nulstillet til standard')};
 
 /* ---------- shared lists manager ---------- */
 let LS=null,LR=[];
@@ -1836,15 +1924,16 @@ if(!fresh&&+ls(VKEY,0)<31){for(const t of T)if((t.id==='o23'||t.id==='o46')&&!t.
 if(!fresh&&+ls(VKEY,0)<32){const P=L['Præparater'],v=LSEED['Præparater'];if(P){const k=P.o.indexOf('Zovirax øjensalve (aciclovir 3%)');const add=v.o.filter(o=>/^(Ciloxan|Kloramfenikol DAK øjensalve|Gentamicin)/.test(o)&&!P.o.includes(o));P.o.splice(k<0?P.o.length:k+1,0,...add);P.sub??={};for(const o of add)if(!P.sub[o]&&v.sub?.[o])P.sub[o]=[...v.sub[o]];saveL()}}
 if(!fresh&&+ls(VKEY,0)<33){const o=T.find(t=>t.id==='o33');if(o&&o.body.includes('Indledning: {{Indledning: Planlagt kontrol | Ekstra kontrol | Kontrol efter behandling}} af {{Årsag}} {{Øje: OD | OS | OU}}.\n'))o.body=o.body.replace('Indledning: {{Indledning: Planlagt kontrol | Ekstra kontrol | Kontrol efter behandling}} af {{Årsag}} {{Øje: OD | OS | OU}}.\n','?[Indledning!=Kontrol efter operation] Indledning: {{Indledning: Planlagt kontrol | Ekstra kontrol | Kontrol efter behandling | Kontrol efter operation}} af {{Årsag}} {{Øje: OD | OS | OU}}.\n?[Indledning=Kontrol efter operation] Indledning: {{Indledning}} med {{Operation: @Operationer}} {{Øje}} {{Operationsdato: %siden}}.\n');save()}
 if(!fresh&&+ls(VKEY,0)<34){const o=T.find(t=>t.id==='o31');if(o&&!o.body.includes('?[Dilateret]'))for(const [a,b] of [['?[!Forskellige fund OD/OS] Oftalmoskopi OU ({{Pupil: @Pupil | dilateret*}}): ','?[!Forskellige fund OD/OS]?[Dilateret] Oftalmoskopi OU (dilateret):\n?[!Forskellige fund OD/OS]?[!Dilateret] Oftalmoskopi OU (ikke-dilateret):\n?[!Forskellige fund OD/OS] + '],['?[Forskellige fund OD/OS] Oftalmoskopi OD ({{Pupil}}): ','?[Forskellige fund OD/OS]?[Dilateret] Oftalmoskopi OD (dilateret):\n?[Forskellige fund OD/OS]?[!Dilateret] Oftalmoskopi OD (ikke-dilateret):\n?[Forskellige fund OD/OS] + '],['?[Forskellige fund OD/OS] Oftalmoskopi OS ({{Pupil}}): ','?[Forskellige fund OD/OS]?[Dilateret] Oftalmoskopi OS (dilateret):\n?[Forskellige fund OD/OS]?[!Dilateret] Oftalmoskopi OS (ikke-dilateret):\n?[Forskellige fund OD/OS] + ']])o.body=o.body.split(a).join(b);save()}
+if(!fresh&&+ls(VKEY,0)<35){for(const t of T)if(eyeCat(t.cat))t.body=disDef(t.id,pairEye(t.body));save()}
 try{localStorage.setItem(VKEY,VER)}catch(e){}
 
 {const v=document.querySelector('meta[name=makro-build]')?.content;if(v&&$('bver')){$('bver').textContent='Version '+v+'. ';if(window.makroCheck){const b=document.createElement('button');b.className='lnk';b.textContent='Søg efter opdatering';b.onclick=()=>makroCheck(true);$('bver').append(b)}}}
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({sel,vals,opts,cat,q,dv:1,exp:[...exp],col:[...col],om:[...omit]}));
+hot?.snapshot?.(()=>({sel,vals,opts,cat,q,dv:1,exp:[...exp],col:[...col],om:[...omit],ey:EY,cey:CEY}));
 const start=d=>{
   if(d&&d.sel&&T.some(t=>t.id===d.sel)){sel=d.sel;opts=d.opts||{};cat=d.cat||'Alle';q=d.q||'';$('q').value=q;
     for(const [k,v] of Object.entries(d.vals||{}))if(v&&isObj(v.s)){vals[k]={s:obj(v.s,Array.isArray,a=>a.map(String)),t:String(v.t??'')};if(isObj(v.r))vals[k].r=obj(v.r,z=>typeof z==='string',String);if(Array.isArray(v.dx))vals[k].dx=v.dx.map(String);if(Array.isArray(v.dxe))vals[k].dxe=v.dxe.map(x=>x==null?undefined:String(x));if(typeof v.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(v.d))vals[k].d=v.d;if(Array.isArray(v.rx))vals[k].rx=v.rx.filter(isObj).map(r=>({d:String(r.d??''),e:String(r.e??''),f:String(r.f??''),v:String(r.v??''),x:String(r.x??'')}))}}
-  if(d&&d.sel===sel&&d.dv===1)defFor=sel;if(Array.isArray(d?.exp))exp=new Set(d.exp.map(String));if(Array.isArray(d?.col))col=new Set(d.col.map(String));if(d&&d.sel===sel&&Array.isArray(d.om))omit=new Set(d.om.map(String));renderCats();renderList();if(!sel)sel=order[0]??null;renderForm();
+  if(d&&d.sel===sel&&d.dv===1)defFor=sel;if(Array.isArray(d?.exp))exp=new Set(d.exp.map(String));if(Array.isArray(d?.col))col=new Set(d.col.map(String));if(d&&d.sel===sel&&Array.isArray(d.om))omit=new Set(d.om.map(String));if(d&&d.sel===sel){if(EYES.includes(d.ey))EY=d.ey;for(const [k,v] of Object.entries(isObj(d.cey)?d.cey:{}))if(EYES.includes(v))CEY[k]=v}renderCats();renderList();if(!sel)sel=order[0]??null;renderForm();
 };
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
