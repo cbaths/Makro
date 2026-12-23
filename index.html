@@ -6,7 +6,7 @@
 <title>Makro</title>
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1f28" media="(prefers-color-scheme: dark)">
-<meta name="makro-build" content="2026-12-23.2">
+<meta name="makro-build" content="2026-12-23.3">
 <script>/* installable app: only on the GitHub Pages copy, where manifest.webmanifest, sw.js and icons/ sit beside this page */
 if(/\.github\.io$/.test(location.hostname)){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png'],['icon','icons/icon-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}
   for(const [n,c] of [['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-title','Makro'],['apple-mobile-web-app-status-bar-style','default']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}
@@ -295,6 +295,8 @@ dialog{border-radius:24px}.dh{background:none;color:var(--ink);font-size:24px;pa
 .rxst i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:var(--accs);color:var(--acc);display:grid;place-items:center;font-size:12px}.rxst em{font-style:normal;color:var(--mut);font-weight:500}
 .rxb{padding:0 0 12px}.rxk{grid-template-columns:92px minmax(0,1fr)}.rxr .seg.nm{max-width:100%;flex-wrap:wrap}.rxr .seg.nm button{min-width:38px;padding:5px 8px}
 .dxs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 6px;align-items:start;padding:8px 6px 8px 12px}.dxs .dxt{overflow-wrap:break-word}.dxs .seg{grid-row:2;grid-column:1/-1;justify-self:start;margin-left:0}.dxs .rxx{grid-row:1;grid-column:2}
+.subc{display:flex;align-items:center;margin:8px 0 0 6px;max-width:100%}.subc>button:first-child{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;text-align:left;border:0;background:var(--accs);color:var(--ink);border-radius:14px;padding:7px 12px;min-height:36px;font:inherit;font-size:14px;cursor:pointer;min-width:0}.subc span{color:var(--mut);font-size:13px}.subc b{font-weight:600}.subc i{font-style:normal;color:var(--mut);font-size:12px}
+.chip.pick{color:var(--acc);border-color:var(--accs);background:var(--accs);font-weight:500}
 .rxdu{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}.fc .rxdu input{width:58px;margin:0;text-align:center;padding:5px 6px;min-height:36px;border-radius:14px}
 .rxft{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;border-top:1px solid var(--line);padding-top:9px}.rxtp{display:inline-flex;gap:5px;align-items:center;font-size:13px;color:var(--mut)}.rxtot{font-size:12.5px;color:var(--mut);margin-top:7px}
 @media(max-width:680px){.rxk{grid-template-columns:minmax(0,1fr)}.rxl{padding-top:4px}}
@@ -1090,6 +1092,14 @@ const NOCLR='{{=Cornea: }}{{=Cornea OD: }}{{=Cornea OS: }}',DISDEF={o1:'{{=Lens:
   o8:'{{=Til: Oftalmoskopi§Dilateret | Oftalmoskopi§Periferi undersøgt}}{{=Periferi: }}{{=Periferi OD: }}{{=Periferi OS: }}'};
 const disDef=(id,b)=>{const d=DISDEF[id];if(!d||b.includes(d.slice(0,d.indexOf(':'))))return b;const i=b.indexOf('\n');return b.slice(0,i)+'\n'+d+b.slice(i)};
 const eyeCat=c=>c!=='Operation'&&c!=='Byggeklodser';
+/* earlier eye disease and earlier disease stand after Anamnese: always in first-time, acute and preoperative notes, behind one button in the follow-up notes.
+   Returns the new body; a line that was rewritten by hand is left alone */
+const HISTS=[['Tidligere øjensygdom','Tidligere øjensygdom: {{Tidligere øjensygdom+: @Tidligere øjensygdom}}'],['Tidligere sygdom','Tidligere sygdom: {{Tidligere sygdom+: @Tidligere sygdom}}']],HISTB='Tidligere øjne og sygdomme';
+function addHist(b,c){const al=/^(Forundersøgelse|Akut|Præoperativ)$/.test(c),op=/^(Kontrol|Postoperativ|Injektion)$/.test(c);if(!al&&!op)return b;
+  let a=b.split('\n');const at=()=>a.findIndex(l=>/^(Anamnese:|\{\{Overskrift:)/.test(l));if(at()<0)return b;const add=[];
+  for(const [n,l] of HISTS){a=a.filter(x=>!new RegExp('^(\\?\\['+n+'\\] )?'+n+': \\{\\{'+n+'[^{}]*\\}\\}\\.?$').test(x));if(!a.some(x=>x.includes('{{'+n)))add.push((al?'':'?['+HISTB+'] ')+l)}
+  a.splice(at()+1,0,...add);return a.join('\n')}
+for(const x of SEED)x.body=addHist(x.body,x.cat);
 for(const x of SEED){if(x.cat!=='Byggeklodser'){x.body=addPx(addDx(x.body),x.cat);x.body=addSup(x.body)}if(KERIDS.includes(x.id))x.body=addKer(x.body);if(PLANIDS.includes(x.id))x.body=planify(x.body);if(RXIDS.includes(x.id))x.body=addRx(x.body);if(x.cat!=='Byggeklodser')x.body=addRef(x.body);if(eyeCat(x.cat))x.body=disDef(x.id,pairEye(x.body))}
 const LSEED={
 'IOL-linser':{o:['monofokal','torisk','EDOF','multifokal'],sub:{'monofokal':['SN60WF','ZCB00','CT Lucia 611P'],'torisk':['SN6ATx','ZCT'],'EDOF':['Vivity','Symfony'],'multifokal':['PanOptix','Synergy']},subm:{}},
@@ -1118,10 +1128,11 @@ const LSEED={
 'Henviser':{o:['praktiserende øjenlæge','egen læge','anden afdeling'],sub:{'praktiserende øjenlæge':["Poul Lange Grøn (Thisted)", "Øjencenter Nord v/ Henrik Vorum (Hjørring)", "Øjencenter Nord v/ Anders Kruse (Hjørring)", "Øjencenter Nord (Sæby)", "Frederikshavn Øjenlægecenter", "Hobro Øjenklinik", "Vendsyssel Øjenklinik (Brønderslev)", "Aalborg Øjenklinik", "Marianne Kirkegaard Karmisholt (Aalborg)", "Øjenklinikken Mors (Nykøbing Mors)", "Himmerland Øjenklinik v/ Ibrahim Mansour (Aars)", "Boulevardens Øjenlæge (Aalborg)", "Øjenlægens Hus (Aalborg)", "Øjenklinikken v/ Jesper Bregnhøj (Aalborg)", "Ghassan Øjenklinik (Aalborg)"].sort((a,b)=>a.localeCompare(b,'da'))},subm:{}},
 'Diagnosekoder':{o:[],sub:{},subm:{}},
 'Procedurekoder':{o:[],sub:{},subm:{}},
-'Tidligere sygdom':{o:["diabetes type 1", "diabetes type 2", "hypertension", "iskæmisk hjertesygdom", "apopleksi", "atopisk eksem", "astma", "rosacea", "reumatoid artritis", "Sjögrens syndrom", "anden autoimmun sygdom", "dissemineret sklerose", "søvnapnø", "Downs syndrom", "kræftsygdom"],sub:{},subm:{}},
+'Tidligere øjensygdom':{o:['tidligere øjenrask',...["aldersrelateret makuladegeneration", "amblyopi", "diabetisk retinopati", "Fuchs endoteldystrofi", "glaukom", "herpes keratitis", "iridocyklitis", "kataraktoperation", "keratitis", "keratokonus", "keratoplastik", "netløsning", "refraktiv kirurgi", "skeleoperation", "tørre øjne", "vitrektomi", "øjentraume"]],sub:Object.fromEntries(["aldersrelateret makuladegeneration", "amblyopi", "diabetisk retinopati", "Fuchs endoteldystrofi", "glaukom", "herpes keratitis", "iridocyklitis", "kataraktoperation", "keratitis", "keratokonus", "keratoplastik", "netløsning", "refraktiv kirurgi", "skeleoperation", "tørre øjne", "vitrektomi", "øjentraume"].map(x=>[x,['OD','OS','OU']])),subm:{}},
+'Tidligere sygdom':{o:['tidligere rask',"diabetes type 1", "diabetes type 2", "hypertension", "iskæmisk hjertesygdom", "apopleksi", "atopisk eksem", "astma", "rosacea", "reumatoid artritis", "Sjögrens syndrom", "anden autoimmun sygdom", "dissemineret sklerose", "søvnapnø", "Downs syndrom", "kræftsygdom"],sub:{},subm:{}},
 'OCT-fund':{o:['tør makula','let restvæske','intraretinal væske','subretinal væske','pigmentepitelløsning'],sub:{},subm:{}},
 };
-const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=42,SEP='›';
+const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=43,SEP='›';
 const cleanF=s=>String(s).split('/').map(x=>x.trim()).filter(Boolean).join('/');
 const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
 const obj=(o,f,m)=>Object.fromEntries(Object.entries(isObj(o)?o:{}).filter(([,v])=>f(v)).map(([k,v])=>[k,m(v)]));
@@ -1137,9 +1148,10 @@ function load(){
   fresh=true;old=structuredClone(SEED);try{old.push(...(ls('makro.v1',[])||[]).filter(t=>String(t.id).startsWith('t')))}catch(e){}
   return old.map(fix);
 }
-const coll=(a,b)=>a.localeCompare(b,'da',{numeric:true});
+const RASK=/^tidligere (øjen)?rask$/i,NONE=x=>/^ingen\b/i.test(x)||RASK.test(x);
+const coll=(a,b)=>RASK.test(b)-RASK.test(a)||a.localeCompare(b,'da',{numeric:true});
 /* lists that are looked up by name stand in alphabetical order. Findings keep the normal finding first. A list that is in order stays so when a choice is added */
-const AZ=['Anti-VEGF','Keratitis-behandling','Operationer','Præparater','Tidligere sygdom'],inAZ=a=>a.length>2&&a.every((x,i)=>!i||coll(a[i-1],x)<=0);
+const AZ=['Anti-VEGF','Keratitis-behandling','Operationer','Præparater','Tidligere sygdom','Tidligere øjensygdom'],inAZ=a=>a.length>2&&a.every((x,i)=>!i||coll(a[i-1],x)<=0);
 const put=(a,x)=>inAZ(a)?[...a,x].sort(coll):[...a,x];
 for(const k of AZ)LSEED[k].o.sort(coll);
 let T=load(),L=Object.fromEntries(Object.entries(ls(LKEY,null)??structuredClone(LSEED)).map(([k,v])=>[k,fixL(v)]));
@@ -1298,6 +1310,8 @@ function autoPer(t){const b=full(t),K='Oftalmoskopi§';if(!b.includes('['+K+'Per
 
 const V=n=>vals[n]??={s:{},t:''};
 function txt(n,p,o){const kp=p?p+SEP+o:o,ch=vals[n]?.s[kp]||[],who=vals[n]?.s[kp+SEP+WHO]?.[0];if(who)o+=' '+who;if(!ch.length)return o;const a=ch.map(c=>txt(n,kp,c));return o+(a.length>1?` (${a.join(', ')})`:' '+a[0])}
+/* rows that take little room: subO holds sub rows opened again after a choice, foldO long lists that are unfolded */
+const FOLD=['Tidligere sygdom','Tidligere øjensygdom'];let subO=new Set(),foldO=new Set();
 let DEFM=new Map(),exp=new Set(),txOpen=new Set(),focusT=null;
 /* ointments and gels are not given in drops: "1 dråbe 3 gange dagligt" reads "3 gange dagligt", other counts become doseringer */
 const SALVE=d=>/salve|\bgel\b/i.test(d||'');
@@ -1437,17 +1451,23 @@ const isEdit=n=>editOpts||editField===n;
 const editOptsG=()=>editOpts;
 function rowHtml(t,n,p,extra=''){
   const editOpts=isEdit(n);
-  const o=optsAt(t,n,p),r=R.push({n,p,o})-1,a=vals[n]?.s[p]||[],dfl=p===''?DEFM.get(n)||[]:[];
-  let h=`<div class="chips${o.length>12?' dense':''}">`+o.map((x,k)=>{const kp=p?p+SEP+x:x;
+  const o=optsAt(t,n,p),r=R.push({n,p,o})-1,a=vals[n]?.s[p]||[],dfl=p===''?DEFM.get(n)||[]:[],fl=p===''&&!editOpts&&!isAdd(n,p)&&!(renaming&&renaming.n===n)&&o.length>4&&FOLD.includes(src(t,n).list),fold=fl&&!foldO.has(n);
+  let h=`<div class="chips${o.length>12?' dense':''}">`+o.map((x,k)=>{const kp=p?p+SEP+x:x;if(fold&&!a.includes(x)&&!(RASK.test(x)&&!a.length))return '';
     if(renaming&&renaming.n===n&&renaming.p===p&&renaming.x===x)return `<input class="addin" id="renin" value="${esc(x)}" aria-label="Nyt navn for ${esc(x)}">`;
     return `<span class="cw"><button class="chip${a.includes(x)?' on':''}${optsAt(t,n,kp).length?' has':''}${dfl.includes(x)?' def':''}"${dfl.includes(x)?' title="Standardvalg"':''} data-r="${r}" data-k="${k}" aria-pressed="${a.includes(x)}">${esc(x)}</button>${editOpts?`<button class="eb" data-rn="${r}" data-k="${k}" aria-label="Omdøb ${esc(x)}" title="Omdøb">✎</button><button class="eb x" data-dr="${r}" data-k="${k}" aria-label="Slet ${esc(x)}" title="Slet">×</button>`:''}</span>`}).join('');
-  h+=isAdd(n,p)?`<input class="addin" id="addin" placeholder="Nyt valg – Enter gemmer" value="${p===''?esc(vals[n]?.t??''):''}">`:`<button class="chip add sm" data-ar="${r}" title="${isWho(p)?'Ny øjenlæge – gemmes også under Henviser':p?'Nyt undervalg':'Nyt klikbart valg'}">${isWho(p)?'+ øjenlæge':p?'+ undervalg':'+ valg'}</button>`;
+  if(fl)h+=`<button class="chip pick" data-fo="${r}" aria-expanded="${!fold}">${!fold?'Færdig ▴':a.length&&!a.some(z=>RASK.test(z))?'Vælg flere ▾':'Vælg sygdom ▾'}</button>`;
+  if(!fold)h+=isAdd(n,p)?`<input class="addin" id="addin" placeholder="Nyt valg – Enter gemmer" value="${p===''?esc(vals[n]?.t??''):''}">`:`<button class="chip add sm" data-ar="${r}" title="${isWho(p)?'Ny øjenlæge – gemmes også under Henviser':p?'Nyt undervalg':'Nyt klikbart valg'}">${isWho(p)?'+ øjenlæge':p?'+ undervalg':'+ valg'}</button>`;
   if(editOpts&&o.length>1&&!inAZ(o))h+=`<button class="chip add sm" data-az="${r}" title="Sortér valgene alfabetisk">Sortér A–Å</button>`;
   h+=extra+'</div>';
   if(isWho(p))return h;
+  /* a sub row with one choice closes to a single line when the choice is made */
+  const row=(lab,kp,head,sm)=>{const c=vals[n]?.s[kp]||[];
+    if(c.length===1&&!sm&&!editOpts&&!isAdd(n,kp)&&!(renaming&&renaming.n===n)&&!subO.has(n+SEP+kp)&&optsAt(t,n,kp).includes(c[0])&&(!optsAt(t,n,kp+SEP+c[0]).length||vals[n].s[kp+SEP+c[0]]?.length)){const q=R.push({n,p:kp,o:[]})-1;
+      return `<div class="subc"><button data-so="${q}" aria-expanded="false" title="Skift valg"><span>${esc(lab)} ›</span> <b>${esc(txt(n,kp,c[0]))}&nbsp;<i>▾</i></b></button><button class="rxx" data-sx="${q}" aria-label="Fjern ${esc(c[0])}" title="Fjern valget">×</button></div>`}
+    return `<div class="sub"><div class="sl">${head()}</div>${rowHtml(t,n,kp)}</div>`};
   for(const x of a){if(!o.includes(x))continue;const kp=p?p+SEP+x:x,so=optsAt(t,n,kp),sm=multiAt(t,n,kp);
-    if(so.length||editOpts||isAdd(n,kp))h+=`<div class="sub"><div class="sl"><span>${esc(x)} ›</span>${editOpts?`<label class="mt"><input type="checkbox" data-mr="${R.length}"${sm?' checked':''}> Tillad flere valg</label>`:sm?'<span>flere valg</span>':''}</div>${rowHtml(t,n,kp)}</div>`;
-    if(hasWho(t,n,x))h+=`<div class="sub"><div class="sl"><span>øjenlæge ›</span></div>${rowHtml(t,n,kp+SEP+WHO)}</div>`}
+    if(so.length||editOpts||isAdd(n,kp))h+=row(x,kp,()=>`<span>${esc(x)} ›</span>${editOpts?`<label class="mt"><input type="checkbox" data-mr="${R.length}"${sm?' checked':''}> Tillad flere valg</label>`:sm?'<span>flere valg</span>':''}`,sm);
+    if(hasWho(t,n,x))h+=row('øjenlæge',kp+SEP+WHO,()=>'<span>øjenlæge ›</span>',false)}
   return h;
 }
 const EYES=['OD','OS','OU'];
@@ -1628,7 +1648,7 @@ document.querySelector('.prev').addEventListener('click',e=>{const g=e.target.cl
 /* a cleared or left note can be brought back for a few seconds */
 const snap=()=>({sel,vals:structuredClone(vals),opts:{...opts},omit:new Set(omit),EY,CEY:{...CEY},tch:new Set(tch),txOpen:new Set(txOpen),defFor,otch:new Set(otch),AP:new Set(AP),PC});
 const dirty=()=>!!cur()&&(omit.size>0||!!EY||Object.keys(opts).some(k=>opts[k]&&!AP.has(k))||otch.size>0||FL.some(([n])=>deviates(n)));
-const clearNote=()=>{vals={};opts={};otch=new Set();AP=new Set();PC=false;omit=new Set();EY=null;CEY={};dxQ={};defFor=null;tch=new Set();rxOpen=null;adding=renaming=editField=null;txOpen=new Set();$('reset').textContent='Nulstil';$('reset').classList.remove('hot')};
+const clearNote=()=>{vals={};opts={};otch=new Set();AP=new Set();PC=false;omit=new Set();EY=null;CEY={};dxQ={};defFor=null;tch=new Set();rxOpen=null;adding=renaming=editField=null;txOpen=new Set();subO=new Set();foldO=new Set();$('reset').textContent='Nulstil';$('reset').classList.remove('hot')};
 function undoToast(m,s){toast(m);const e=$('toast'),b=document.createElement('button');b.textContent='Fortryd';b.onclick=()=>{clearNote();({sel,vals,opts,omit,EY,CEY,tch,txOpen,defFor,otch,AP,PC}=s);e.classList.remove('on','act');renderList();renderForm()};e.append(b);e.classList.add('act');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on','act'),7000)}
 function renderAll(){renderCats();renderList();renderForm()}
 function pick(id){let s=null;if(id!==sel){if(dirty()&&!copied)s=snap();clearNote();sel=id;copied=false}renderList();renderForm();if(s)undoToast('Notatet blev ryddet',s)}
@@ -1645,7 +1665,7 @@ function commitAdd(inp){
     if(!o.includes(x))writeOpts(t,n,p,put(o,x));if(p===''&&cleanO(v.t)===x)v.t='';
     if(!a.includes(x)){
       /* a new choice follows the chip rules: in findings it replaces the preset normal value, elsewhere choices add up and "ingen" excludes the rest */
-      const def=p===''?defsOf(n):[],fnd=p===''&&FINDF.has(n),na=!multi?[x]:fnd?(def.includes(x)||same(a,def)?[x]:[...a.filter(y=>!def.includes(y)),x]):/^ingen\b/i.test(x)?[x]:[...a.filter(y=>!/^ingen\b/i.test(y)),x];
+      const def=p===''?defsOf(n):[],fnd=p===''&&FINDF.has(n),na=!multi?[x]:fnd?(def.includes(x)||same(a,def)?[x]:[...a.filter(y=>!def.includes(y)),x]):NONE(x)?[x]:[...a.filter(y=>!NONE(y)),x];
       a.forEach(y=>{if(!na.includes(y))clearDesc(v,p?p+SEP+y:y)});v.s[p]=na}
     toast(`“${x}” gemt som valg`)}
   renderForm();
@@ -1666,14 +1686,17 @@ $('form').onclick=async e=>{
     writeOpts(t,n,p,o.filter(y=>y!==x));remapSubs(t,n,kp,null);const v=vals[n];if(v){v.s[p]=(v.s[p]||[]).filter(y=>y!==x);clearDesc(v,kp)}
     renderForm();toast(`“${x}” slettet`);return}
   if(b=g.closest('[data-rn]')){const {n,p,o}=R[b.dataset.rn];renaming={n,p,x:o[b.dataset.k]};adding=null;renderForm();return}
+  if(b=g.closest('[data-so]')){const {n,p}=R[b.dataset.so];subO.add(n+SEP+p);renderForm();return}
+  if(b=g.closest('[data-sx]')){const {n,p}=R[b.dataset.sx],v=V(n);clearDesc(v,p);tch.add(n);renderForm();return}
+  if(b=g.closest('[data-fo]')){const {n}=R[b.dataset.fo];foldO.has(n)?foldO.delete(n):foldO.add(n);renderForm();return}
   if(b=g.closest('[data-r]')){tch.add(R[b.dataset.r].n);const {n,p,o}=R[b.dataset.r],x=o[b.dataset.k],v=V(n),a=v.s[p]||[],multi=multiAt(t,n,p),def=p===''?(DEFM.get(n)||[]).filter(z=>o.includes(z)):[];
     /* findings (cards with normal values): a deviation replaces the normal value, and an empty field returns to normal.
        other fields add up; an option that starts with "ingen" excludes the others */
-    const fnd=p===''&&FINDF.has(n),none=y=>/^ingen\b/i.test(y);let na;
+    const fnd=p===''&&FINDF.has(n),none=NONE;let na;
     if(a.includes(x)){if(fnd&&def.includes(x)&&a.length===1)return;na=a.filter(y=>y!==x);if(!na.length&&def.length&&fnd)na=multi?def.slice():[def[0]]}
     else if(!multi||none(x))na=[x];else if(fnd)na=def.includes(x)?[x]:[...a.filter(y=>!def.includes(y)),x];else na=[...a.filter(y=>!none(y)),x];
     for(const y of a)if(!na.includes(y))clearDesc(v,p?p+SEP+y:y);
-    v.s[p]=na;renderForm();return}
+    v.s[p]=na;if(p)subO.delete(n+SEP+p);else if(na.some(y=>RASK.test(y)))foldO.delete(n);renderForm();return}
   if(b=g.closest('[data-ey]')){const pv=EY,f=FL[FI.get('Øje')]?.[1],a=vals['Øje']?.s['']||[];EY=b.dataset.ey;CEY={};
     /* an empty Øje is filled in from the examined eye, and follows it until Øje is chosen by hand */
     if(f&&!vals['Øje']?.t&&!tch.has('Øje')&&(!a.length||a[0]===pv))V('Øje').s['']=EY!=='OU'&&f.o.includes(EY)?[EY]:[];renderForm();return}
@@ -2118,6 +2141,14 @@ if(+ls(VKEY,0)<42){const H=L['Henviser']??=fixL(structuredClone(LSEED['Henviser'
   if(!fresh){for(const t of T){t.body=t.body.replace(/\{\{Henviser: ([^@}][^}]*)\}\}/g,(all,x)=>{const o=x.split('|').map(y=>y.trim()).filter(Boolean),d=o.filter(y=>y.endsWith('*'));for(const y of o.map(y=>y.replace(/\*$/,'')))if(!H.o.includes(y))H.o.push(y);return `{{Henviser: @Henviser${d.map(y=>' | '+y).join('')}}}`});
     if(/\{\{Henviser: @Henviser/.test(t.body))for(const q of Object.keys(t.sub||{}))if(q.startsWith('Henviser'+SEP)){const a=q.slice(8+SEP.length);H.sub[a]=[...new Set([...(H.sub[a]||[]),...t.sub[q]])].sort(coll);delete t.sub[q]}}save()}
   if(ls(LKEY,null)||!fresh)saveL()}
+if(+ls(VKEY,0)<43){const E=L['Tidligere øjensygdom'],S0=LSEED['Tidligere øjensygdom'],had=!!ls(LKEY,null)||!fresh;
+  if(!E)L['Tidligere øjensygdom']=fixL(structuredClone(S0));
+  for(const [k,r] of [['Tidligere sygdom','tidligere rask'],['Tidligere øjensygdom','tidligere øjenrask']]){const l=L[k]??=fixL(structuredClone(LSEED[k]));if(!l.o.includes(r))l.o.unshift(r)}
+  if(!fresh){const l=L['Tidligere øjensygdom'];for(const t of T){
+    /* own choices written in the template move to the shared list */
+    for(const m of t.body.matchAll(/\{\{Tidligere øjensygdom\+?: ([^@}][^}]*)\}\}/g))for(const y of m[1].split('|').map(z=>z.trim().replace(/\*$/,'')))if(y&&!l.o.includes(y)){l.o=put(l.o,y);l.sub[y]??=['OD','OS','OU']}
+    const b=addHist(t.body,t.cat);if(b!==t.body){t.body=b;for(const [n] of HISTS)for(const q of Object.keys(t.sub||{}))if(q.startsWith(n+SEP)&&b.includes('@'+n+'}}')){const a=q.slice(n.length+SEP.length);L[n].sub[a]=[...new Set([...(L[n].sub[a]||[]),...t.sub[q]])];delete t.sub[q]}}}save()}
+  if(had)saveL()}
 try{localStorage.setItem(VKEY,VER)}catch(e){}
 
 {const v=document.querySelector('meta[name=makro-build]')?.content;if(v&&$('bver')){$('bver').textContent='Version '+v+'. ';if(window.makroCheck){const b=document.createElement('button');b.className='lnk';b.textContent='Søg efter opdatering';b.onclick=()=>makroCheck(true);$('bver').append(b)}}}
