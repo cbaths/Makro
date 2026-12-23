@@ -6,7 +6,7 @@
 <title>Makro</title>
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1f28" media="(prefers-color-scheme: dark)">
-<meta name="makro-build" content="2026-12-23.4">
+<meta name="makro-build" content="2026-12-23.5">
 <script>/* installable app: only on the GitHub Pages copy, where manifest.webmanifest, sw.js and icons/ sit beside this page */
 if(/\.github\.io$/.test(location.hostname)){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png'],['icon','icons/icon-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}
   for(const [n,c] of [['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-title','Makro'],['apple-mobile-web-app-status-bar-style','default']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}
@@ -1409,15 +1409,20 @@ const stepD=(iso,x)=>{const m=String(x).match(/^(\d+)\s*(måned|år)/i);if(!m)re
 const since=iso=>{const [y,m,d]=iso.split('-').map(Number),t=new Date();return Math.round((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-Date.UTC(y,m-1,d))/864e5)};
 const weekNo=iso=>{const [y,m,d]=iso.split('-').map(Number),x=new Date(Date.UTC(y,m-1,d));x.setUTCDate(x.getUTCDate()+4-(x.getUTCDay()||7));return Math.ceil(((x-Date.UTC(x.getUTCFullYear(),0,1))/864e5+1)/7)};
 const WD=['søn','man','tir','ons','tor','fre','lør'],wday=iso=>{const [y,m,d]=iso.split('-').map(Number);return WD[new Date(y,m-1,d,12).getDay()]},dm=iso=>iso.slice(8)+'.'+iso.slice(5,7)+'.';
+/* exact time since the day of surgery, for the note text: 9 dage, 1 uge, 5 uger og 2 dage, 4 måneder, 1 år og 3 måneder */
+function lapse(iso){const n=since(iso),u=(k,a,b)=>`${k} ${k===1?a:b}`,two=(a,b)=>b?`${a} og ${b}`:a;if(n<0)return '';if(n===0)return '0 dage';
+  const [y,m,d]=iso.split('-').map(Number),t=new Date(),ld=new Date(t.getFullYear(),t.getMonth()+1,0,12).getDate(),mo=(t.getFullYear()-y)*12+t.getMonth()+1-m-(t.getDate()<Math.min(d,ld)?1:0);
+  if(mo>=12)return two(u(Math.floor(mo/12),'år','år'),mo%12?u(mo%12,'måned','måneder'):'');if(mo>=3)return u(mo,'måned','måneder');
+  if(n<14&&n!==7)return u(n,'dag','dage');return two(u(Math.floor(n/7),'uge','uger'),n%7?u(n%7,'dag','dage'):'')}
 let FLW=null,AUT={},CAL=null;
 function course(t){const m=t.body.match(/\{\{=\s*Forløb\s*:([^}]*)\}\}/);if(!m)return null;
   const g=m[1].split('|').map(x=>{const [a,b='']=x.split('>');return{k:a.trim().toLowerCase(),s:b.split(',').map(y=>y.trim()).filter(Boolean)}}),i=(vals['Indgreb']?.s['']?.[0]||vals['Indgreb']?.t||'').toLowerCase();
   const hit=i&&g.find(x=>x.k!=='andre'&&i.includes(x.k)),steps=(hit||g.find(x=>x.k==='andre')||g[0]).s;return{steps,all:[...new Set(g.flatMap(x=>x.s))],known:!!i}}
 function auto(n,a){if(tch.has(n)||vals[n]?.t)return;const c=vals[n]?.s['']||[];if(c.length&&!same(c,AUT[n]||[]))return;if(!c.length&&!a.length)return;V(n).s['']=a;AUT[n]=a}
 function runCourse(t){const c=course(t),f=c&&FL.find(([,f])=>f.fl);FLW=null;if(!c)return;const iso=f&&vals[f[0]]?.d||'',opts=FI.has('Kontrol')?optsAt(t,'Kontrol',''):[];
-  if(iso){const n=since(iso),q=opts.filter(x=>DAYS(x)&&(c.steps.includes(x)||!c.all.includes(x))).map(x=>[Math.abs(Math.log(Math.max(n,.1)/DAYS(x))),x]).sort((a,b)=>a[0]-b[0])[0];auto('Kontrol',q&&q[0]<Math.log(2.5)?[q[1]]:[])}
+  if(iso){const n=since(iso),q=opts.filter(x=>DAYS(x)&&(c.steps.includes(x)||!c.all.includes(x))).map(x=>[Math.abs(Math.log(Math.max(n,.1)/DAYS(x))),x]).sort((a,b)=>a[0]-b[0])[0];const far=q&&n>DAYS(q[1]);auto('Kontrol',n>=0&&q&&(q[0]<Math.log(2.5)&&n>=.6*DAYS(q[1])||far&&!opts.some(x=>DAYS(x)>n&&c.steps.includes(x)))?[q[1]]:[])}
   else auto('Kontrol',[]);
-  const k=vals['Kontrol']?.s['']?.[0]||'',nx=k?c.steps.find(x=>DAYS(x)>DAYS(k))||'':'';
+  const k=vals['Kontrol']?.s['']?.[0]||'',nx=k?c.steps.find(x=>DAYS(x)>DAYS(k))||'':iso&&since(iso)>=0?c.steps.find(x=>DAYS(x)>since(iso))||'':'';
   FLW={...c,iso,k,nx};
   if(FI.has('Plan')&&optsAt(t,'Plan','').includes('Kontrol'))auto('Plan',nx?['Kontrol']:[]);
   if(FI.has('Biopsisvar')){const o=optsAt(t,'Biopsisvar',''),v=k&&o.find(x=>nx?/^gives ved/.test(x):/dagens kontrol/.test(x));auto('Biopsisvar',v?[v]:[])}}
@@ -1429,7 +1434,7 @@ function calHtml(i,v){const [y,m]=CAL.ym.split('-').map(Number),td=isoD(new Date
   return `<div class="cal"><div class="calh"><button data-cm="-1" aria-label="Forrige måned">‹</button><b>${['januar','februar','marts','april','maj','juni','juli','august','september','oktober','november','december'][m-1]} ${y}</b><button data-cm="1" aria-label="Næste måned">›</button></div><div class="calg">${g}</div><div class="calk">${v?'<span><i class="k1"></i>operation</span><span><i class="k2"></i>kontrol</span>':''}<label>Skriv dato <input type="date" id="f${i}" data-dt="${i}" value="${esc(v)}" max="${td}"></label></div></div>`}
 function courseHtml(t,n,i,f){const v=vals[n]?.d||'',td=isoD(new Date()),open=CAL&&CAL.n===n,st=FLW?FLW.steps:[],yd=addD(td,-1),qs=st.length?st.map(x=>[x+' siden',DAYS(x)%7===0||DAYS(x)<7?addD(td,-DAYS(x)):stepBack(td,x)]):[['I dag',td],['I går',yd]];
   const tx=vals[n]?.t||txOpen.has(n);
-  return `<div class="f fr"><div class="fl"><label>${esc(n)}</label><small>${v?esc(ago(v)):'vælg i kalenderen'}</small></div><div class="fc"><div class="chips">${v?`<div class="subc cd0"><button data-cal="${i}" aria-expanded="${!!open}" title="Skift dato"><b>${wday(v)} ${esc(fmtD(v,'dato'))}&nbsp;<i>${open?'▴':'▾'}</i></b></button><button class="rxx" data-dq="${i}|" aria-label="Ryd dato">×</button></div>`
+  return `<div class="f fr"><div class="fl"><label>${esc(n)}</label><small>${v?esc(lapse(v)?lapse(v)+' siden':ago(v)):'vælg i kalenderen'}</small></div><div class="fc"><div class="chips">${v?`<div class="subc cd0"><button data-cal="${i}" aria-expanded="${!!open}" title="Skift dato"><b>${wday(v)} ${esc(fmtD(v,'dato'))}&nbsp;<i>${open?'▴':'▾'}</i></b></button><button class="rxx" data-dq="${i}|" aria-label="Ryd dato">×</button></div>`
     :qs.map(([l,d])=>`<button class="chip two" data-dq="${i}|${d}">${esc(l)}<small>${wday(d)} ${dm(d)}</small></button>`).join('')+`<button class="chip pick" data-cal="${i}" aria-expanded="${!!open}">${open?'Luk kalender ▴':'Anden dato ▾'}</button>${tx?'':`<button class="chip add sm" data-tx="${i}" title="Skriv i stedet for en dato">+ tekst</button>`}`}</div>${open?calHtml(i,v):''}${tx?`<input id="ft${i}" class="dtx" data-t="${i}" value="${esc(vals[n]?.t??'')}" placeholder="Fritekst i stedet for dato">`:''}</div></div>`}
 const stepBack=(iso,x)=>{const m=x.match(/^(\d+)\s*(måned|år)/i),[y,mo,d]=iso.split('-').map(Number),k=m?m[1]*(m[2].toLowerCase()==='år'?12:1):0;return isoD(new Date(y,mo-1-k,Math.min(d,new Date(y,mo-k,0,12).getDate()),12))};
 const isoD=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -1448,7 +1453,7 @@ function fmtKer(r){const k1=num(r.k1),k2=num(r.k2),a1=num(r.a1),a2=num(r.a2),ax=
   let t=p.join(', ');if(k1!==null&&k2!==null)t+=` (cornea-astigmatisme ${kd(Math.abs(k2-k1))} D)`;return t}
 let REFM=new Map();const fmtR=(r,kind)=>kind==='keratometri'?fmtKer(r):fmtRef(r);
 const fmtD=(iso,kind)=>{const [y,m,d]=iso.split('-');return `${d}.${m}.${y}`+(kind==='siden'?` (${ago(iso)})`:'')};
-const val=n=>{const v=vals[n];if(!v)return'';if(v.dx)return v.dx.map((x,j)=>{const e=dxSide(n,j);return e?`${x} + ${TUL[e]} (${e})`:x}).join('; ');if(v.rx)return v.rx.map(rxLine).join('\n');if(v.d)return fmtD(v.d,DATEM.get(n));if(v.r)return fmtR(v.r,REFM.get(n));let s=v.s['']||[];const d=DEFM.get(n)||[],tx=v.t.trim();
+const val=n=>{const v=vals[n];if(n==='Kontrol'&&FLW?.iso&&!v?.t?.trim()){const e=lapse(FLW.iso);if(e)return e}if(!v)return'';if(v.dx)return v.dx.map((x,j)=>{const e=dxSide(n,j);return e?`${x} + ${TUL[e]} (${e})`:x}).join('; ');if(v.rx)return v.rx.map(rxLine).join('\n');if(v.d)return fmtD(v.d,DATEM.get(n));if(v.r)return fmtR(v.r,REFM.get(n));let s=v.s['']||[];const d=DEFM.get(n)||[],tx=v.t.trim();
   if(tx&&d.length&&s.length===d.length&&s.every(x=>d.includes(x)))s=[];return[...s.map(o=>txt(n,'',o)),tx].filter(Boolean).map((x,i)=>i?lc(x):x).join(', ')};
 /* journal text: later items in a list start in lower case (not names such as Fuchs), a new sentence starts in upper case */
 const PROPER=/^(Fuchs|Sjögren|Downs|Descemet|Mohs|Malyugin|Cionni|Yamane|Vogt|Fleischer|Khodadoust|Seidel|Nd:YAG)/;
@@ -1715,8 +1720,8 @@ function checks(t){const r=[],vis=new Set(layout(full(t)).filter(x=>x.vis&&!OMX.
   for(const [n,f] of FL){if(!vis.has(n))continue;const v=vals[n];
     if(f.rx&&one(oj))for(const x of v?.rx||[])if(one(x.e)&&x.e!==oj)r.push([n,`${x.d.split(' (')[0]} er sat til ${x.e}, men Øje er ${oj}`]);
     if(f.dx&&one(oj))(v?.dx||[]).forEach((x,j)=>{const e=dxSide(n,j);if(one(e)&&e!==oj)r.push([n,`${x.split(' ')[0]} er sat til ${e}, men Øje er ${oj}`])});
-    if(f.date==='siden'&&v?.d&&v.d>isoD(new Date()))r.push([n,`${n} ligger i fremtiden`])}
-  if(FLW?.iso&&FLW.k&&DAYS(FLW.k)){const g=since(FLW.iso),q=Math.max(g,.1)/DAYS(FLW.k);if(q>2.5||q<.4)r.push(['Kontrol',`Kontrol er sat til ${FLW.k}, men indgrebet er ${ago(FLW.iso)}`])}
+    if((f.date==='siden'||f.fl)&&v?.d&&v.d>isoD(new Date()))r.push([n,`${n} ligger i fremtiden`])}
+  if(FLW?.iso&&FLW.k&&tch.has('Kontrol')&&DAYS(FLW.k)){const g=since(FLW.iso),q=Math.max(g,.1)/DAYS(FLW.k);if(q>2.5||q<.4)r.push(['Kontrol',`Kontrol er sat til ${FLW.k}, men indgrebet er ${ago(FLW.iso)}`])}
   const op=(vals['Operationsøje']?.s['']||[])[0];if(vis.has('Operationsøje')&&one(oj)&&op&&op!==oj)r.push(['Operationsøje',`Operationsøje er ${op}, men Øje er ${oj}`]);
   if(one(oj)&&vis.has('Periferi')&&ee==='OU'&&!CEY.Oftalmoskopi&&/rift|netløsning|gitter/i.test(val('Periferi').replace(/uden huller eller rifter/,'')))r.push(['Periferi',`Fundet i perifere retina står for begge øjne (OU), men Øje er ${oj}. Brug “Forskellige fund OD/OS”`]);
   for(const e of ['',' OD',' OS']){const c='Cornea'+e;if(!vis.has(c)||!(vals[c]?.s['']||[]).includes('klar'))continue;
