@@ -6,7 +6,7 @@
 <title>Makro</title>
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1f28" media="(prefers-color-scheme: dark)">
-<meta name="makro-build" content="2026-12-23.1">
+<meta name="makro-build" content="2026-12-23.2">
 <script>/* installable app: only on the GitHub Pages copy, where manifest.webmanifest, sw.js and icons/ sit beside this page */
 if(/\.github\.io$/.test(location.hostname)){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png'],['icon','icons/icon-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}
   for(const [n,c] of [['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-title','Makro'],['apple-mobile-web-app-status-bar-style','default']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}
@@ -1214,7 +1214,10 @@ function layout(body){
 /* option sources: the template (or building block) that defines the field, or a shared list (@Navn) */
 const src=(t,n)=>{const o=own(t,n),f=parse(o.body).get(n)||{o:[],multi:false,list:null,def:[]};if(f.list){const l=L[f.list]??=fixL({});return{t:o,list:f.list,l,f}}return{t:o,f}};
 const info=(t,n)=>src(t,n).f;
-function optsAt(t,n,p){const s=src(t,n);return s.list?(p===''?s.l.o:s.l.sub[p]||[]):(p===''?s.f.o:s.t.sub[n+SEP+p]||[])}
+/* under Plan a control at an eye doctor has a second row of choices, the doctor. Its path ends with WHO, and the names are those of the shared list Henviser */
+const WHO='\u0002',isWho=p=>p.endsWith(SEP+WHO),hasWho=(t,n,x)=>src(t,n).list==='Plan'&&/praktiserende øjenlæge$/i.test(x);
+const whoKey=()=>Object.keys(L['Henviser']?.sub||{}).find(k=>/øjenlæge/i.test(k))||'praktiserende øjenlæge';
+function optsAt(t,n,p){if(isWho(p))return L['Henviser']?.sub[whoKey()]||[];const s=src(t,n);return s.list?(p===''?s.l.o:s.l.sub[p]||[]):(p===''?s.f.o:s.t.sub[n+SEP+p]||[])}
 const tag=(name,multi,o,def=[],list=null)=>{const it=list?['@'+list,...def.map(d=>d+'*')]:o.map(x=>def.includes(x)?x+'*':x);return `{{${name}${multi?'+':''}${it.length?': '+it.join(' | '):''}}}`};
 let RN=null;
 function setBodyOpts(t,name,arr){
@@ -1225,9 +1228,9 @@ function setBodyOpts(t,name,arr){
 }
 function fixDefs(list){for(const x of T)x.body=x.body.replace(RX,(all,raw)=>{if(isInc(raw))return all;const f=pf(raw);if(f.list!==list||!f.def.length)return all;
   return tag(f.name,f.multi,[],f.def.map(z=>RN?.[z]??z).filter(z=>(L[list]?.o||[]).includes(z)),list)})}
-function writeOpts(t,n,p,arr){const s=src(t,n);
+function writeOpts(t,n,p,arr){if(isWho(p)){(L['Henviser']??=fixL({o:[whoKey()]})).sub[whoKey()]=arr;saveL();return}const s=src(t,n);
   if(s.list){if(p===''){s.l.o=arr;fixDefs(s.list)}else s.l.sub[p]=arr;saveL();save()}else{if(p==='')setBodyOpts(s.t,n,arr);else s.t.sub[n+SEP+p]=arr;save()}}
-function multiAt(t,n,p){const s=src(t,n);return p===''?s.f.multi:s.list?!!s.l.subm[p]:!!s.t.subm[n+SEP+p]}
+function multiAt(t,n,p){if(isWho(p))return false;const s=src(t,n);return p===''?s.f.multi:s.list?!!s.l.subm[p]:!!s.t.subm[n+SEP+p]}
 function setMultiAt(t,n,p,on){const s=src(t,n);
   if(p==='')s.t.body=s.t.body.replace(RX,(all,raw)=>{if(isInc(raw))return all;const f=pf(raw);return f.name===n?tag(n,on,f.o,f.def,f.list):all}),save();
   else{const m=s.list?s.l.subm:s.t.subm,k=s.list?p:n+SEP+p;if(on)m[k]=true;else delete m[k];s.list?saveL():save()}}
@@ -1294,7 +1297,7 @@ function autoPer(t){const b=full(t),K='Oftalmoskopi§';if(!b.includes('['+K+'Per
   if(per!==PC){PC=per;for(const [n,f] of FL)if(/^Periferi( O[DS])?$/.test(n)&&!vals[n]?.t){const a=vals[n]?.s['']||[];if(per?same(a,f.def):!a.length)V(n).s['']=per?[]:f.def.slice()}}}
 
 const V=n=>vals[n]??={s:{},t:''};
-function txt(n,p,o){const kp=p?p+SEP+o:o,ch=vals[n]?.s[kp]||[];if(!ch.length)return o;const a=ch.map(c=>txt(n,kp,c));return o+(a.length>1?` (${a.join(', ')})`:' '+a[0])}
+function txt(n,p,o){const kp=p?p+SEP+o:o,ch=vals[n]?.s[kp]||[],who=vals[n]?.s[kp+SEP+WHO]?.[0];if(who)o+=' '+who;if(!ch.length)return o;const a=ch.map(c=>txt(n,kp,c));return o+(a.length>1?` (${a.join(', ')})`:' '+a[0])}
 let DEFM=new Map(),exp=new Set(),txOpen=new Set(),focusT=null;
 /* ointments and gels are not given in drops: "1 dråbe 3 gange dagligt" reads "3 gange dagligt", other counts become doseringer */
 const SALVE=d=>/salve|\bgel\b/i.test(d||'');
@@ -1438,12 +1441,13 @@ function rowHtml(t,n,p,extra=''){
   let h=`<div class="chips${o.length>12?' dense':''}">`+o.map((x,k)=>{const kp=p?p+SEP+x:x;
     if(renaming&&renaming.n===n&&renaming.p===p&&renaming.x===x)return `<input class="addin" id="renin" value="${esc(x)}" aria-label="Nyt navn for ${esc(x)}">`;
     return `<span class="cw"><button class="chip${a.includes(x)?' on':''}${optsAt(t,n,kp).length?' has':''}${dfl.includes(x)?' def':''}"${dfl.includes(x)?' title="Standardvalg"':''} data-r="${r}" data-k="${k}" aria-pressed="${a.includes(x)}">${esc(x)}</button>${editOpts?`<button class="eb" data-rn="${r}" data-k="${k}" aria-label="Omdøb ${esc(x)}" title="Omdøb">✎</button><button class="eb x" data-dr="${r}" data-k="${k}" aria-label="Slet ${esc(x)}" title="Slet">×</button>`:''}</span>`}).join('');
-  h+=isAdd(n,p)?`<input class="addin" id="addin" placeholder="Nyt valg – Enter gemmer" value="${p===''?esc(vals[n]?.t??''):''}">`:`<button class="chip add sm" data-ar="${r}" title="${p?'Nyt undervalg':'Nyt klikbart valg'}">${p?'+ undervalg':'+ valg'}</button>`;
+  h+=isAdd(n,p)?`<input class="addin" id="addin" placeholder="Nyt valg – Enter gemmer" value="${p===''?esc(vals[n]?.t??''):''}">`:`<button class="chip add sm" data-ar="${r}" title="${isWho(p)?'Ny øjenlæge – gemmes også under Henviser':p?'Nyt undervalg':'Nyt klikbart valg'}">${isWho(p)?'+ øjenlæge':p?'+ undervalg':'+ valg'}</button>`;
   if(editOpts&&o.length>1&&!inAZ(o))h+=`<button class="chip add sm" data-az="${r}" title="Sortér valgene alfabetisk">Sortér A–Å</button>`;
   h+=extra+'</div>';
+  if(isWho(p))return h;
   for(const x of a){if(!o.includes(x))continue;const kp=p?p+SEP+x:x,so=optsAt(t,n,kp),sm=multiAt(t,n,kp);
-    if(!so.length&&!editOpts&&!isAdd(n,kp))continue;
-    h+=`<div class="sub"><div class="sl"><span>${esc(x)} ›</span>${editOpts?`<label class="mt"><input type="checkbox" data-mr="${R.length}"${sm?' checked':''}> Tillad flere valg</label>`:sm?'<span>flere valg</span>':''}</div>${rowHtml(t,n,kp)}</div>`;}
+    if(so.length||editOpts||isAdd(n,kp))h+=`<div class="sub"><div class="sl"><span>${esc(x)} ›</span>${editOpts?`<label class="mt"><input type="checkbox" data-mr="${R.length}"${sm?' checked':''}> Tillad flere valg</label>`:sm?'<span>flere valg</span>':''}</div>${rowHtml(t,n,kp)}</div>`;
+    if(hasWho(t,n,x))h+=`<div class="sub"><div class="sl"><span>øjenlæge ›</span></div>${rowHtml(t,n,kp+SEP+WHO)}</div>`}
   return h;
 }
 const EYES=['OD','OS','OU'];
@@ -1742,7 +1746,7 @@ function chipMenu(r,k,x,y){const t=cur(),{n,p,o}=R[r],v=o[k],kp=p?p+SEP+v:v,src_
   const mv=d=>{const a=o.slice();[a[k],a[k+d]]=[a[k+d],a[k]];writeOpts(t,n,p,a);renderForm()};
   menu(x,y,[
     {l:`Omdøb “${v}”`,f:()=>{renaming={n,p,x:v};adding=null;renderForm()}},
-    {l:'Tilføj undervalg',f:()=>{const s=V(n),a=s.s[p]||[];if(!a.includes(v)){if(!multiAt(t,n,p)){a.forEach(y=>clearDesc(s,p?p+SEP+y:y));s.s[p]=[v]}else s.s[p]=[...a,v]}adding={n,p:kp};renaming=null;renderForm()}},
+    ...(isWho(p)?[]:[{l:'Tilføj undervalg',f:()=>{const s=V(n),a=s.s[p]||[];if(!a.includes(v)){if(!multiAt(t,n,p)){a.forEach(y=>clearDesc(s,p?p+SEP+y:y));s.s[p]=[v]}else s.s[p]=[...a,v]}adding={n,p:kp};renaming=null;renderForm()}}]),
     ...(o.length>1?[{l:'Sortér alfabetisk',f:()=>{writeOpts(t,n,p,[...o].sort(coll));renderForm();toast('Valgene er sorteret alfabetisk')}}]:[]),
     {l:'Nyt valg i samme række',f:()=>{adding={n,p};renaming=null;renderForm()}},
     ...(p===''?[info(t,n).def.includes(v)?{l:'Fjern som standardvalg',f:()=>{setDefault(t,n,v,false);renderForm()}}:{l:'Sæt som standardvalg (forudvalgt)',f:()=>{setDefault(t,n,v,true);renderForm();toast(`“${v}” er nu forudvalgt`)}}]:[]),
