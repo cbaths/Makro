@@ -6,7 +6,7 @@
 <title>Makro</title>
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1f28" media="(prefers-color-scheme: dark)">
-<meta name="makro-build" content="2026-12-22.9">
+<meta name="makro-build" content="2026-12-23.1">
 <script>/* installable app: only on the GitHub Pages copy, where manifest.webmanifest, sw.js and icons/ sit beside this page */
 if(/\.github\.io$/.test(location.hostname)){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png'],['icon','icons/icon-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}
   for(const [n,c] of [['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-title','Makro'],['apple-mobile-web-app-status-bar-style','default']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}
@@ -373,7 +373,7 @@ const SEED=[
 {id:'o1',folder:'Katarakt',cat:'Forundersøgelse',title:'Katarakt – forundersøgelse',tags:'grå stær, cataract, phaco, biometri',fav:true,uses:0,body:`Forundersøgelse {{i dag}} – katarakt
 {{=Plan: Opskrives til operation}}
 {{=Operation: fakoemulsifikation med IOL-implantation}}
-Indledning: Henvist fra {{Henviser: praktiserende øjenlæge | egen læge | anden afdeling}} pga. gradvist faldende syn {{Øje: OD | OS | OU}}.
+Indledning: Henvist fra {{Henviser: @Henviser}} pga. gradvist faldende syn {{Øje: OD | OS | OU}}.
 Anamnese: {{Gener+: sløret syn | blænding | nedsat kontrastsyn | problemer med bilkørsel}}.
 ?[Tidligere øjensygdom] Tidligere øjensygdom: {{Tidligere øjensygdom}}
 ?[Alfablokker] Behandles med alfablokker (fx tamsulosin) – risiko for floppy iris.
@@ -532,7 +532,7 @@ Indhold: {{Indhold}}
 Plan: {{Handling+: ingen yderligere | tid bestilt | sendt til sekretær | afventer svar}}.
 ?[Ny tid] Ny tid: {{Ny tid}}`},
 {id:'o12',cat:'Administrativt',title:'Visitation af henvisning',tags:'henvisning, visitering, prioritering, afvist',fav:false,uses:0,body:`Visitation {{i dag}}
-Indledning: Henvisning fra {{Henviser: praktiserende øjenlæge | egen læge | anden afdeling}} vedr. {{Henvisningsårsag}}.
+Indledning: Henvisning fra {{Henviser: @Henviser}} vedr. {{Henvisningsårsag}}.
 ?[Begrundelse] Begrundelse: {{Begrundelse}}
 Konklusion: {{Visitation: optages til forundersøgelse | akut tid | afvises – retur til henviser | henvises til praktiserende øjenlæge}}.
 Plan: Prioritet {{Prioritet: akut | inden for 1 uge | inden for 4 uger | almindelig ventetid}}.
@@ -582,7 +582,7 @@ Komplikationer: {{Komplikationer+: ingen* | IOL-pitting | trykstigning}}
 {{>Plan}}`},
 
 {id:'o16',cat:'Forundersøgelse',folder:'Cornea',title:'Cornea – forundersøgelse',tags:'hornhinde, Fuchs, keratokonus, bulløs keratopati, makulering, ar, dystrofi, DMEK',fav:true,uses:0,body:`Forundersøgelse {{i dag}} – cornea
-Indledning: Henvist fra {{Henviser: praktiserende øjenlæge | egen læge | anden afdeling}} pga. {{Henvisningsårsag+: nedsat syn | blænding | morgensløring | smerter | uregelmæssig astigmatisme | kontaktlinseintolerans}} {{Øje: OD | OS | OU}}.
+Indledning: Henvist fra {{Henviser: @Henviser}} pga. {{Henvisningsårsag+: nedsat syn | blænding | morgensløring | smerter | uregelmæssig astigmatisme | kontaktlinseintolerans}} {{Øje: OD | OS | OU}}.
 Anamnese: {{Gener+: gradvist faldende syn | morgensløring | blænding | smerter | lysskyhed}}.
 ?[Tidligere øjensygdom] Tidligere øjensygdom: {{Tidligere øjensygdom+: kataraktoperation | keratoplastik | herpes keratitis | glaukom | refraktiv kirurgi}}
 ?[Kontaktlinser] Kontaktlinsebruger: {{Kontaktlinser: bløde linser | hårde linser | sklerallinser}}
@@ -819,7 +819,7 @@ Præoperativ dråbeplan: {{Præoperativ dråbeplan: #Præparater}}
 ?[Forskellige fund OD/OS] + {{Indblik OS: @Indblik | Klart indblik*}} til {{Papil OS+: @Papil | velafgrænset papil*}}. {{Kar OS+: @Kar | Alderssvarende kar*}}. Makula {{Makula OS+: @Makula | i.a.*}}.
 ?[Forskellige fund OD/OS]?[Periferi undersøgt] + Perifere retina {{Periferi OS+: @Periferi | overalt tilliggende uden huller eller rifter*}}.`},
 {id:'o32',cat:'Forundersøgelse',title:'Forundersøgelse – generel',tags:'ny henvisning, første besøg, objektiv undersøgelse',fav:true,uses:0,body:`Forundersøgelse {{i dag}}
-Indledning: Henvist fra {{Henviser: praktiserende øjenlæge | egen læge | anden afdeling}} pga. {{Henvisningsårsag}} {{Øje: OD | OS | OU}}.
+Indledning: Henvist fra {{Henviser: @Henviser}} pga. {{Henvisningsårsag}} {{Øje: OD | OS | OU}}.
 Anamnese: {{Anamnese}}
 ?[Tidligere øjensygdom] Tidligere øjensygdom: {{Tidligere øjensygdom}}
 ?[Tidligere sygdom] Tidligere sygdom: {{Tidligere sygdom+: @Tidligere sygdom}}
@@ -898,7 +898,7 @@ Konklusion: Herpes zoster ophthalmicus {{Konklusion: uden øjenengagement | med 
 Informeret om at henvende sig ved synsfald, tiltagende smerter eller rødme.`},
 {id:'o38',cat:'Forundersøgelse',folder:'Cornea',title:'Tørre øjne – forundersøgelse',tags:'øjenoverflade, keratoconjunctivitis sicca, meibomsk kirteldysfunktion, blefaritis, Sjögren, Schirmer',fav:false,uses:0,body:`Forundersøgelse {{i dag}} – tørre øjne
 {{=Plan: Behandling}}
-Indledning: Henvist fra {{Henviser: praktiserende øjenlæge | egen læge | anden afdeling}} pga. {{Henvisningsårsag+: tørre øjne | gruskornsfornemmelse | svie | tåreflåd | svingende syn}} {{Øje: OD | OS | OU}}.
+Indledning: Henvist fra {{Henviser: @Henviser}} pga. {{Henvisningsårsag+: tørre øjne | gruskornsfornemmelse | svie | tåreflåd | svingende syn}} {{Øje: OD | OS | OU}}.
 Anamnese: Gener i {{Varighed: måneder | år}}, værst {{Forværring+: ved skærmarbejde | i blæst | om morgenen | om aftenen}}. Hidtidig behandling: {{Hidtidig behandling+: fugtende dråber | øjenlågshygiejne | ingen}}.
 ?[Systemisk sygdom] Systemisk sygdom: {{Systemisk+: Sjögrens syndrom | reumatoid artrit | rosacea | skjoldbruskkirtelsygdom}}.
 ?[Tidligere sygdom] Tidligere sygdom: {{Tidligere sygdom+: @Tidligere sygdom}}
@@ -934,7 +934,7 @@ Konklusion: {{Konklusion: Stationær Fuchs endoteldystrofi | Progredierende Fuch
 {id:'o40',cat:'Forundersøgelse',folder:'Cornea',title:'Pterygium – forundersøgelse',tags:'pterygium, vingehinde, konjunktiva, astigmatisme',fav:false,uses:0,body:`Forundersøgelse {{i dag}} – pterygium
 {{=Plan: Opskrives til operation}}
 {{=Operation: pterygiumexcision med konjunktivaltransplantat}}
-Indledning: Henvist fra {{Henviser: praktiserende øjenlæge | egen læge | anden afdeling}} pga. pterygium {{Øje: OD | OS | OU}}.
+Indledning: Henvist fra {{Henviser: @Henviser}} pga. pterygium {{Øje: OD | OS | OU}}.
 Anamnese: {{Gener+: kosmetiske gener | irritation | rødme | synsforstyrrelse}}.
 ?[Recidiv] Recidiv efter operation {{Tidligere operation}}.
 ?[Tidligere sygdom] Tidligere sygdom: {{Tidligere sygdom+: @Tidligere sygdom}}
@@ -1115,12 +1115,13 @@ const LSEED={
   sub:{'Maxidex øjendråber (dexamethason 0,1%)':['1 dråbe 4 gange dagligt'],'Pred Forte øjendråber (prednisolonacetat 1%)':['1 dråbe 4 gange dagligt'],'FML Liquifilm øjendråber (fluorometholon 0,1%)':['1 dråbe 2 gange dagligt'],'Lotemax øjendråber (loteprednol 0,5%)':['1 dråbe 4 gange dagligt'],'Tobradex øjendråber (dexamethason og tobramycin)':['1 dråbe 4 gange dagligt'],'Kloramfenikol DAK øjendråber (kloramfenikol 0,5%)':['1 dråbe 4 gange dagligt'],'Vigamox øjendråber (moxifloxacin 0,5%)':['1 dråbe 3 gange dagligt'],'Nevanac øjendråber (nepafenac 0,1%)':['1 dråbe 3 gange dagligt'],'Acular øjendråber (ketorolac 0,5%)':['1 dråbe 3 gange dagligt'],'Minims Cyclopentolat øjendråber (cyclopentolat 1%)':['1 dråbe 2 gange dagligt'],'Minims Atropin øjendråber (atropin 1%)':['1 dråbe 1 gang dagligt'],'Natriumklorid 5% øjendråber':['1 dråbe 4 gange dagligt'],'Natriumklorid 5% øjensalve':['til natten'],'Zovirax øjensalve (aciclovir 3%)':['5 gange dagligt'],'Ciloxan øjensalve (ciprofloxacin 0,3%)':['3 gange dagligt'],'Kloramfenikol DAK øjensalve (kloramfenikol 1%)':['3 gange dagligt','til natten'],'Gentamicin øjensalve (gentamicin 0,3%)':['3 gange dagligt'],'Neutral øjensalve':['til natten'],'Ultracortenol øjensalve (prednisolonpivalat 0,5%)':['3 gange dagligt','2 gange dagligt'],'Ikervis øjendråber (ciclosporin 0,1%)':['1 dråbe til natten'],'Timosan øjendråber (timolol 0,5%)':['1 dråbe 2 gange dagligt'],'Xalatan øjendråber (latanoprost 0,005%)':['1 dråbe til natten'],'Yellox øjendråber (bromfenac 0,09%)':['1 dråbe 2 gange dagligt'],'Mydriacyl øjendråber (tropicamid 1%)':['1 dråbe 3 gange med 10 minutters interval før operationen'],'Minims Phenylephrin øjendråber (phenylephrin 10%)':['1 dråbe 3 gange med 10 minutters interval før operationen'],'Fugtende øjendråber uden konserveringsmiddel':['1 dråbe efter behov']},subm:{}},
 'Dosering':{o:['1 dråbe 1 gang dagligt','1 dråbe 2 gange dagligt','1 dråbe 3 gange dagligt','1 dråbe 4 gange dagligt','1 dråbe 6 gange dagligt','1 dråbe hver 2. time i vågen tid','1 dråbe hver time i vågen tid','1 dråbe til natten','1 dråbe efter behov','1 dråbe 3 gange med 10 minutters interval før operationen','5 gange dagligt','til natten'],sub:{},subm:{}},
 'Varighed':{o:['på operationsdagen','fra 3 dage før operationen','i 1 uge','i 2 uger','i 3 uger','i 4 uger','i 6 uger','i 3 måneder','indtil næste kontrol','som fast behandling','herefter nedtrapning med 1 dråbe hver uge','pauseres','seponeres'],sub:{},subm:{}},
+'Henviser':{o:['praktiserende øjenlæge','egen læge','anden afdeling'],sub:{'praktiserende øjenlæge':["Poul Lange Grøn (Thisted)", "Øjencenter Nord v/ Henrik Vorum (Hjørring)", "Øjencenter Nord v/ Anders Kruse (Hjørring)", "Øjencenter Nord (Sæby)", "Frederikshavn Øjenlægecenter", "Hobro Øjenklinik", "Vendsyssel Øjenklinik (Brønderslev)", "Aalborg Øjenklinik", "Marianne Kirkegaard Karmisholt (Aalborg)", "Øjenklinikken Mors (Nykøbing Mors)", "Himmerland Øjenklinik v/ Ibrahim Mansour (Aars)", "Boulevardens Øjenlæge (Aalborg)", "Øjenlægens Hus (Aalborg)", "Øjenklinikken v/ Jesper Bregnhøj (Aalborg)", "Ghassan Øjenklinik (Aalborg)"].sort((a,b)=>a.localeCompare(b,'da'))},subm:{}},
 'Diagnosekoder':{o:[],sub:{},subm:{}},
 'Procedurekoder':{o:[],sub:{},subm:{}},
 'Tidligere sygdom':{o:["diabetes type 1", "diabetes type 2", "hypertension", "iskæmisk hjertesygdom", "apopleksi", "atopisk eksem", "astma", "rosacea", "reumatoid artritis", "Sjögrens syndrom", "anden autoimmun sygdom", "dissemineret sklerose", "søvnapnø", "Downs syndrom", "kræftsygdom"],sub:{},subm:{}},
 'OCT-fund':{o:['tør makula','let restvæske','intraretinal væske','subretinal væske','pigmentepitelløsning'],sub:{},subm:{}},
 };
-const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=41,SEP='›';
+const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=42,SEP='›';
 const cleanF=s=>String(s).split('/').map(x=>x.trim()).filter(Boolean).join('/');
 const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
 const obj=(o,f,m)=>Object.fromEntries(Object.entries(isObj(o)?o:{}).filter(([,v])=>f(v)).map(([k,v])=>[k,m(v)]));
@@ -2108,6 +2109,11 @@ if(+ls(VKEY,0)<38){const has=!!ls(LKEY,null),P=L['Præparater'],n='Ultracortenol
 if(!fresh&&+ls(VKEY,0)<39){for(const t of T)if(t.body.includes('Dresden-protokol')||t.body.includes(CXLP))t.body=t.body.replace(CXL38,CXLP).replace(' | for tynd cornea – hypo-osmolær riboflavin anvendt}}',' | for tynd cornea}}');save()}
 if(!fresh&&+ls(VKEY,0)<40){for(const t of T)t.body=t.body.replace(CXL39,CXLP);save()}
 if(!fresh&&+ls(VKEY,0)<41){for(const t of T)if(SEED.some(x=>x.id===t.id)||String(t.id).startsWith('t'))t.body=addPx(t.body,t.cat);save()}
+/* the field Henviser becomes a shared list with the eye doctors of North Jutland; own choices made earlier in a template move along */
+if(+ls(VKEY,0)<42){const H=L['Henviser']??=fixL(structuredClone(LSEED['Henviser']));
+  if(!fresh){for(const t of T){t.body=t.body.replace(/\{\{Henviser: ([^@}][^}]*)\}\}/g,(all,x)=>{const o=x.split('|').map(y=>y.trim()).filter(Boolean),d=o.filter(y=>y.endsWith('*'));for(const y of o.map(y=>y.replace(/\*$/,'')))if(!H.o.includes(y))H.o.push(y);return `{{Henviser: @Henviser${d.map(y=>' | '+y).join('')}}}`});
+    if(/\{\{Henviser: @Henviser/.test(t.body))for(const q of Object.keys(t.sub||{}))if(q.startsWith('Henviser'+SEP)){const a=q.slice(8+SEP.length);H.sub[a]=[...new Set([...(H.sub[a]||[]),...t.sub[q]])].sort(coll);delete t.sub[q]}}save()}
+  if(ls(LKEY,null)||!fresh)saveL()}
 try{localStorage.setItem(VKEY,VER)}catch(e){}
 
 {const v=document.querySelector('meta[name=makro-build]')?.content;if(v&&$('bver')){$('bver').textContent='Version '+v+'. ';if(window.makroCheck){const b=document.createElement('button');b.className='lnk';b.textContent='Søg efter opdatering';b.onclick=()=>makroCheck(true);$('bver').append(b)}}}
