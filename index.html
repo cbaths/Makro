@@ -6,7 +6,7 @@
 <title>Makro</title>
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1f28" media="(prefers-color-scheme: dark)">
-<meta name="makro-build" content="2026-12-23.6">
+<meta name="makro-build" content="2026-12-23.7">
 <script>/* installable app: only on the GitHub Pages copy, where manifest.webmanifest, sw.js and icons/ sit beside this page */
 if(/\.github\.io$/.test(location.hostname)){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png'],['icon','icons/icon-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}
   for(const [n,c] of [['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-title','Makro'],['apple-mobile-web-app-status-bar-style','default']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}
@@ -82,6 +82,7 @@ aside{border-right:1px solid var(--line);overflow:auto;background:var(--card)}
 .paper .pl{position:relative;padding-right:30px;white-space:pre-wrap}.paper .pl.e{min-height:1.6em}.paper .nl{display:none}
 .paper .cpl{position:absolute;right:-6px;top:1px;width:28px;height:26px;display:grid;place-items:center;border:0;border-radius:8px;background:none;color:var(--mut);opacity:0;transition:opacity .15s,background .15s,color .15s;cursor:pointer;padding:0}
 .paper .pl:hover .cpl,.paper .cpl:focus-visible{opacity:.85}.paper .cpl:hover{background:var(--sel);color:var(--top);opacity:1}
+.pbar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px;user-select:none;-webkit-user-select:none}.cpp{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;background:var(--accs);color:var(--acc);font:inherit;font-size:13.5px;font-weight:600;padding:6px 14px;min-height:34px;cursor:pointer;transition:background .15s,color .15s}.cpp::after{content:attr(data-l)}.cpp.ok,.cpp:hover{background:var(--top);color:var(--tf)}
 .paper .cpl.ok{opacity:1;color:var(--tf);background:var(--top)}
 .paper .pl:hover{background:linear-gradient(90deg,transparent,var(--sel) 30%,var(--sel));border-radius:6px}
 @media(hover:none){.paper .cpl{opacity:.45}}
@@ -903,9 +904,10 @@ Tryk: OD {{Tryk OD}}, OS {{Tryk OS}} mmHg
 Konklusion: {{Konklusion}}
 {{>Plan}}`},
 {id:'o34',cat:'Byggeklodser',title:'Plan',tags:'plan, kontrol, observation, operation, afslutning, dråbeplan, øjendråber, behandlingsplan, byggeklods',fav:false,uses:0,body:`{{=Operationsøje: ~Øje}}
-Plan: {{Plan+: @Plan}}.
+Plan: {{Vurdering: Pæne forhold | Stabile forhold | Bedring | Forværring}}. Vi aftaler:
+{{Plan+: @Plan}}.
 ?[Plan=Opskrives til operation] Operation: {{Operation+: @Operationer}} {{Operationsøje: OD | OS | OU}}. {{Information+: Informeret om indgreb, forventet forløb og risici* | Skriftlig information udleveret | Giver informeret samtykke | Ønsker operation | Ønsker betænkningstid}}.
-Dråbeplan: {{Dråbeplan: #Præparater}}`},
+{{Dråbeplan: #Præparater}}`},
 {id:'o35',cat:'Kontrol',folder:'Cornea',title:'Keratitis – kontrol',tags:'hornhindebetændelse, infiltrat, ulcus, dyrkningssvar, opfølgning',fav:false,uses:0,body:`Kontrol {{i dag}} – keratitis
 {{=Plan: Kontrol}}
 Indledning: {{Indledning: Planlagt kontrol | Ekstra kontrol}} af {{Ætiologi+: bakteriel keratitis | herpes simplex keratitis | svampekeratitis | acanthamoeba-keratitis | marginal keratitis}} {{Øje: OD | OS}}, behandling startet {{Behandlingsstart: %siden}}.
@@ -1172,7 +1174,7 @@ const LSEED={
 'Kar':{o:['Alderssvarende kar','Arteriosklerotiske kar','Blødninger','Bomuldspletter','Neovaskularisationer'],sub:{},subm:{}},
 'Makula':{o:['i.a.','med drusen','med pigmentforandringer','med ødem','med blødning','med epiretinal membran'],sub:{},subm:{}},
 'Periferi':{o:['overalt tilliggende uden huller eller rifter','med rift','med gitterdegeneration','med netløsning'],sub:{},subm:{}},
-'Plan':{o:['Dråber efter afdelingens standard','Kontrol','Kontrol hos praktiserende øjenlæge','Næste injektion','Observation','Behandling','Opskrives til operation','Operation som planlagt','Henvises til','Ses akut i dag','Ambulant tid bestilles','Afsluttes','Genhenvisning ved forværring','Patienten er informeret og indforstået med planen'],sub:{'Næste injektion':['om 4 uger','om 6 uger','om 8 uger','om 10 uger','om 12 uger','om 16 uger'],'Henvises til':['vitreoretinal kirurgi','plastikkirurgisk afdeling','Mohs-kirurgi','pakkeforløb','anden afdeling'],'Kontrol':['i morgen','dag 1','om 2–3 dage','om 1 uge', 'om 2 uger', 'om 4 uger', 'om 3 måneder', 'om 6 måneder', 'om 1 år'],'Kontrol hos praktiserende øjenlæge':['om 1 uge','om 2–4 uger', 'om 2 uger', 'om 4 uger', 'om 3 måneder', 'om 6 måneder', 'om 1 år'],'Observation':['uden behandling','med uændret behandling'],'Behandling':['fortsætter uændret','intensiveres','nedtrappes','opstartes'],'Afsluttes':['til praktiserende øjenlæge','til egen læge']},subm:{}},
+'Plan':{o:['Dråber efter afdelingens standard','Kontrol','Kontrol hos praktiserende øjenlæge','Næste injektion','Observation','Behandling','Opskrives til operation','Operation som planlagt','Henvises til','Ses akut i dag','Ambulant tid bestilles','Afsluttes','Før ved problemer','Genhenvisning ved forværring','Patienten er informeret og indforstået med planen'],sub:{'Næste injektion':['om 4 uger','om 6 uger','om 8 uger','om 10 uger','om 12 uger','om 16 uger'],'Henvises til':['vitreoretinal kirurgi','plastikkirurgisk afdeling','Mohs-kirurgi','pakkeforløb','anden afdeling'],'Kontrol':['i morgen','dag 1','om 2–3 dage','om 1 uge', 'om 2 uger', 'om 4 uger', 'om 3 måneder', 'om 3–4 måneder', 'om 6 måneder', 'om 1 år'],'Kontrol hos praktiserende øjenlæge':['om 1 uge','om 2–4 uger', 'om 2 uger', 'om 4 uger', 'om 3 måneder', 'om 6 måneder', 'om 1 år'],'Observation':['uden behandling','med uændret behandling'],'Behandling':['fortsætter uændret','intensiveres','nedtrappes','opstartes'],'Afsluttes':['til praktiserende øjenlæge','til egen læge']},subm:{}},
 'Operationer':{o:['fakoemulsifikation med IOL-implantation','fakoemulsifikation med torisk IOL-implantation','DMEK','DMEK kombineret med kataraktoperation','DSAEK','perforerende keratoplastik','DALK','crosslinking','sekundær IOL-implantation','IOL-udskiftning','YAG-kapsulotomi','pterygiumexcision med konjunktivaltransplantat','amnionmembrantransplantation','ny luftinjektion (rebubbling)','stromal punktur','fototerapeutisk keratektomi','epiteldebridement','amnionmembran på cornea'],sub:{},subm:{}},
 'Præparater':{o:['Maxidex øjendråber (dexamethason 0,1%)','Pred Forte øjendråber (prednisolonacetat 1%)','FML Liquifilm øjendråber (fluorometholon 0,1%)','Lotemax øjendråber (loteprednol 0,5%)','Tobradex øjendråber (dexamethason og tobramycin)','Kloramfenikol DAK øjendråber (kloramfenikol 0,5%)','Vigamox øjendråber (moxifloxacin 0,5%)','Nevanac øjendråber (nepafenac 0,1%)','Acular øjendråber (ketorolac 0,5%)','Minims Cyclopentolat øjendråber (cyclopentolat 1%)','Minims Atropin øjendråber (atropin 1%)','Natriumklorid 5% øjendråber','Natriumklorid 5% øjensalve','Zovirax øjensalve (aciclovir 3%)','Ciloxan øjensalve (ciprofloxacin 0,3%)','Kloramfenikol DAK øjensalve (kloramfenikol 1%)','Gentamicin øjensalve (gentamicin 0,3%)','Neutral øjensalve','Ultracortenol øjensalve (prednisolonpivalat 0,5%)','Ikervis øjendråber (ciclosporin 0,1%)','Timosan øjendråber (timolol 0,5%)','Xalatan øjendråber (latanoprost 0,005%)','Yellox øjendråber (bromfenac 0,09%)','Mydriacyl øjendråber (tropicamid 1%)','Minims Phenylephrin øjendråber (phenylephrin 10%)','PHMB 0,02% øjendråber (sygehusapotek)','Klorhexidin 0,02% øjendråber (sygehusapotek)','Fugtende øjendråber uden konserveringsmiddel'],
   sub:{'Maxidex øjendråber (dexamethason 0,1%)':['1 dråbe 4 gange dagligt'],'Pred Forte øjendråber (prednisolonacetat 1%)':['1 dråbe 4 gange dagligt'],'FML Liquifilm øjendråber (fluorometholon 0,1%)':['1 dråbe 2 gange dagligt'],'Lotemax øjendråber (loteprednol 0,5%)':['1 dråbe 4 gange dagligt'],'Tobradex øjendråber (dexamethason og tobramycin)':['1 dråbe 4 gange dagligt'],'Kloramfenikol DAK øjendråber (kloramfenikol 0,5%)':['1 dråbe 4 gange dagligt'],'Vigamox øjendråber (moxifloxacin 0,5%)':['1 dråbe 3 gange dagligt'],'Nevanac øjendråber (nepafenac 0,1%)':['1 dråbe 3 gange dagligt'],'Acular øjendråber (ketorolac 0,5%)':['1 dråbe 3 gange dagligt'],'Minims Cyclopentolat øjendråber (cyclopentolat 1%)':['1 dråbe 2 gange dagligt'],'Minims Atropin øjendråber (atropin 1%)':['1 dråbe 1 gang dagligt'],'Natriumklorid 5% øjendråber':['1 dråbe 4 gange dagligt'],'Natriumklorid 5% øjensalve':['til natten'],'Zovirax øjensalve (aciclovir 3%)':['5 gange dagligt'],'Ciloxan øjensalve (ciprofloxacin 0,3%)':['3 gange dagligt'],'Kloramfenikol DAK øjensalve (kloramfenikol 1%)':['3 gange dagligt','til natten'],'Gentamicin øjensalve (gentamicin 0,3%)':['3 gange dagligt'],'Neutral øjensalve':['til natten'],'Ultracortenol øjensalve (prednisolonpivalat 0,5%)':['3 gange dagligt','2 gange dagligt'],'Ikervis øjendråber (ciclosporin 0,1%)':['1 dråbe til natten'],'Timosan øjendråber (timolol 0,5%)':['1 dråbe 2 gange dagligt'],'Xalatan øjendråber (latanoprost 0,005%)':['1 dråbe til natten'],'Yellox øjendråber (bromfenac 0,09%)':['1 dråbe 2 gange dagligt'],'Mydriacyl øjendråber (tropicamid 1%)':['1 dråbe 3 gange med 10 minutters interval før operationen'],'Minims Phenylephrin øjendråber (phenylephrin 10%)':['1 dråbe 3 gange med 10 minutters interval før operationen'],'Fugtende øjendråber uden konserveringsmiddel':['1 dråbe efter behov']},subm:{}},
@@ -1187,7 +1189,7 @@ const LSEED={
 'Tidligere sygdom':{o:['tidligere rask',"diabetes type 1", "diabetes type 2", "hypertension", "iskæmisk hjertesygdom", "apopleksi", "atopisk eksem", "astma", "rosacea", "reumatoid artritis", "Sjögrens syndrom", "anden autoimmun sygdom", "dissemineret sklerose", "søvnapnø", "Downs syndrom", "kræftsygdom"],sub:{},subm:{}},
 'OCT-fund':{o:['tør makula','let restvæske','intraretinal væske','subretinal væske','pigmentepitelløsning'],sub:{},subm:{}},
 };
-const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=44,SEP='›';
+const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=45,SEP='›';
 const cleanF=s=>String(s).split('/').map(x=>x.trim()).filter(Boolean).join('/');
 const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
 const obj=(o,f,m)=>Object.fromEntries(Object.entries(isObj(o)?o:{}).filter(([,v])=>f(v)).map(([k,v])=>[k,m(v)]));
@@ -1251,7 +1253,7 @@ function parse(body){
   return fields;
 }
 /* building blocks: a line {{>Navn}} inserts the template "Navn" from the Byggeklodser category */
-const BCAT='Byggeklodser',INC=/^((?:\?\[[^\]]+\]\s*)*)\{\{>\s*([^}]+?)\s*\}\}\s*$/;
+const PLB='Plan',BCAT='Byggeklodser',INC=/^((?:\?\[[^\]]+\]\s*)*)\{\{>\s*([^}]+?)\s*\}\}\s*$/;
 const blk=name=>T.find(x=>x.cat===BCAT&&x.title.toLowerCase()===name.toLowerCase());
 /* a section toggle inside a block belongs to that block: ?[X] becomes ?[Blok§X] (the label shows only X) */
 function scope(x,ti){let pre='';if(x[0]==='\u0001'){if(x[1]!=='P')return x;pre=x.slice(0,2);x=x.slice(2)}
@@ -1469,21 +1471,31 @@ const PROPER=/^(Fuchs|Sjögren|Downs|Descemet|Mohs|Malyugin|Cionni|Yamane|Vogt|F
 const lc=x=>/^[A-ZÆØÅ][a-zæøå]/.test(x)&&!PROPER.test(x)?x[0].toLowerCase()+x.slice(1):x;
 const uc=x=>x?x[0].toUpperCase()+x.slice(1):x;
 const ABBR=/(?:^|[\s(])(?:pga|vedr|fx|f\.eks|evt|ca|inkl|ekskl|dvs|bl\.a|mht|jf|ift|ifm|iflg|hhv|ang|bla|mv|osv|kl|nr|ved ca)\.\s+$/i;
+/* the building block Plan is written as in the hospital's plan field: "Vi aftaler:", then one line per agreement. Controls, injections and
+   medicine are orders and start with "rp.". The lines are marked while the note is built, so the whole plan can be copied at once */
+const PM='\u0004',RP=/^(kontrol|næste injektion|dråber)/i;let PBL=[];
+function planItems(){const v=vals['Plan'];if(!v)return[];const d=DEFM.get('Plan')||[],x=(v.t||'').trim();let a=v.s['']||[];if(x&&d.length&&same(a,d))a=[];
+  const dot=y=>y.replace(/[.\s]+$/,'')+'.';return[...a.map(o=>{const y=txt('Plan','',o);return RP.test(o)?['1','rp. '+lc(dot(y))]:[/^opskrives til operation/i.test(o)?'3':'5',uc(dot(y))]}),...x.split('\n').map(y=>y.trim()).filter(Boolean).map(y=>[/^rp\b/i.test(y)?'1':'5',/^rp\b/i.test(y)?dot(y):uc(dot(y))])]}
 function build(t,html){
   const out=[],cards=[],ee=eyeEff(t);follow(t);OMX=new Set();EYX=new Set();MISS=[];SKP=0;
   DEFM=new Map([...parse(full(t))].map(([n,f])=>[n,f.def]));DATEM=new Map([...parse(full(t))].filter(([,f])=>f.date).map(([n,f])=>[n,f.date]));REFM=new Map([...parse(full(t))].filter(([,f])=>f.ref).map(([n,f])=>[n,f.ref]));
   let prevOk=false,first=-1,both=false;const box=[],bx=[];
   for(let ln of full(t).split('\n')){const wasOk=prevOk;prevOk=false;
-    if(ln[0]==='\u0001'){if(ln[1]==='G'){cards.push(ln.slice(2));bx.push(out.length)}else if(ln[1]==='E'){const g=cards.pop(),k=bx.pop();if(out.length>k&&out.slice(k).every(x=>/:\s*$/.test(x))){out.length=k;prevOk=false}if(out.length>k)box.push([g,CEY[g]||ee,out.length])}continue}if(DIRL.test(ln))continue;
+    if(ln[0]==='\u0001'){if(ln[1]==='G'){cards.push(ln.slice(2));bx.push(out.length)}else if(ln[1]==='E'){const g=cards.pop(),k=bx.pop();if(g===PLB)out.push(...out.splice(k).map(x=>x[0]===PM?x:PM+'4'+x).sort((a,b)=>a[1]-b[1]).map(x=>PM+x.slice(2).replace(/\n/g,'\n'+PM)));if(out.length>k&&out.slice(k).every(x=>/:\s*$/.test(x))){out.length=k;prevOk=false}if(out.length>k&&g!==PLB)box.push([g,CEY[g]||ee,out.length])}continue}if(DIRL.test(ln))continue;
     const h=head(ln),cg=cards[cards.length-1]??h?.parts.find(p=>p.s?.includes('§'))?.s.split('§')[0],ev=ee==='OU'&&!CEY[cg]?'OU':CEY[cg]||ee;if(h){if(!lineOn(h)){prevOk=wasOk;continue}ln=ln.slice(h.len)}
     let cont=false;if(ln.startsWith('+ ')){cont=true;ln=ln.slice(2)}
     if(ev!=='OU'){const r=eyeLine(ln,ev);if(r===null){prevOk=wasOk;continue}if(first<0)first=out.length;ln=r}
     if(ev!==ee&&cards.length)both=true;
+    if(cg===PLB&&(!val('Vurdering')||omit.has('Vurdering')))ln=ln.replace(/\{\{Vurdering[^}]*\}\}\.?\s*/,()=>{if(omit.has('Vurdering'))OMX.add('Vurdering');return ''});
     if(omit.size&&[...ln.matchAll(RX)].some(x=>omit.has(pf(x[1]).name))){const r=dropSeg(ln,omit);r.gone.forEach(n=>OMX.add(n));if(r.ln===null)continue;ln=r.ln}
     const rxs=[...ln.matchAll(RX)].map(x=>pf(x[1])).filter(f=>f.rx||f.dx);
     if(rxs.length&&rxs.every(f=>!vals[f.name]?.rx?.length&&!vals[f.name]?.dx?.length))continue;
     if(SKIPE&&!rxs.length){const em=new Set([...ln.matchAll(RX)].map(x=>pf(x[1]).name).filter(n=>!isToday(n)&&!/^(Operations)?øje$/i.test(n)&&!val(n)));if(em.size){const r=dropSeg(ln,em,true);SKP+=r.gone.length;if(r.ln===null){prevOk=false;continue}ln=r.ln}}
-    let s='',last=0;
+    if(cg===PLB){const w=(k,x)=>PM+k+(html?`<span class="v">${esc(x)}</span>`:x);
+      if(/^\{\{Plan\+?(:[^}]*)?\}\}\.?\s*$/.test(ln)){const a=planItems();if(a.length){a.forEach(([k,x])=>out.push(w(k,x)));continue}}
+      else if(/^\{\{[^}]*#[^}]*\}\}\s*$/.test(ln)){val(pf(ln.trim().slice(2,-2)).name).split('\n').forEach(x=>out.push(w('2','rp. '+x)));continue}
+    }
+    let s=cg===PLB?PM+(/^Plan:/.test(ln)?'0':/^\{\{Plan/.test(ln)?'1':'4'):'',last=0;
     for(const x of ln.matchAll(RX)){
       s+=html?esc(ln.slice(last,x.index)):ln.slice(last,x.index);last=x.index+x[0].length;
       const pp=pf(x[1]),name=pp.name;let v=isToday(name)?today():val(name);
@@ -1502,7 +1514,7 @@ function build(t,html){
   const ot=e=>e==='OD'?'OS':'OD';
   if(EY&&ee!=='OU'&&!both){const o=out.findIndex(x=>/^Objektivt:\s*$/.test(x)),i=o>=0?o+1:first;if(i>=0)out.splice(i,0,ot(ee)+' ikke undersøgt.')}
   else for(const [g,e,i] of box.reverse())if(e!=='OU'&&(EY||CEY[g]))out.splice(i,0,`${html?esc(g):g} ${ot(e)}: Ikke undersøgt.`);
-  return out.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+  const L_=out.join('\n').replace(/\n{3,}/g,'\n\n').trim().split('\n');PBL=L_.flatMap((x,i)=>x[0]===PM?[i]:[]);return L_.map(x=>x.split(PM).join('')).join('\n');
 }
 const clearDesc=(v,kp)=>{for(const k of Object.keys(v.s))if(k===kp||k.startsWith(kp+SEP))delete v.s[k]};
 
@@ -1713,12 +1725,19 @@ let PL=[];
 const CPI='<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6.5A1.5 1.5 0 0 1 6.5 5H15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 function renderPrev(){const t=cur();if(!t){$('paper').innerHTML='';PL=[];return}
   const h=build(t,true).split('\n');PL=build(t,false).split('\n');renderChk(t);
-  $('paper').innerHTML=h.map((x,k)=>x.trim()?`<div class="pl">${x}<button class="cpl" data-cl="${k}" title="Kopier teksten uden overskrift" aria-label="Kopier linjen uden overskrift">${CPI}</button><span class="nl">\n</span></div>`:'<div class="pl e"><span class="nl">\n</span></div>').join('')}
+  $('paper').innerHTML=h.map((x,k)=>x.trim()?`<div class="pl">${x}<button class="cpl" data-cl="${k}" title="Kopier teksten uden overskrift" aria-label="Kopier linjen uden overskrift">${CPI}</button><span class="nl">\n</span></div>${k===PBL[PBL.length-1]?planBar():''}`:'<div class="pl e"><span class="nl">\n</span></div>').join('')}
+/* the time of the next control on its own, for the hospital's field Kontroltid */
+function ctlTime(){const a=vals['Plan']?.s['']||[];if(!a.includes('Kontrol'))return '';const s=vals['Plan'].s['Kontrol']?.[0];if(s)return s.replace(/^om /,'');
+  return FLW?.nx?(FLW.iso?`ca. ${fmtD(stepD(FLW.iso,FLW.nx),'dato')} (uge ${weekNo(stepD(FLW.iso,FLW.nx))})`:FLW.nx+' efter indgrebet'):''}
+const planText=()=>PBL.map(i=>PL[i]).join('\n').replace(/^Plan:\s*/,'');
+function planBar(){const c=ctlTime(),b=(k,l)=>`<button class="cpp" data-cp="${k}" data-l="${esc(l)}" aria-label="${esc(l)}">${CPI}</button>`;return `<div class="pbar">${b('plan','Kopier plan')}${c?b('tid','Kontroltid: '+c):''}</div>`}
 /* a single line is copied without its heading ("Anamnese: …" gives only the text); earlier illness keeps its heading.
    A note in brackets in the heading, fx Oftalmoskopi OU (dilateret), is kept as a short first sentence */
 function noHead(x){if(/^Tidligere (øjen)?sygdom:|: Ikke undersøgt\.$/i.test(x))return x;const m=x.match(/^([^:.!?]{1,60}?):\s+(\S[\s\S]*)$/);if(!m)return x;
   const par=m[1].match(/\(([^)]+)\)\s*$/);return (par?uc(par[1].trim())+'. ':'')+uc(m[2])}
-$('paper').addEventListener('click',async e=>{const b=e.target.closest('[data-cl]');if(!b)return;const x=noHead((PL[b.dataset.cl]||'').trim());if(!x)return;
+$('paper').addEventListener('click',async e=>{const c=e.target.closest('[data-cp]');if(c){const pl=c.dataset.cp==='plan',x=pl?planText():ctlTime();
+    try{await navigator.clipboard.writeText(x);c.classList.add('ok');setTimeout(()=>c.classList.remove('ok'),1200);toast(pl?'Plan kopieret':'Kontroltid kopieret')}catch(err){toast('Kopiering blev afvist – markér teksten og kopier manuelt')}return}
+  const b=e.target.closest('[data-cl]');if(!b)return;const x=noHead((PL[b.dataset.cl]||'').trim());if(!x)return;
   try{await navigator.clipboard.writeText(x);b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),1200);toast('Linje kopieret')}catch(err){toast('Kopiering blev afvist – markér teksten og kopier manuelt')}});
 /* jump to a field, opening its card if it is folded */
 function goField(n){const i=FI.get(n);if(i===undefined)return;for(const [g,fs] of CARDF)if(fs.includes(n)&&!document.querySelector(`#form [data-n="${i}"]`)){exp.add(g);col.delete(g);renderForm()}
@@ -2250,6 +2269,8 @@ if(+ls(VKEY,0)<43){const E=L['Tidligere øjensygdom'],S0=LSEED['Tidligere øjens
   if(had)saveL()}
 if(+ls(VKEY,0)<44){const had=!!ls(LKEY,null)||!fresh;for(const k of ['Cornea-indgreb','Histologi cornea'])L[k]??=fixL(structuredClone(LSEED[k]));if(had)saveL();
   if(!fresh){for(const id of ['o47','o48'])if(!T.some(t=>t.id===id)){const x=SEED.find(y=>y.id===id);if(x)T.push(fix(structuredClone(x)))}for(const t of T)if(t.folder)FD.add(t.cat+'|'+t.folder);save()}}
+if(+ls(VKEY,0)<45){const P=L['Plan'];if(P&&(ls(LKEY,null)||!fresh)){const ins=(a,x,re)=>{if(!a.includes(x)){const i=a.findIndex(y=>re.test(y));a.splice(i<0?a.length:i,0,x)}};ins(P.o,'Før ved problemer',/^Genhenvisning|^Patienten er informeret/);if(P.sub['Kontrol'])ins(P.sub['Kontrol'],'om 3–4 måneder',/6 måneder/);saveL()}
+  if(!fresh){const n=SEED.find(x=>x.id==='o34').body.split('\n');for(const t of T)if(t.id==='o34'&&!t.body.includes('Vi aftaler'))t.body=t.body.replace('\nPlan: {{Plan+: @Plan}}.\n','\n'+n[1]+'\n'+n[2]+'\n').replace('\nDråbeplan: {{Dråbeplan: #Præparater}}','\n{{Dråbeplan: #Præparater}}');save()}}
 try{localStorage.setItem(VKEY,VER)}catch(e){}
 
 {const v=document.querySelector('meta[name=makro-build]')?.content;if(v&&$('bver')){$('bver').textContent='Version '+v+'. ';if(window.makroCheck){const b=document.createElement('button');b.className='lnk';b.textContent='Søg efter opdatering';b.onclick=()=>makroCheck(true);$('bver').append(b)}}}
