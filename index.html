@@ -6,7 +6,7 @@
 <title>Makro</title>
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1f28" media="(prefers-color-scheme: dark)">
-<meta name="makro-build" content="2026-12-23.7">
+<meta name="makro-build" content="2026-12-23.8">
 <script>/* installable app: only on the GitHub Pages copy, where manifest.webmanifest, sw.js and icons/ sit beside this page */
 if(/\.github\.io$/.test(location.hostname)){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png'],['icon','icons/icon-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}
   for(const [n,c] of [['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-title','Makro'],['apple-mobile-web-app-status-bar-style','default']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}
@@ -1183,13 +1183,14 @@ const LSEED={
 'Henviser':{o:['praktiserende øjenlæge','egen læge','anden afdeling'],sub:{'praktiserende øjenlæge':["Poul Lange Grøn (Thisted)", "Øjencenter Nord v/ Henrik Vorum (Hjørring)", "Øjencenter Nord v/ Anders Kruse (Hjørring)", "Øjencenter Nord (Sæby)", "Frederikshavn Øjenlægecenter", "Hobro Øjenklinik", "Vendsyssel Øjenklinik (Brønderslev)", "Aalborg Øjenklinik", "Marianne Kirkegaard Karmisholt (Aalborg)", "Øjenklinikken Mors (Nykøbing Mors)", "Himmerland Øjenklinik v/ Ibrahim Mansour (Aars)", "Boulevardens Øjenlæge (Aalborg)", "Øjenlægens Hus (Aalborg)", "Øjenklinikken v/ Jesper Bregnhøj (Aalborg)", "Ghassan Øjenklinik (Aalborg)"].sort((a,b)=>a.localeCompare(b,'da'))},subm:{}},
 'Diagnosekoder':{o:[],sub:{},subm:{}},
 'Procedurekoder':{o:[],sub:{},subm:{}},
+'Kontrolvarighed':{o:['30 min','40 min'],sub:{},subm:{}},
 'Cornea-indgreb':{o:['amnionmembrantransplantation','biopsi fra cornea','biopsi fra konjunktiva','crosslinking','ethanoldelaminering','excision af konjunktival tumor','PTK','pterygiumexcision','superficiel keratektomi'],sub:{},subm:{}},
 'Histologi cornea':{o:['ingen tegn på malignitet','granulom','kronisk inflammation','lymfom','melanom','nævus','papillom','planocellulær neoplasi, intraepitelial','planocellulært karcinom','primær erhvervet melanose med atypi','primær erhvervet melanose uden atypi','pterygium'],sub:{},subm:{}},
 'Tidligere øjensygdom':{o:['tidligere øjenrask',...["aldersrelateret makuladegeneration", "amblyopi", "diabetisk retinopati", "Fuchs endoteldystrofi", "glaukom", "herpes keratitis", "iridocyklitis", "kataraktoperation", "keratitis", "keratokonus", "keratoplastik", "netløsning", "refraktiv kirurgi", "skeleoperation", "tørre øjne", "vitrektomi", "øjentraume"]],sub:Object.fromEntries(["aldersrelateret makuladegeneration", "amblyopi", "diabetisk retinopati", "Fuchs endoteldystrofi", "glaukom", "herpes keratitis", "iridocyklitis", "kataraktoperation", "keratitis", "keratokonus", "keratoplastik", "netløsning", "refraktiv kirurgi", "skeleoperation", "tørre øjne", "vitrektomi", "øjentraume"].map(x=>[x,['OD','OS','OU']])),subm:{}},
 'Tidligere sygdom':{o:['tidligere rask',"diabetes type 1", "diabetes type 2", "hypertension", "iskæmisk hjertesygdom", "apopleksi", "atopisk eksem", "astma", "rosacea", "reumatoid artritis", "Sjögrens syndrom", "anden autoimmun sygdom", "dissemineret sklerose", "søvnapnø", "Downs syndrom", "kræftsygdom"],sub:{},subm:{}},
 'OCT-fund':{o:['tør makula','let restvæske','intraretinal væske','subretinal væske','pigmentepitelløsning'],sub:{},subm:{}},
 };
-const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=45,SEP='›';
+const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=46,SEP='›';
 const cleanF=s=>String(s).split('/').map(x=>x.trim()).filter(Boolean).join('/');
 const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
 const obj=(o,f,m)=>Object.fromEntries(Object.entries(isObj(o)?o:{}).filter(([,v])=>f(v)).map(([k,v])=>[k,m(v)]));
@@ -1730,13 +1731,15 @@ function renderPrev(){const t=cur();if(!t){$('paper').innerHTML='';PL=[];return}
 function ctlTime(){const a=vals['Plan']?.s['']||[];if(!a.includes('Kontrol'))return '';const s=vals['Plan'].s['Kontrol']?.[0];if(s)return s.replace(/^om /,'');
   return FLW?.nx?(FLW.iso?`ca. ${fmtD(stepD(FLW.iso,FLW.nx),'dato')} (uge ${weekNo(stepD(FLW.iso,FLW.nx))})`:FLW.nx+' efter indgrebet'):''}
 const planText=()=>PBL.map(i=>PL[i]).join('\n').replace(/^Plan:\s*/,'');
-function planBar(){const c=ctlTime(),b=(k,l)=>`<button class="cpp" data-cp="${k}" data-l="${esc(l)}" aria-label="${esc(l)}">${CPI}</button>`;return `<div class="pbar">${b('plan','Kopier plan')}${c?b('tid','Kontroltid: '+c):''}</div>`}
+function planBar(){const c=ctlTime(),b=(k,l)=>`<button class="cpp" data-cp="${k}" data-l="${esc(l)}" aria-label="${esc(l)}">${CPI}</button>`;return `<div class="pbar">${b('plan','Kopier plan')}${c?b('tid','Kontroltid: '+c):''}${ctlDur().map((x,i)=>b('v'+i,'Varighed: '+x)).join('')}</div>`}
+/* how long the control lasts has its own field in the journal: one button per length, from the list Kontrolvarighed */
+const ctlDur=()=>(vals['Plan']?.s['']||[]).includes('Kontrol')?L['Kontrolvarighed']?.o||[]:[];
 /* a single line is copied without its heading ("Anamnese: …" gives only the text); earlier illness keeps its heading.
    A note in brackets in the heading, fx Oftalmoskopi OU (dilateret), is kept as a short first sentence */
 function noHead(x){if(/^Tidligere (øjen)?sygdom:|: Ikke undersøgt\.$/i.test(x))return x;const m=x.match(/^([^:.!?]{1,60}?):\s+(\S[\s\S]*)$/);if(!m)return x;
   const par=m[1].match(/\(([^)]+)\)\s*$/);return (par?uc(par[1].trim())+'. ':'')+uc(m[2])}
-$('paper').addEventListener('click',async e=>{const c=e.target.closest('[data-cp]');if(c){const pl=c.dataset.cp==='plan',x=pl?planText():ctlTime();
-    try{await navigator.clipboard.writeText(x);c.classList.add('ok');setTimeout(()=>c.classList.remove('ok'),1200);toast(pl?'Plan kopieret':'Kontroltid kopieret')}catch(err){toast('Kopiering blev afvist – markér teksten og kopier manuelt')}return}
+$('paper').addEventListener('click',async e=>{const c=e.target.closest('[data-cp]');if(c){const pl=c.dataset.cp==='plan',du=c.dataset.cp[0]==='v',x=pl?planText():du?ctlDur()[c.dataset.cp.slice(1)]:ctlTime();
+    try{await navigator.clipboard.writeText(x);c.classList.add('ok');setTimeout(()=>c.classList.remove('ok'),1200);toast(pl?'Plan kopieret':du?'Varighed kopieret':'Kontroltid kopieret')}catch(err){toast('Kopiering blev afvist – markér teksten og kopier manuelt')}return}
   const b=e.target.closest('[data-cl]');if(!b)return;const x=noHead((PL[b.dataset.cl]||'').trim());if(!x)return;
   try{await navigator.clipboard.writeText(x);b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),1200);toast('Linje kopieret')}catch(err){toast('Kopiering blev afvist – markér teksten og kopier manuelt')}});
 /* jump to a field, opening its card if it is folded */
@@ -2271,6 +2274,7 @@ if(+ls(VKEY,0)<44){const had=!!ls(LKEY,null)||!fresh;for(const k of ['Cornea-ind
   if(!fresh){for(const id of ['o47','o48'])if(!T.some(t=>t.id===id)){const x=SEED.find(y=>y.id===id);if(x)T.push(fix(structuredClone(x)))}for(const t of T)if(t.folder)FD.add(t.cat+'|'+t.folder);save()}}
 if(+ls(VKEY,0)<45){const P=L['Plan'];if(P&&(ls(LKEY,null)||!fresh)){const ins=(a,x,re)=>{if(!a.includes(x)){const i=a.findIndex(y=>re.test(y));a.splice(i<0?a.length:i,0,x)}};ins(P.o,'Før ved problemer',/^Genhenvisning|^Patienten er informeret/);if(P.sub['Kontrol'])ins(P.sub['Kontrol'],'om 3–4 måneder',/6 måneder/);saveL()}
   if(!fresh){const n=SEED.find(x=>x.id==='o34').body.split('\n');for(const t of T)if(t.id==='o34'&&!t.body.includes('Vi aftaler'))t.body=t.body.replace('\nPlan: {{Plan+: @Plan}}.\n','\n'+n[1]+'\n'+n[2]+'\n').replace('\nDråbeplan: {{Dråbeplan: #Præparater}}','\n{{Dråbeplan: #Præparater}}');save()}}
+if(+ls(VKEY,0)<46&&!L['Kontrolvarighed']){L['Kontrolvarighed']=fixL(structuredClone(LSEED['Kontrolvarighed']));if(ls(LKEY,null)||!fresh)saveL()}
 try{localStorage.setItem(VKEY,VER)}catch(e){}
 
 {const v=document.querySelector('meta[name=makro-build]')?.content;if(v&&$('bver')){$('bver').textContent='Version '+v+'. ';if(window.makroCheck){const b=document.createElement('button');b.className='lnk';b.textContent='Søg efter opdatering';b.onclick=()=>makroCheck(true);$('bver').append(b)}}}
