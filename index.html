@@ -6,7 +6,7 @@
 <title>Makro</title>
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1f28" media="(prefers-color-scheme: dark)">
-<meta name="makro-build" content="2026-12-23.5">
+<meta name="makro-build" content="2026-12-23.6">
 <script>/* installable app: only on the GitHub Pages copy, where manifest.webmanifest, sw.js and icons/ sit beside this page */
 if(/\.github\.io$/.test(location.hostname)){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png'],['icon','icons/icon-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}
   for(const [n,c] of [['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-title','Makro'],['apple-mobile-web-app-status-bar-style','default']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}
@@ -296,6 +296,11 @@ dialog{border-radius:24px}.dh{background:none;color:var(--ink);font-size:24px;pa
 .rxb{padding:0 0 12px}.rxk{grid-template-columns:92px minmax(0,1fr)}.rxr .seg.nm{max-width:100%;flex-wrap:wrap}.rxr .seg.nm button{min-width:38px;padding:5px 8px}
 .dxs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 6px;align-items:start;padding:8px 6px 8px 12px}.dxs .dxt{overflow-wrap:break-word}.dxs .seg{grid-row:2;grid-column:1/-1;justify-self:start;margin-left:0}.dxs .rxx{grid-row:1;grid-column:2}
 .subc{display:flex;align-items:center;margin:8px 0 0 6px;max-width:100%}.subc>button:first-child{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;text-align:left;border:0;background:var(--accs);color:var(--ink);border-radius:14px;padding:7px 12px;min-height:36px;font:inherit;font-size:14px;cursor:pointer;min-width:0}.subc span{color:var(--mut);font-size:13px}.subc b{font-weight:600}.subc i{font-style:normal;color:var(--mut);font-size:12px}
+.sdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--mut);margin-right:8px;flex:none}.sdot[hidden]{display:none}.sdot.ok{background:light-dark(#2e8b57,#5cc48a)}.sdot.run{background:light-dark(#3b87a3,#7cc3dc);animation:sp 1s infinite alternate}.sdot.off{background:light-dark(#d79a1e,#e8b84b)}.sdot.err{background:#d6293e}@keyframes sp{to{opacity:.35}}@media(prefers-reduced-motion:reduce){.sdot.run{animation:none}}
+.sys{display:flex;align-items:center;gap:4px;background:var(--accs);border-radius:16px;padding:14px 16px;margin-bottom:12px}.sys small{display:block;color:var(--mut);font-size:13.5px}
+.syp{margin:0 0 10px}.syn{margin:0 0 10px;font-size:14px;color:var(--mut)}.syo{margin:0 0 10px;padding-left:22px}.syo li{margin:6px 0}.syo a{color:var(--acc);font-weight:600}.sye{color:light-dark(#b3182c,#ff8d9b);margin:8px 0 0;min-height:1.4em;font-size:14.5px}
+#syf{display:flex;gap:8px;flex-wrap:wrap}#syf input:not([hidden]){flex:1 1 220px;min-width:0;height:44px;border:1px solid var(--line2);border-radius:14px;padding:0 14px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}#syf .hb{flex:none}
+.iob{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.iob a.ib{text-decoration:none;color:inherit;display:inline-flex;align-items:center}.iox{margin-top:20px;border-top:1px solid var(--line);padding-top:12px}.iox summary{cursor:pointer;color:var(--mut);font-size:14.5px;margin-bottom:10px}
 /* a chip with its date below, and the calendar for the day of surgery */
 .chip.two{display:inline-flex;flex-direction:column;align-items:center;line-height:1.2;padding-top:5px;padding-bottom:5px}.chip.two small{font-size:12px;font-weight:400;opacity:.75}
 .subc.cd0{margin:0}
@@ -317,12 +322,12 @@ dialog{border-radius:24px}.dh{background:none;color:var(--ink);font-size:24px;pa
   <div class="sb"><input id="q" type="search" placeholder="Søg skabelon, sygdom, kategori…" autocomplete="off" aria-label="Søg skabelon"><kbd>Ctrl K</kbd></div>
   <button class="hb p" id="new">Ny skabelon</button>
   <button class="hb" id="listsBtn">Valglister</button>
-  <button class="hb" id="ioBtn">Import / eksport</button>
+  <button class="hb" id="ioBtn"><i class="sdot" id="sdot" hidden></i>Synk og backup</button>
 </header>
 <main>
   <aside><div class="cats" id="cats"></div><div class="list" id="list"></div></aside>
   <section class="pane form" id="form"></section>
-  <section class="pane prev"><div class="cp"><button class="big" id="copy">Kopier notat</button><button class="ib" id="reset" title="Tilbage til standardfund">Nulstil</button><div id="chk"></div></div><div class="paper" id="paper"></div><p class="note">Skabelonerne er eksempler – ret dem til dine egne. Skabeloner gemmes kun i denne browser; tag en eksport som backup. Indtast ikke CPR-nr. eller andre patientdata, der skal gemmes. Genveje: Ctrl+K søg · ↑↓ vælg · Ctrl+Enter kopier. <span id="bver"></span></p></section>
+  <section class="pane prev"><div class="cp"><button class="big" id="copy">Kopier notat</button><button class="ib" id="reset" title="Tilbage til standardfund">Nulstil</button><div id="chk"></div></div><div class="paper" id="paper"></div><p class="note">Skabelonerne er eksempler – ret dem til dine egne. <span id="where">Skabeloner gemmes kun i denne browser. Slå synkronisering til under Synk og backup.</span> Indtast ikke CPR-nr. eller andre patientdata, der skal gemmes. Genveje: Ctrl+K søg · ↑↓ vælg · Ctrl+Enter kopier. <span id="bver"></span></p></section>
 </main>
 <div id="toast"></div>
 <div id="menu" role="menu"></div>
@@ -346,9 +351,10 @@ En linje der starter med <code>?[Rygning]</code> er et afsnit, du slår til og f
 </dialog>
 
 <dialog id="iod">
-  <div class="dh">Import / eksport</div>
-  <div class="db"><div class="f"><label for="io">Alle skabeloner som tekst – kopier for at tage backup, eller indsæt og tryk Importer</label><textarea id="io"></textarea></div></div>
-  <div class="df"><button class="ib l" id="ioCopy">Kopier</button><button class="ib" id="ioCan">Luk</button><button class="hb p" id="ioImp">Importer (erstatter)</button></div>
+  <div class="dh">Synk og backup</div>
+  <div class="db"><div id="syb"></div>
+  <details class="iox"><summary>Import og eksport som tekst</summary><div class="f"><label for="io">Alle skabeloner og valglister. Kopier teksten, eller indsæt en anden og tryk Importer. Det erstatter alt på denne enhed og, hvis synkronisering er slået til, også på de andre.</label><textarea id="io"></textarea></div><div class="iob"><button class="ib" id="ioCopy">Kopier</button><button class="ib" id="ioImp">Importer (erstatter)</button></div></details></div>
+  <div class="df"><button class="hb p" id="ioCan">Luk</button></div>
 </dialog>
 
 <script>
@@ -1206,10 +1212,13 @@ for(const k of AZ)LSEED[k].o.sort(coll);
 let T=load(),L=Object.fromEntries(Object.entries(ls(LKEY,null)??structuredClone(LSEED)).map(([k,v])=>[k,fixL(v)]));
 let FD=new Set(ls(DKEY,[]).map(String)),fold=new Set(ls(FKEY,[]).map(String));
 for(const t of T)if(t.folder)FD.add(t.cat+'|'+t.folder);
+/* the saved data as they were before this version upgraded them; used when another device has saved with the earlier version */
+const PRE=!fresh&&+ls(VKEY,0)<VER?JSON.stringify({T,L,F:[...FD]}):null;
 let cat='Alle',sel=null,vals={},opts={},q='',order=[],FL=[],FI=new Map(),R=[],editOpts=false,editField=null,adding=null,renaming=null,M=[],drag=null;
-const save=()=>{for(const t of T)if(t.folder)FD.add(t.cat+'|'+t.folder);try{localStorage.setItem(KEY,JSON.stringify(T));localStorage.setItem(DKEY,JSON.stringify([...FD]))}catch(e){}};
-const saveL=()=>{try{localStorage.setItem(LKEY,JSON.stringify(L))}catch(e){}};
-const saveFD=()=>{try{localStorage.setItem(DKEY,JSON.stringify([...FD]));localStorage.setItem(FKEY,JSON.stringify([...fold]))}catch(e){}};
+const SYNC={soon(){},draw(){}};
+const save=()=>{for(const t of T)if(t.folder)FD.add(t.cat+'|'+t.folder);try{localStorage.setItem(KEY,JSON.stringify(T));localStorage.setItem(DKEY,JSON.stringify([...FD]))}catch(e){}SYNC.soon()};
+const saveL=()=>{try{localStorage.setItem(LKEY,JSON.stringify(L))}catch(e){}SYNC.soon()};
+const saveFD=()=>{try{localStorage.setItem(DKEY,JSON.stringify([...FD]));localStorage.setItem(FKEY,JSON.stringify([...fold]))}catch(e){}SYNC.soon()};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const split=k=>{const i=k.indexOf('|');return[k.slice(0,i),k.slice(i+1)]};
@@ -2066,7 +2075,7 @@ $('eDel').onclick=()=>{
   if($('eDel').textContent==='Slet'){$('eDel').textContent='Klik igen for at slette';return}
   const t=editing;$('ed').close();delT(t);
 };
-$('ioBtn').onclick=()=>{$('io').value=JSON.stringify({templates:T,folders:[...FD],lists:L},null,1);$('iod').showModal()};
+$('ioBtn').onclick=()=>{$('io').value=JSON.stringify({templates:T,folders:[...FD],lists:L},null,1);SYNC.draw(true);$('iod').showModal()};
 $('ioCan').onclick=()=>$('iod').close();
 $('ioCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('io').value);toast('Kopieret')}catch(e){$('io').select();toast('Markeret – tryk Ctrl+C')}};
 $('ioImp').onclick=()=>{
@@ -2244,6 +2253,101 @@ if(+ls(VKEY,0)<44){const had=!!ls(LKEY,null)||!fresh;for(const k of ['Cornea-ind
 try{localStorage.setItem(VKEY,VER)}catch(e){}
 
 {const v=document.querySelector('meta[name=makro-build]')?.content;if(v&&$('bver')){$('bver').textContent='Version '+v+'. ';if(window.makroCheck){const b=document.createElement('button');b.className='lnk';b.textContent='Søg efter opdatering';b.onclick=()=>makroCheck(true);$('bver').append(b)}}}
+
+/* ---------- synchronisation: templates, folders and lists in one file in the user's own private GitHub repository ----------
+   What is typed about a patient lives in vals and is never part of it. Every device keeps the last common version (base), so changes
+   from two devices are merged; when the same text was changed in both places, both are kept. Each save is a commit, i.e. a backup. */
+{const SK='makro.sync',FILE='makro-data.json',host=location.hostname,OWNER=host.endsWith('.github.io')?host.split('.')[0]:'',REPO=OWNER+'/makro-data',API='https://api.github.com/repos/'+REPO;
+const can=x=>Array.isArray(x)?x.map(can):isObj(x)?Object.fromEntries(Object.keys(x).sort().filter(k=>x[k]!==undefined).map(k=>[k,can(x[k])])):x,J=x=>JSON.stringify(can(x)),eq=(a,b)=>J(a)===J(b);
+const pack=(t,l,f)=>({templates:t.map(x=>{const {uses,...y}=fix(x);return y}),lists:Object.fromEntries(Object.entries(l).map(([k,v])=>[k,fixL(v)])),folders:[...f].map(String)});
+const now=()=>pack(T,L,FD),seed=()=>pack(SEED,LSEED,SEED.filter(t=>t.folder).map(t=>t.cat+'|'+t.folder));
+let S=ls(SK,null),st='',msg='',run=false,again=false,tm=0,fails=0;if(S&&!localStorage.getItem(KEY))S.base=null;
+const keep=()=>{try{S?localStorage.setItem(SK,JSON.stringify(S)):localStorage.removeItem(SK)}catch(e){}};
+/* three-way merge: b is the last common version, l this device, r the shared file */
+const arr3=(b,l,r)=>{if(eq(l,r)||eq(r,b))return l;if(eq(l,b))return r;let o=r.filter(x=>l.includes(x)||!b.includes(x));for(const x of l)if(!o.includes(x)&&!b.includes(x))o=put(o,x);return o};
+const map3=(b,l,r,f)=>{const o={};for(const k of new Set([...Object.keys(r),...Object.keys(l)])){const B=b[k],X=l[k],Y=r[k];
+  const v=eq(X??null,Y??null)?X:eq(X??null,B??null)?Y:eq(Y??null,B??null)?X:X===undefined?Y:Y===undefined?X:f(B,X,Y);if(v!==undefined)o[k]=v}return o};
+const list3=(b,l,r)=>({o:arr3(b?.o||[],l.o,r.o),sub:map3(b?.sub||{},l.sub,r.sub,(B,X,Y)=>arr3(B||[],X,Y)),subm:map3(b?.subm||{},l.subm,r.subm,(B,X)=>X)});
+function merge(b,l,r){const by=a=>Object.fromEntries(a.map(t=>[t.id,t])),B=by(b.templates),X=by(l.templates),Y=by(r.templates),extra=[];
+  const t=map3(B,X,Y,(o,x,y)=>{const z=map3(o||{},x,y,(q,u,w)=>isObj(u)&&isObj(w)?map3(q||{},u,w,(e,g,h)=>Array.isArray(g)&&Array.isArray(h)?arr3(e||[],g,h):g):u);
+    if(x.body!==y.body&&(!o||x.body!==o.body&&y.body!==o.body))extra.push({...y,id:'t'+Date.now()+'c'+extra.length,title:y.title+' – fra anden enhed',base:y.base||y.id,fav:false});return z});
+  const ids=arr3(b.templates.map(x=>x.id),l.templates.map(x=>x.id),r.templates.map(x=>x.id)),all=[...ids.filter(i=>t[i]),...Object.keys(t).filter(i=>!ids.includes(i))];
+  return{m:{templates:[...all.map(i=>t[i]),...extra],lists:map3(b.lists,l.lists,r.lists,list3),folders:arr3(b.folders,l.folders,r.folders)},extra}}
+const b64=x=>{const u=new TextEncoder().encode(x);let o='';for(let i=0;i<u.length;i+=8192)o+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(o)};
+const un64=x=>new TextDecoder().decode(Uint8Array.from(atob(x.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const dev=()=>{const u=navigator.userAgent;return (/iPhone/.test(u)?'iPhone':/iPad|Macintosh/.test(u)&&navigator.maxTouchPoints>1?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':'computer')+(/Edg/.test(u)?' (Edge)':/Chrome/.test(u)?' (Chrome)':/Firefox/.test(u)?' (Firefox)':'')};
+class E extends Error{constructor(k,m){super(m);this.k=k}}
+async function gh(path,o={},key=S?.key){let r;const c=new AbortController(),q=setTimeout(()=>c.abort(),20000);
+  try{r=await fetch(API+path,{cache:'no-store',signal:c.signal,...o,headers:{Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',Authorization:'Bearer '+key}})}catch(e){throw new E('net','GitHub kan ikke nås lige nu')}finally{clearTimeout(q)}
+  if(r.status===401)throw new E('key','Nøglen virker ikke. Den kan være udløbet eller slettet');
+  if(r.status===403||r.status===429)throw new E(r.headers.get('x-ratelimit-remaining')==='0'||r.status===429?'net':'key',r.status===429||r.headers.get('x-ratelimit-remaining')==='0'?'GitHub beder om en pause':'Nøglen må ikke gemme. Den skal have adgangen Contents: Read and write');
+  if(r.status>=500)throw new E('net','GitHub svarer ikke lige nu');return r}
+/* the page is not changed under the user's hands: wait while a dialog is open or something is being typed or renamed */
+const busy=()=>!!document.querySelector('dialog[open]:not(#iod)')||!!adding||!!renaming||!!drag||(document.activeElement?.matches?.('input:not([type=search]),textarea')&&!document.activeElement.closest('#iod'));
+function apply(m){const u=new Map(T.map(t=>[t.id,t.uses]));T=m.templates.map(t=>fix({...t,uses:u.get(t.id)||0}));L=Object.fromEntries(Object.entries(m.lists).map(([k,v])=>[k,fixL(v)]));FD=new Set(m.folders);store()}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(T));localStorage.setItem(LKEY,JSON.stringify(L));localStorage.setItem(DKEY,JSON.stringify([...FD]))}catch(e){}keep()};
+const POST=PRE?J(now()):'';
+async function round(){
+  const r=await gh('/contents/'+FILE);let R=null,rv=0,sha;
+  if(r.status===404){if(S.sha){const x=await gh('');if(!x.ok)throw new E('key',`Nøglen har ikke adgang til ${REPO}`)}}
+  else if(!r.ok)throw new E('err','GitHub svarede med fejl '+r.status);
+  else{let d;try{const j=await r.json();sha=j.sha;d=JSON.parse(un64(j.content))}catch(e){throw new E('err','Den fælles fil kan ikke læses. Intet er ændret')}
+    if(!Array.isArray(d.templates)||!d.templates.length||!isObj(d.lists)||!Array.isArray(d.folders))throw new E('err','Den fælles fil ser forkert ud. Intet er ændret');
+    rv=+d.ver||0;R=pack(d.templates,d.lists,d.folders)}
+  if(rv>VER)throw new E('old','En anden enhed bruger en nyere version. Tryk Søg efter opdatering');
+  let M=now(),x=[];
+  if(R){const base=S.base||seed(),news=!S.base||!eq(R,S.base);
+    if(news){const up=rv<VER;let l=M;
+      if(up&&S.base&&PRE&&J(M)===POST){const o=JSON.parse(PRE);l=pack(o.T,o.L,o.F)}
+      const q=merge(base,l,R);x=q.extra;
+      if(up||!eq(q.m,M)){if(busy()||up&&dirty())return 'wait';
+        S.base=R;S.sha=sha;apply(q.m);
+        /* saved with an earlier version: the upgrade steps run on the merged data */
+        if(up){localStorage.setItem(VKEY,rv);location.reload();return 'stop'}
+        if(sel&&!cur())pick(order.find(i=>T.some(t=>t.id===i))??T[0]?.id??null);else renderAll()}
+      M=q.m;S.base=R}
+    S.sha=sha;
+    if(eq(M,R)&&rv===VER){S.base=R;return x}}
+  const w=await gh('/contents/'+FILE,{method:'PUT',body:JSON.stringify({message:'Ændret på '+dev(),content:b64(JSON.stringify({ver:VER,...M},null,1)),...(sha?{sha}:{})})});
+  if(w.status===409||w.status===422)return 'again';
+  if(w.status===404)throw new E('key',`Nøglen har ikke adgang til ${REPO}`);if(!w.ok)throw new E('err','GitHub svarede med fejl '+w.status);
+  S.sha=(await w.json()).content?.sha;S.base=M;return x}
+async function sync(){clearTimeout(tm);if(!S)return;if(run){again=true;return}run=true;st='run';draw();let wait=0;
+  try{let x='again';for(let i=0;x==='again'&&i<5;i++){if(i)await new Promise(r=>setTimeout(r,300*i+Math.random()*400));x=await round()}
+    if(x==='stop')return;if(!S)return;
+    if(x==='wait'||x==='again'){wait=4000}else{st='ok';msg='';fails=0;S.at=Date.now();if(x.length)toast(`${x.length===1?'En skabelon var':x.length+' skabeloner var'} rettet to steder. Begge er gemt`)}keep()}
+  catch(e){st=e.k==='net'?'off':'err';msg=e.k?e.message:'Der skete en fejl';if(!e.k)console.error(e);if(e.k==='net'||!e.k)wait=Math.min(3e5,15000*2**fails++)}
+  run=false;draw();if(again){again=false;wait=wait||500}if(wait)tm=setTimeout(sync,wait)}
+SYNC.soon=()=>{if(!S)return;keep();if(run){again=true;return}if(S.base&&st==='ok'&&eq(now(),S.base))return;if(st!=='err'){st='run';draw()}clearTimeout(tm);tm=setTimeout(sync,2500)};
+const TOKEN='https://github.com/settings/personal-access-tokens/new?name=Makro&description='+encodeURIComponent('Synkronisering af Makro')+'&target_name='+OWNER+'&expires_in=none&contents=write';
+const when=t=>{const d=new Date(t);return (isoD(d)===isoD(new Date())?'i dag':fmtD(isoD(d),'dato'))+' kl. '+String(d.getHours()).padStart(2,'0')+'.'+String(d.getMinutes()).padStart(2,'0')};
+function draw(first){const d=$('sdot');d.hidden=!S;d.className='sdot '+st;$('ioBtn').title=!S?'Synkronisering er ikke slået til':st==='ok'?'Alt er synkroniseret':st==='run'?'Synkroniserer':msg;
+  $('where').textContent=S?'Skabeloner og valglister synkroniseres mellem dine enheder.':OWNER?'Skabeloner gemmes kun i denne browser. Slå synkronisering til under Synk og backup.':'Skabeloner gemmes kun i denne browser.';
+  if(!first&&!$('iod').open)return;const b=$('syb');
+  if(!OWNER){b.innerHTML='<p class="syp">Synkronisering virker i appen på github.io, ikke i denne kopi.</p>';return}
+  if(S){b.innerHTML=`<div class="sys"><i class="sdot ${st}"></i><div><b>${st==='ok'?'Alt er synkroniseret':st==='run'?'Synkroniserer …':st==='off'?'Venter på forbindelse':'Synkroniseringen er stoppet'}</b><small>${esc(st==='ok'||st==='run'?(S.at?'Senest '+when(S.at):''):msg+'. Dine ændringer er gemt på denne enhed.')}</small></div></div>
+    <div class="iob"><button class="ib" data-sy="now">Synkronisér nu</button><a class="ib" href="https://github.com/${REPO}/commits" target="_blank" rel="noopener">Se tidligere versioner</a><button class="ib" data-sy="off">Slå fra på denne enhed</button></div>`;return}
+  if($('syk'))return;
+  b.innerHTML=`<p class="syp">Hold skabeloner, valglister og mapper ens på alle dine enheder. Hver ændring gemmes også som backup. Det, du udfylder om en patient, kommer aldrig med.</p><p class="syn" id="syn">Undersøger, om GitHub kan nås herfra …</p>
+    <ol class="syo"><li><a href="${TOKEN}" target="_blank" rel="noopener">Opret en nøgle på GitHub</a>. Vælg <b>Only select repositories</b> og <b>makro-data</b>, og tryk <b>Generate token</b>. Har du allerede en nøgle fra en anden enhed, så brug den.</li><li>Sæt nøglen ind her:</li></ol>
+    <form id="syf"><input type="text" name="username" autocomplete="username" value="Makro" hidden><input id="syk" type="password" autocomplete="current-password" placeholder="github_pat_…" aria-label="Nøgle"><button class="hb p">Forbind</button></form><p class="sye" id="sye" role="alert"></p>`;
+  const n=$('syn');fetch('https://api.github.com/zen',{cache:'no-store'}).then(()=>{n.textContent='✓ GitHub kan nås fra denne enhed'},()=>{n.textContent='GitHub kan ikke nås fra denne enhed. Netværket blokerer måske for det'})}
+SYNC.draw=draw;
+$('syb').addEventListener('submit',async e=>{e.preventDefault();const k=$('syk').value.trim(),er=$('sye'),bt=e.target.querySelector('button');if(!k){er.textContent='Sæt nøglen ind først';return}
+  if(!/^[\x21-\x7e]+$/.test(k)){er.textContent='Nøglen indeholder tegn, der ikke hører til. Kopier den igen';return}
+  bt.disabled=true;er.textContent='';
+  try{const r=await gh('',{},k);if(r.status===404)throw new E('key',`Nøglen har ikke adgang til ${REPO}. Er makro-data oprettet og valgt på nøglen?`);if(!r.ok)throw new E('err','GitHub svarede med fejl '+r.status);
+    if(!(await r.json()).private)throw new E('err','makro-data er offentlig. Gør den privat på GitHub først');
+    S={key:k,base:null,sha:null,at:0};fails=0;keep();await sync();if(S&&st==='ok')toast('Synkronisering er slået til')}
+  catch(x){er.textContent=x.k?x.message:'Der skete en fejl';bt.disabled=false}});
+$('syb').addEventListener('click',e=>{const b=e.target.closest('[data-sy]');if(!b)return;if(b.dataset.sy==='now'){fails=0;sync()}
+  else if(!b.dataset.c){b.dataset.c=1;b.textContent='Klik igen for at slå fra'}else{S=null;st='';clearTimeout(tm);keep();draw();toast('Synkronisering er slået fra her. Dine skabeloner er her stadig')}});
+/* another tab in the same browser has stored newer data */
+addEventListener('storage',e=>{if(e.key!==SK||busy()||run)return;const n=ls(SK,null);if(!n){S=null;st='';draw();return}S=n;st='ok';T=load();L=Object.fromEntries(Object.entries(ls(LKEY,{})).map(([k,v])=>[k,fixL(v)]));FD=new Set(ls(DKEY,[]).map(String));if(sel&&!cur())sel=T[0]?.id??null;renderAll();draw()});
+addEventListener('online',()=>{fails=0;sync()});let seen=0;const wake=()=>{if(document.visibilityState==='visible'&&Date.now()-seen>15000){seen=Date.now();sync()}};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wake();else if(S&&!run&&S.base&&!eq(now(),S.base))sync()});addEventListener('focus',wake);setInterval(wake,60000);
+draw();if(S)setTimeout(wake,300)}
+
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({sel,vals,opts,cat,q,dv:1,exp:[...exp],col:[...col],om:[...omit],ey:EY,cey:CEY,ot:[...otch],ap:[...AP],pc:PC}));
 const start=d=>{
