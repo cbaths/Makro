@@ -6,7 +6,7 @@
 <title>Makro</title>
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1f28" media="(prefers-color-scheme: dark)">
-<meta name="makro-build" content="2026-12-23.9">
+<meta name="makro-build" content="2026-12-23.10">
 <script>/* installable app: only on the GitHub Pages copy, where manifest.webmanifest, sw.js and icons/ sit beside this page */
 if(/\.github\.io$/.test(location.hostname)){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png'],['icon','icons/icon-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}
   for(const [n,c] of [['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-title','Makro'],['apple-mobile-web-app-status-bar-style','default']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}
@@ -82,7 +82,7 @@ aside{border-right:1px solid var(--line);overflow:auto;background:var(--card)}
 .paper .pl{position:relative;padding-right:30px;white-space:pre-wrap}.paper .pl.e{min-height:1.6em}.paper .nl{display:none}
 .paper .cpl{position:absolute;right:-6px;top:1px;width:28px;height:26px;display:grid;place-items:center;border:0;border-radius:8px;background:none;color:var(--mut);opacity:0;transition:opacity .15s,background .15s,color .15s;cursor:pointer;padding:0}
 .paper .pl:hover .cpl,.paper .cpl:focus-visible{opacity:.85}.paper .cpl:hover{background:var(--sel);color:var(--top);opacity:1}
-.pbar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px;user-select:none;-webkit-user-select:none}.cpp{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;background:var(--accs);color:var(--acc);font:inherit;font-size:13.5px;font-weight:600;padding:6px 14px;min-height:34px;cursor:pointer;transition:background .15s,color .15s}.cpp::after{content:attr(data-l)}.cpp.ok,.cpp:hover{background:var(--top);color:var(--tf)}
+.pbar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px;user-select:none;-webkit-user-select:none}.cpp{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;background:var(--accs);color:var(--acc);font:inherit;font-size:13.5px;font-weight:600;padding:6px 14px;min-height:34px;cursor:pointer;transition:background .15s,color .15s}.cpp::after{content:attr(data-l)}.cpp.pri{background:var(--top);color:var(--tf);min-height:40px;padding:8px 18px;font-size:14.5px}.cpp.pri:hover{background:var(--hov);color:var(--af)}.cpp.pri.ok{background:light-dark(#2e8b57,#5cc48a);color:#fff}.cpp:not(.pri).ok,.cpp:not(.pri):hover{background:var(--top);color:var(--tf)}
 .paper .cpl.ok{opacity:1;color:var(--tf);background:var(--top)}
 .paper .pl:hover{background:linear-gradient(90deg,transparent,var(--sel) 30%,var(--sel));border-radius:6px}
 @media(hover:none){.paper .cpl{opacity:.45}}
@@ -762,14 +762,14 @@ Histologi: {{Histologi: @Histologi cornea}}.
 
 Konklusion: {{Konklusion: Benign forandring | Forstadie til malignitet | Malign forandring | Histologien er ikke konklusiv}}.
 {{>Plan}}`},
-{id:'o24',cat:'Postoperativ',folder:'Cornea',title:'DMEK – postoperativ kontrol',tags:'luftboble, rebubbling, graftløsning, dag 1, 1 uge, 1 måned, operationsdato, kalender',fav:false,uses:0,body:`Postoperativ kontrol {{i dag}}
-{{=Forløb: andre > 1 dag, 1 uge, 1 måned}}
-Indledning: Postoperativ kontrol efter DMEK {{Øje: OD | OS}} den {{Operationsdato: %forløb}}, {{Kontrol: 1 dag | 1 uge | 1 måned}} efter indgrebet.
+{id:'o24',cat:'Postoperativ',folder:'Cornea',title:'DMEK – postoperativ kontrol',tags:'luftboble, rebubbling, graftløsning, dag 1, 1 uge, 1 måned, 3 måneder, 6 måneder, 12 måneder, 1 år, operationsdato, kalender',fav:false,uses:0,body:`Postoperativ kontrol {{i dag}}
+{{=Forløb: andre > 1 dag, 1 uge, 1 måned, 3 måneder, 6 måneder, 12 måneder}}
+Indledning: Postoperativ kontrol efter DMEK {{Øje: OD | OS}} den {{Operationsdato: %forløb}}, {{Kontrol: 1 dag | 1 uge | 1 måned | 3 måneder | 6 måneder | 12 måneder}} efter indgrebet.
 {{Overskrift: Siden sidst* | Anamnese}}: {{Forløb+: ingen gener | let gruskornsfornemmelse | smerter | sløret syn}}.
 
 Objektivt:
 Visus: {{Visus}}. Tryk: {{Tryk}} mmHg
-?[Kontrol!=1 måned] Luftboble: {{Luftboble: ca. 80 % | ca. 50 % | ca. 20 % | resorberet}}.
+?[Kontrol!=1 måned,3 måneder,6 måneder,12 måneder] Luftboble: {{Luftboble: ca. 80 % | ca. 50 % | ca. 20 % | resorberet}}.
 Graft: {{Graft: fuldt tilliggende | perifer løsning under 1/3 | løsning over 1/3}}.
 {{>Spaltelampe}}
 ?[Pupilblok] Ingen tegn på pupilblok. Perifer iridotomi åben.
@@ -1191,7 +1191,7 @@ const LSEED={
 'Tidligere sygdom':{o:['tidligere rask',"diabetes type 1", "diabetes type 2", "hypertension", "iskæmisk hjertesygdom", "apopleksi", "atopisk eksem", "astma", "rosacea", "reumatoid artritis", "Sjögrens syndrom", "anden autoimmun sygdom", "dissemineret sklerose", "søvnapnø", "Downs syndrom", "kræftsygdom"],sub:{},subm:{}},
 'OCT-fund':{o:['tør makula','let restvæske','intraretinal væske','subretinal væske','pigmentepitelløsning'],sub:{},subm:{}},
 };
-const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=47,SEP='›';
+const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=48,SEP='›';
 const cleanF=s=>String(s).split('/').map(x=>x.trim()).filter(Boolean).join('/');
 const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
 const obj=(o,f,m)=>Object.fromEntries(Object.entries(isObj(o)?o:{}).filter(([,v])=>f(v)).map(([k,v])=>[k,m(v)]));
@@ -1433,7 +1433,7 @@ function course(t){const m=t.body.match(/\{\{=\s*Forløb\s*:([^}]*)\}\}/);if(!m)
   const hit=i&&g.find(x=>x.k!=='andre'&&i.includes(x.k)),steps=(hit||g.find(x=>x.k==='andre')||g[0]).s;return{steps,all:[...new Set(g.flatMap(x=>x.s))],known:!!i}}
 function auto(n,a){if(tch.has(n)||vals[n]?.t)return;const c=vals[n]?.s['']||[];if(c.length&&!same(c,AUT[n]||[]))return;if(!c.length&&!a.length)return;V(n).s['']=a;AUT[n]=a}
 function runCourse(t){const c=course(t),f=c&&FL.find(([,f])=>f.fl);FLW=null;if(!c)return;const iso=f&&vals[f[0]]?.d||'',opts=FI.has('Kontrol')?optsAt(t,'Kontrol',''):[];
-  if(iso){const n=since(iso),q=opts.filter(x=>DAYS(x)&&(c.steps.includes(x)||!c.all.includes(x))).map(x=>[Math.abs(Math.log(Math.max(n,.1)/DAYS(x))),x]).sort((a,b)=>a[0]-b[0])[0];const far=q&&n>DAYS(q[1]);auto('Kontrol',n>=0&&q&&(q[0]<Math.log(2.5)&&n>=.6*DAYS(q[1])||far&&!opts.some(x=>DAYS(x)>n&&c.steps.includes(x)))?[q[1]]:[])}
+  if(iso){const n=since(iso),q=opts.filter(x=>DAYS(x)&&(c.steps.includes(x)||!c.all.includes(x))).map(x=>[Math.abs(Math.log(Math.max(n,.1)/DAYS(x))),x]).sort((a,b)=>a[0]-b[0])[0];const far=q&&n>DAYS(q[1]);auto('Kontrol',n>=0&&q&&(q[0]<Math.log(2.5)&&n>=.7*DAYS(q[1])||far&&!opts.some(x=>DAYS(x)>n&&c.steps.includes(x)))?[q[1]]:[])}
   else auto('Kontrol',[]);
   const k=vals['Kontrol']?.s['']?.[0]||'',nx=k?c.steps.find(x=>DAYS(x)>DAYS(k))||'':iso&&since(iso)>=0?c.steps.find(x=>DAYS(x)>since(iso))||'':'';
   FLW={...c,iso,k,nx};
@@ -1727,17 +1727,17 @@ let PL=[];
 const CPI='<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6.5A1.5 1.5 0 0 1 6.5 5H15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 function renderPrev(){const t=cur();if(!t){$('paper').innerHTML='';PL=[];return}
   const h=build(t,true).split('\n');PL=build(t,false).split('\n');renderChk(t);
-  $('paper').innerHTML=h.map((x,k)=>x.trim()?`<div class="pl">${x}<button class="cpl" data-cl="${k}" title="Kopier teksten uden overskrift" aria-label="Kopier linjen uden overskrift">${CPI}</button><span class="nl">\n</span></div>${k===PBL[PBL.length-1]?planBar():''}`:'<div class="pl e"><span class="nl">\n</span></div>').join('')}
+  $('paper').innerHTML=h.map((x,k)=>x.trim()?`<div class="pl">${x}<button class="cpl"${k===PBL[0]?' data-cp="plan" title="Kopier hele planen" aria-label="Kopier hele planen"':` data-cl="${k}" title="Kopier teksten uden overskrift" aria-label="Kopier linjen uden overskrift"`}>${CPI}</button><span class="nl">\n</span></div>${k===PBL[PBL.length-1]?planBar():''}`:'<div class="pl e"><span class="nl">\n</span></div>').join('')}
 /* the time of the next control on its own, for the hospital's field Kontroltid */
 function ctlTime(){const a=vals['Plan']?.s['']||[];if(!a.includes('Kontrol'))return '';const s=vals['Plan'].s['Kontrol']?.[0];if(s)return s.replace(/^om /,'');
   return FLW?.nx?(FLW.iso?`ca. ${fmtD(stepD(FLW.iso,FLW.nx),'dato')} (uge ${weekNo(stepD(FLW.iso,FLW.nx))})`:FLW.nx+' efter indgrebet'):''}
 const planText=()=>PBL.map(i=>PL[i]).join('\n').replace(/^Plan:\s*/,'');
-function planBar(){const c=ctlTime(),b=(k,l)=>`<button class="cpp" data-cp="${k}" data-l="${esc(l)}" aria-label="${esc(l)}">${CPI}</button>`;return `<div class="pbar">${b('plan','Kopier plan')}${c?b('tid','Kontroltid: '+c):''}${ctlDur().map((x,i)=>b('v'+i,'Varighed: '+x)).join('')}</div>`}
+function planBar(){const c=ctlTime(),b=(k,l)=>`<button class="cpp${k==='plan'?' pri':''}" data-cp="${k}" data-l="${esc(l)}" aria-label="${esc(l)}">${CPI}</button>`;return `<div class="pbar">${b('plan','Kopier hele planen')}${c?b('tid','Kontroltid: '+c):''}${ctlDur().map((x,i)=>b('v'+i,'Varighed: '+x)).join('')}</div>`}
 /* how long the control lasts has its own field in the journal: one button per length, from the list Kontrolvarighed */
 const ctlDur=()=>(vals['Plan']?.s['']||[]).includes('Kontrol')?L['Kontrolvarighed']?.o||[]:[];
-/* a single line is copied without its heading ("Anamnese: …" gives only the text); earlier illness keeps its heading.
+/* a single line is copied without its heading ("Anamnese: …" gives only the text); earlier illness, biopsy result, histology and margins keep their heading.
    A note in brackets in the heading, fx Oftalmoskopi OU (dilateret), is kept as a short first sentence */
-function noHead(x){if(/^Tidligere (øjen)?sygdom:|: Ikke undersøgt\.$/i.test(x))return x;const m=x.match(/^([^:.!?]{1,60}?):\s+(\S[\s\S]*)$/);if(!m)return x;
+function noHead(x){if(/^(Tidligere (øjen)?sygdom|Biopsisvar|Histologi|Svar|Rande|Resektionsrande):|: Ikke undersøgt\.$/i.test(x))return x;const m=x.match(/^([^:.!?]{1,60}?):\s+(\S[\s\S]*)$/);if(!m)return x;
   const par=m[1].match(/\(([^)]+)\)\s*$/);return (par?uc(par[1].trim())+'. ':'')+uc(m[2])}
 $('paper').addEventListener('click',async e=>{const c=e.target.closest('[data-cp]');if(c){const pl=c.dataset.cp==='plan',du=c.dataset.cp[0]==='v',x=pl?planText():du?ctlDur()[c.dataset.cp.slice(1)]:ctlTime();
     try{await navigator.clipboard.writeText(x);c.classList.add('ok');setTimeout(()=>c.classList.remove('ok'),1200);toast(pl?'Plan kopieret':du?'Varighed kopieret':'Kontroltid kopieret')}catch(err){toast('Kopiering blev afvist – markér teksten og kopier manuelt')}return}
@@ -2280,6 +2280,8 @@ if(!fresh&&+ls(VKEY,0)<47){const t=T.find(x=>x.id==='o24'),m=t?.body.match(/^Ind
   if(m){const w={dag:'dage',uge:'uger','måned':'måneder'},o=m[1].split('|').map(x=>x.replace(/\*$/,'').trim()).filter(Boolean).map(x=>x.replace(/^(dag|uge|måned) (\d+)$/,(a,u,n)=>`${n} ${n==='1'?u:w[u]}`)),st=o.filter(x=>DAYS(x)).sort((a,b)=>DAYS(a)-DAYS(b));
     t.body=t.body.replace(m[0],()=>`{{=Forløb: andre > ${st.join(', ')}}}\nIndledning: Postoperativ kontrol efter DMEK ${m[2]} den {{Operationsdato: %forløb}}, {{Kontrol: ${o.join(' | ')}}} efter indgrebet.`).replace(/^Luftboble: /m,'?[Kontrol!=1 måned] Luftboble: ');
     const x=SEED.find(y=>y.id==='o24');if(!t.tags.includes('kalender'))t.tags=x.tags;save()}}
+if(!fresh&&+ls(VKEY,0)<48){const t=T.find(x=>x.id==='o24'),x=SEED.find(y=>y.id==='o24'),a='andre > 1 dag, 1 uge, 1 måned'+'}}',b='{{Kontrol: 1 dag | 1 uge | 1 måned'+'}}',ad=', 3 måneder, 6 måneder, 12 måneder}}';
+  if(t&&t.body.includes(a)&&t.body.includes(b)){t.body=t.body.replace(a,a.slice(0,-2)+ad).replace(b,b.slice(0,-2)+ad.replace(/, /g,' | ')).replace('?[Kontrol!=1 måned] Luftboble','?[Kontrol!=1 måned,3 måneder,6 måneder,12 måneder] Luftboble');if(t.tags.includes('1 måned, operationsdato'))t.tags=x.tags;save()}}
 try{localStorage.setItem(VKEY,VER)}catch(e){}
 
 {const v=document.querySelector('meta[name=makro-build]')?.content;if(v&&$('bver')){$('bver').textContent='Version '+v+'. ';if(window.makroCheck){const b=document.createElement('button');b.className='lnk';b.textContent='Søg efter opdatering';b.onclick=()=>makroCheck(true);$('bver').append(b)}}}
