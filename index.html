@@ -6,7 +6,7 @@
 <title>Makro</title>
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1f28" media="(prefers-color-scheme: dark)">
-<meta name="makro-build" content="2026-12-23.8">
+<meta name="makro-build" content="2026-12-23.9">
 <script>/* installable app: only on the GitHub Pages copy, where manifest.webmanifest, sw.js and icons/ sit beside this page */
 if(/\.github\.io$/.test(location.hostname)){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png'],['icon','icons/icon-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}
   for(const [n,c] of [['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-title','Makro'],['apple-mobile-web-app-status-bar-style','default']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}
@@ -762,13 +762,14 @@ Histologi: {{Histologi: @Histologi cornea}}.
 
 Konklusion: {{Konklusion: Benign forandring | Forstadie til malignitet | Malign forandring | Histologien er ikke konklusiv}}.
 {{>Plan}}`},
-{id:'o24',cat:'Postoperativ',folder:'Cornea',title:'DMEK – postoperativ kontrol',tags:'luftboble, rebubbling, graftløsning, dag 1',fav:false,uses:0,body:`Postoperativ kontrol {{i dag}}
-Indledning: Kontrol {{Tid: dag 1 | uge 1 | måned 1}} efter DMEK {{Øje: OD | OS}}.
+{id:'o24',cat:'Postoperativ',folder:'Cornea',title:'DMEK – postoperativ kontrol',tags:'luftboble, rebubbling, graftløsning, dag 1, 1 uge, 1 måned, operationsdato, kalender',fav:false,uses:0,body:`Postoperativ kontrol {{i dag}}
+{{=Forløb: andre > 1 dag, 1 uge, 1 måned}}
+Indledning: Postoperativ kontrol efter DMEK {{Øje: OD | OS}} den {{Operationsdato: %forløb}}, {{Kontrol: 1 dag | 1 uge | 1 måned}} efter indgrebet.
 {{Overskrift: Siden sidst* | Anamnese}}: {{Forløb+: ingen gener | let gruskornsfornemmelse | smerter | sløret syn}}.
 
 Objektivt:
 Visus: {{Visus}}. Tryk: {{Tryk}} mmHg
-Luftboble: {{Luftboble: ca. 80 % | ca. 50 % | ca. 20 % | resorberet}}.
+?[Kontrol!=1 måned] Luftboble: {{Luftboble: ca. 80 % | ca. 50 % | ca. 20 % | resorberet}}.
 Graft: {{Graft: fuldt tilliggende | perifer løsning under 1/3 | løsning over 1/3}}.
 {{>Spaltelampe}}
 ?[Pupilblok] Ingen tegn på pupilblok. Perifer iridotomi åben.
@@ -1190,7 +1191,7 @@ const LSEED={
 'Tidligere sygdom':{o:['tidligere rask',"diabetes type 1", "diabetes type 2", "hypertension", "iskæmisk hjertesygdom", "apopleksi", "atopisk eksem", "astma", "rosacea", "reumatoid artritis", "Sjögrens syndrom", "anden autoimmun sygdom", "dissemineret sklerose", "søvnapnø", "Downs syndrom", "kræftsygdom"],sub:{},subm:{}},
 'OCT-fund':{o:['tør makula','let restvæske','intraretinal væske','subretinal væske','pigmentepitelløsning'],sub:{},subm:{}},
 };
-const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=46,SEP='›';
+const KEY='makro.v3',FKEY='makro.fold',DKEY='makro.folders',LKEY='makro.lists',VKEY='makro.ver',VER=47,SEP='›';
 const cleanF=s=>String(s).split('/').map(x=>x.trim()).filter(Boolean).join('/');
 const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
 const obj=(o,f,m)=>Object.fromEntries(Object.entries(isObj(o)?o:{}).filter(([,v])=>f(v)).map(([k,v])=>[k,m(v)]));
@@ -1417,7 +1418,7 @@ let DATEM=new Map();
    The field Kontrol follows the date, and Plan gets the next control, until they are chosen by hand */
 const DAYS=x=>{const m=String(x).match(/^(\d+)\s*(dag|uge|måned|år)/i);return m?m[1]*({dag:1,uge:7,'måned':30,'år':365})[m[2].toLowerCase()]:0};
 const addD=(iso,n)=>{const [y,m,d]=iso.split('-').map(Number);return isoD(new Date(y,m-1,d+n,12))};
-const stepD=(iso,x)=>{const m=String(x).match(/^(\d+)\s*(måned|år)/i);if(!m)return addD(iso,DAYS(x));const [y,mo,d]=iso.split('-').map(Number),k=m[1]*(m[2].toLowerCase()==='år'?12:1),e=new Date(y,mo+k,0,12).getDate();return isoD(new Date(y,mo-1+k,Math.min(d,e),12))};
+const stepD=(iso,x)=>{const m=String(x).match(/^(\d+)\s*(måned|år)/i);if(!m)return addD(iso,DAYS(x));const [y,mo,d]=iso.split('-').map(Number),k=m[1]*(m[2].toLowerCase()==='år'?12:1),e=new Date(y,mo+k,0,12).getDate();const r=new Date(y,mo-1+k,Math.min(d,e),12),w=r.getDay();r.setDate(r.getDate()+(w===6?-1:w===0?1:0));return isoD(r)};
 const since=iso=>{const [y,m,d]=iso.split('-').map(Number),t=new Date();return Math.round((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-Date.UTC(y,m-1,d))/864e5)};
 const weekNo=iso=>{const [y,m,d]=iso.split('-').map(Number),x=new Date(Date.UTC(y,m-1,d));x.setUTCDate(x.getUTCDate()+4-(x.getUTCDay()||7));return Math.ceil(((x-Date.UTC(x.getUTCFullYear(),0,1))/864e5+1)/7)};
 const WD=['søn','man','tir','ons','tor','fre','lør'],wday=iso=>{const [y,m,d]=iso.split('-').map(Number);return WD[new Date(y,m-1,d,12).getDay()]},dm=iso=>iso.slice(8)+'.'+iso.slice(5,7)+'.';
@@ -1482,7 +1483,7 @@ function build(t,html){
   DEFM=new Map([...parse(full(t))].map(([n,f])=>[n,f.def]));DATEM=new Map([...parse(full(t))].filter(([,f])=>f.date).map(([n,f])=>[n,f.date]));REFM=new Map([...parse(full(t))].filter(([,f])=>f.ref).map(([n,f])=>[n,f.ref]));
   let prevOk=false,first=-1,both=false;const box=[],bx=[];
   for(let ln of full(t).split('\n')){const wasOk=prevOk;prevOk=false;
-    if(ln[0]==='\u0001'){if(ln[1]==='G'){cards.push(ln.slice(2));bx.push(out.length)}else if(ln[1]==='E'){const g=cards.pop(),k=bx.pop();if(g===PLB)out.push(...out.splice(k).map(x=>x[0]===PM?x:PM+'4'+x).sort((a,b)=>a[1]-b[1]).map(x=>PM+x.slice(2).replace(/\n/g,'\n'+PM)));if(out.length>k&&out.slice(k).every(x=>/:\s*$/.test(x))){out.length=k;prevOk=false}if(out.length>k&&g!==PLB)box.push([g,CEY[g]||ee,out.length])}continue}if(DIRL.test(ln))continue;
+    if(ln[0]==='\u0001'){if(ln[1]==='G'){cards.push(ln.slice(2));bx.push(out.length)}else if(ln[1]==='E'){const g=cards.pop(),k=bx.pop();if(g===PLB)out.push(...out.splice(k).map(x=>x[0]===PM?x:PM+'4'+x).sort((a,b)=>a[1]-b[1]).map(x=>PM+x.slice(2).replace(/\n/g,'\n'+PM)));if(out.length>k&&out.slice(k).every(x=>/:\s*$/.test(x))){out.length=k;prevOk=false}if(out.length>k&&g!==PLB)box.push([g,CEY[g]||ee,(CEY[g]||ee)==='OS'?k:out.length])}continue}if(DIRL.test(ln))continue;
     const h=head(ln),cg=cards[cards.length-1]??h?.parts.find(p=>p.s?.includes('§'))?.s.split('§')[0],ev=ee==='OU'&&!CEY[cg]?'OU':CEY[cg]||ee;if(h){if(!lineOn(h)){prevOk=wasOk;continue}ln=ln.slice(h.len)}
     let cont=false;if(ln.startsWith('+ ')){cont=true;ln=ln.slice(2)}
     if(ev!=='OU'){const r=eyeLine(ln,ev);if(r===null){prevOk=wasOk;continue}if(first<0)first=out.length;ln=r}
@@ -2275,6 +2276,10 @@ if(+ls(VKEY,0)<44){const had=!!ls(LKEY,null)||!fresh;for(const k of ['Cornea-ind
 if(+ls(VKEY,0)<45){const P=L['Plan'];if(P&&(ls(LKEY,null)||!fresh)){const ins=(a,x,re)=>{if(!a.includes(x)){const i=a.findIndex(y=>re.test(y));a.splice(i<0?a.length:i,0,x)}};ins(P.o,'Før ved problemer',/^Genhenvisning|^Patienten er informeret/);if(P.sub['Kontrol'])ins(P.sub['Kontrol'],'om 3–4 måneder',/6 måneder/);saveL()}
   if(!fresh){const n=SEED.find(x=>x.id==='o34').body.split('\n');for(const t of T)if(t.id==='o34'&&!t.body.includes('Vi aftaler'))t.body=t.body.replace('\nPlan: {{Plan+: @Plan}}.\n','\n'+n[1]+'\n'+n[2]+'\n').replace('\nDråbeplan: {{Dråbeplan: #Præparater}}','\n{{Dråbeplan: #Præparater}}');save()}}
 if(+ls(VKEY,0)<46&&!L['Kontrolvarighed']){L['Kontrolvarighed']=fixL(structuredClone(LSEED['Kontrolvarighed']));if(ls(LKEY,null)||!fresh)saveL()}
+if(!fresh&&+ls(VKEY,0)<47){const t=T.find(x=>x.id==='o24'),m=t?.body.match(/^Indledning: Kontrol \{\{Tid:([^}]*)\}\} efter DMEK (\{\{Øje[^}]*\}\})\.$/m);
+  if(m){const w={dag:'dage',uge:'uger','måned':'måneder'},o=m[1].split('|').map(x=>x.replace(/\*$/,'').trim()).filter(Boolean).map(x=>x.replace(/^(dag|uge|måned) (\d+)$/,(a,u,n)=>`${n} ${n==='1'?u:w[u]}`)),st=o.filter(x=>DAYS(x)).sort((a,b)=>DAYS(a)-DAYS(b));
+    t.body=t.body.replace(m[0],()=>`{{=Forløb: andre > ${st.join(', ')}}}\nIndledning: Postoperativ kontrol efter DMEK ${m[2]} den {{Operationsdato: %forløb}}, {{Kontrol: ${o.join(' | ')}}} efter indgrebet.`).replace(/^Luftboble: /m,'?[Kontrol!=1 måned] Luftboble: ');
+    const x=SEED.find(y=>y.id==='o24');if(!t.tags.includes('kalender'))t.tags=x.tags;save()}}
 try{localStorage.setItem(VKEY,VER)}catch(e){}
 
 {const v=document.querySelector('meta[name=makro-build]')?.content;if(v&&$('bver')){$('bver').textContent='Version '+v+'. ';if(window.makroCheck){const b=document.createElement('button');b.className='lnk';b.textContent='Søg efter opdatering';b.onclick=()=>makroCheck(true);$('bver').append(b)}}}
